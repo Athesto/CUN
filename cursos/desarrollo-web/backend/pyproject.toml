@@ -1,0 +1,19 @@
+[project]
+name = "aca-desarrollo-web-backend"
+version = "0.2.0"
+description = "Backend FastAPI para el Sistema de Gestión de Cursos y Tutorías (ACA Desarrollo Web - CUN)."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.6,<0.116.0",
+    "uvicorn[standard]>=0.34.0,<0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1,<0.29.0",
+    "pytest>=8.3.4,<9.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

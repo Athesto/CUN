@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Análisis de infraestructura del proyecto ACA Desarrollo Web (CUN): Dockerfile multi-stage con Vue 3 + uv + FastAPI y comparativa de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
+    />
+    <title>Análisis de Infraestructura — Desarrollo Web (CUN)</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --ink: #0f172a;
+        --ink-soft: #475569;
+        --ink-muted: #64748b;
+        --border: #e2e8f0;
+        --accent: #1d4ed8;
+        --accent-soft: #eff6ff;
+        --accent-border: #bfdbfe;
+        --code-bg: #0b1220;
+        --code-bar: #111b2e;
+        --code-ink: #e2e8f0;
+        --ok-bg: #dcfce7;
+        --ok-ink: #166534;
+        --warn-bg: #fef3c7;
+        --warn-ink: #92400e;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+        padding: 0.5rem 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.84rem;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand strong { display: block; font-size: 0.95rem; line-height: 1.2; }
+      .brand span { display: block; font-size: 0.76rem; color: var(--ink-muted); }
+
+      .nav-links {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding: 0.4rem 0.7rem;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover { background: var(--surface-muted); color: var(--ink); }
+      .nav-links a.active { background: var(--accent-soft); color: var(--accent); }
+
+      main { padding: 2.25rem 0 3.5rem; }
+
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.8rem, 4vw, 2.55rem);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        max-width: 24ch;
+      }
+
+      .lead {
+        margin: 0 0 1.75rem;
+        color: var(--ink-soft);
+        max-width: 72ch;
+      }
+
+      .diagram-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .node {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+      }
+
+      .node-num {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .node strong { display: block; font-size: 0.92rem; margin: 0.15rem 0; }
+      .node span { font-size: 0.79rem; color: var(--ink-muted); }
+
+      section.block { margin-bottom: 2.5rem; }
+      h2 { margin: 0 0 0.5rem; font-size: 1.45rem; letter-spacing: -0.02em; }
+      .sub { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+      .cloud-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .cloud-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .cloud-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .cloud-card h3 { margin: 0; font-size: 1.05rem; }
+
+      .badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .badge-live { background: var(--ok-bg); color: var(--ok-ink); }
+      .badge-plan { background: var(--warn-bg); color: var(--warn-ink); }
+
+      .cloud-card p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+      .cloud-meta {
+        margin: 0.4rem 0 0;
+        padding: 0.65rem 0 0;
+        border-top: 1px solid var(--border);
+        list-style: none;
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      .cloud-meta li { margin-bottom: 0.3rem; }
+
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 0.75rem 0.95rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        background: var(--surface-muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+      }
+
+      tr:last-child td { border-bottom: none; }
+
+      .code-panel {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 1.15rem;
+      }
+
+      .code-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 1rem;
+        background: var(--code-bar);
+        font-size: 0.8rem;
+        color: #93c5fd;
+      }
+
+      pre {
+        margin: 0;
+        padding: 1rem 1.15rem;
+        overflow-x: auto;
+        font-size: 0.84rem;
+        line-height: 1.55;
+      }
+
+      .callout {
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 12px 12px 0;
+        padding: 1rem 1.15rem;
+        font-size: 0.92rem;
+        color: #1e3a8a;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1.25rem 0;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">IF</span>
+          <div>
+            <strong>Análisis de Infraestructura</strong>
+            <span>Producto 3 · Docker Multi-Stage &amp; 4 Nubes</span>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Navegación">
+          <a href="./index.html">← Tutorial de la clase</a>
+          <a class="active" href="./infraestructura.html">Infraestructura</a>
+          <a href="#dockerfile">Dockerfile</a>
+          <a href="#nubes">4 Plataformas</a>
+          <a href="#ecs-vs-ec2">AWS ECS vs EC2</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <p class="eyebrow">Arquitectura de Despliegue · Imagen Única Multi-Cloud</p>
+      <h1>Una sola imagen Docker desplegada en 4 infraestructuras</h1>
+      <p class="lead">
+        Este documento analiza el empaquetado del proyecto ACA (<strong>Vue 3 + Vite</strong> y
+        <strong>Python FastAPI + uv</strong>) en un único contenedor portable
+        (<code>athesto/cun-desarrollo-web:latest</code>) capaz de ejecutarse sin cambios en local,
+        <strong>Railway</strong>, <strong>Render</strong>, <strong>AWS ECS (Fargate)</strong> y
+        <strong>Oracle Cloud VM</strong>.
+      </p>
+
+      <div class="diagram-strip">
+        <div class="node">
+          <span class="node-num">01 · BUILD FE</span>
+          <strong>Node 20 Alpine</strong>
+          <span>Compila Vue 3 + Vite en dist/ y se descarta</span>
+        </div>
+        <div class="node">
+          <span class="node-num">02 · BUILD BE</span>
+          <strong>Python 3.12 + uv</strong>
+          <span>uv sync --frozen --no-dev desde uv.lock</span>
+        </div>
+        <div class="node">
+          <span class="node-num">03 · RUNTIME</span>
+          <strong>FastAPI + Uvicorn</strong>
+          <span>Escucha 0.0.0.0:${PORT:-8000} como appuser</span>
+        </div>
+        <div class="node">
+          <span class="node-num">04 · DATOS</span>
+          <strong>DATABASE_URL</strong>
+          <span>SQLite en local / PostgreSQL externo en nube</span>
+        </div>
+      </div>
+
+      <section id="nubes" class="block">
+        <h2>Los 4 entornos objetivo</h2>
+        <p class="sub">
+          Mismo artefacto <code>linux/amd64</code>, cuatro modelos operativos distintos: dos PaaS
+          gestionados, contenedores serverless en AWS y máquina virtual auto-gestionada en OCI.
+        </p>
+
+        <div class="cloud-grid">
+          <article class="cloud-card">
+            <div class="cloud-top">
+              <h3>1. Railway</h3>
+              <span class="badge badge-live">Desplegado</span>
+            </div>
+            <p>
+              PaaS orientado a contenedores con <strong>App Sleeping</strong> (duerme tras 5–10 min
+              sin tráfico) y PostgreSQL gestionado en el mismo proyecto.
+            </p>
+            <ul class="cloud-meta">
+              <li><strong>Puerto:</strong> <code>8000</code> (Public Networking)</li>
+              <li><strong>Healthcheck:</strong> <code>/api/health</code></li>
+              <li><strong>URL:</strong> <a href="https://cun-desarrollo-web-production.up.railway.app/" target="_blank" rel="noreferrer">railway.app ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="cloud-card">
+            <div class="cloud-top">
+              <h3>2. Render</h3>
+              <span class="badge badge-plan">Fase 6</span>
+            </div>
+            <p>
+              PaaS con Web Service Docker (desde GitHub o <em>Existing Image</em>). Inyecta
+              <code>PORT</code> dinámicamente (usualmente <code>10000</code>).
+            </p>
+            <ul class="cloud-meta">
+              <li><strong>Cold start:</strong> ~30–60 s tras 15 min inactivo</li>
+              <li><strong>BD Free:</strong> Postgres gratuito caduca a los 30 días</li>
+              <li><strong>Ventaja:</strong> 750 h/mes gratis para 1 servicio web</li>
+            </ul>
+          </article>
+
+          <article class="cloud-card">
+            <div class="cloud-top">
+              <h3>3. AWS ECS (Fargate)</h3>
+              <span class="badge badge-plan">Fase 6</span>
+            </div>
+            <p>
+              Orquestación de contenedores <em>serverless</em> en AWS: ejecuta la imagen sin
+              administrar sistema operativo ni instancias EC2.
+            </p>
+            <ul class="cloud-meta">
+              <li><strong>Definición:</strong> Task Definition + ECS Service</li>
+              <li><strong>Red:</strong> VPC + Security Group (:8000) o ALB</li>
+              <li><strong>Control costo:</strong> Apagar tarea al terminar pruebas</li>
+            </ul>
+          </article>
+
+          <article class="cloud-card">
+            <div class="cloud-top">
+              <h3>4. Oracle Cloud VM (OCI)</h3>
+              <span class="badge badge-plan">Fase 6</span>
+            </div>
+            <p>
+              Equivalente a servidor local/VPS permanente: corre el contenedor directamente con
+              <code>local.sh</code> o <code>docker compose</code> + reverse proxy HTTPS.
+            </p>
+            <ul class="cloud-meta">
+              <li><strong>Sin cold start:</strong> Contenedor 24/7 en tu VM</li>
+              <li><strong>Firewall:</strong> Security List OCI + <code>iptables</code></li>
+              <li><strong>Ventaja:</strong> Control total y capa Always Free</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plataforma</th>
+                <th>Modelo</th>
+                <th>¿Cómo recibe la imagen?</th>
+                <th>Puerto interno</th>
+                <th>Persistencia BD</th>
+                <th>Suspensión (Sleep)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Railway</strong></td>
+                <td>PaaS Serverless</td>
+                <td>Docker Hub / GitHub</td>
+                <td><code>8000</code></td>
+                <td>PostgreSQL servicio aparte</td>
+                <td>Sí (5–10 min)</td>
+              </tr>
+              <tr>
+                <td><strong>Render</strong></td>
+                <td>PaaS</td>
+                <td>Existing Image / GitHub</td>
+                <td><code>$PORT</code> (10000)</td>
+                <td>Postgres 30d o externo</td>
+                <td>Sí (15 min)</td>
+              </tr>
+              <tr>
+                <td><strong>AWS ECS Fargate</strong></td>
+                <td>CaaS Serverless</td>
+                <td>Docker Hub / ECR</td>
+                <td><code>8000</code></td>
+                <td>RDS / externo</td>
+                <td>No (cobra por segundo activo)</td>
+              </tr>
+              <tr>
+                <td><strong>Oracle Cloud VM</strong></td>
+                <td>IaaS / Self-hosted</td>
+                <td><code>docker pull</code> / <code>local.sh</code></td>
+                <td><code>8000</code> (+ proxy 443)</td>
+                <td>Contenedor Postgres + volumen</td>
+                <td>No (24/7)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="dockerfile" class="block">
+        <h2>Anatomía del Dockerfile Multi-Stage (Vue 3 + uv)</h2>
+        <p class="sub">
+          Separar compilación (Node) de ejecución (Python + uv) evita incluir herramientas de build
+          en producción y acelera las reconstrucciones gracias al caché de <code>uv.lock</code>.
+        </p>
+
+        <div class="code-panel">
+          <div class="code-bar"><span>Dockerfile (Multi-Stage)</span><span>Node 20 → Python 3.12 + uv</span></div>
+          <pre><code># Etapa 1: Build Vue 3 (Vite)
+FROM node:20-alpine AS frontend-builder
+WORKDIR /frontend
+COPY frontend/package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY frontend/ ./
+RUN npm run build
+
+# Etapa 2: Runtime Python 3.12 + uv
+FROM python:3.12-slim AS runtime
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy APP_ENV=production PORT=8000 PATH="/app/.venv/bin:$PATH"
+WORKDIR /app
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY backend/app ./app
+COPY scripts/local.sh ./scripts/local.sh
+COPY --from=frontend-builder /frontend/dist ./static
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser \
+    && chown -R appuser:appgroup /app
+USER appuser
+EXPOSE 8000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]</code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar"><span>Automatización local y despliegue</span><span>run.sh + local.sh</span></div>
+          <pre><code># Desarrollo y validación local
+./run.sh setup        # uv sync + npm ci + .env
+./run.sh check        # build Vue + uv run pytest + smoke test integrado
+./run.sh dev          # FastAPI (--reload) + Vite en paralelo
+./run.sh docker-push  # compila linux/amd64 y publica en Docker Hub / GHCR
+
+# Solo la app (1 contenedor, prueba rápida local)
+docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
+
+# Stack completo (App + PostgreSQL) sin clonar el repo — ideal para Oracle VM o usuario final
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d
+
+# Desarrollo desde el repositorio clonado (compila Dockerfile local + Postgres)
+docker compose up --build</code></pre>
+        </div>
+      </section>
+
+      <section id="ecs-vs-ec2" class="block">
+        <h2>AWS ECS (Fargate) vs. EC2: qué cambia</h2>
+        <div class="callout">
+          <strong>Diferencia clave:</strong> En <strong>EC2</strong> aprovisionas una máquina
+          virtual Linux, instalas Docker, actualizas el SO y vigilas que el proceso no se caiga. En
+          <strong>AWS ECS con Fargate</strong> solo entregas la definición del contenedor
+          (<code>image</code>, <code>cpu: 256</code>, <code>memory: 512</code>,
+          <code>port: 8000</code>, <code>DATABASE_URL</code>) y AWS se encarga de levantar,
+          monitorear y reemplazar el contenedor automáticamente. En la <strong>Fase 6</strong>
+          generaremos <code>infra/aws-ecs/task-definition.json</code> y el paso a paso completo.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>Producto 3 · Análisis de Infraestructura · CUN Desarrollo Web</span>
+        <span>
+          <a href="./index.html" style="color: inherit; font-weight: 600">
+            ← Volver al Tutorial de la clase
+          </a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+# Compose para usuario final / Oracle Cloud VM / Coolify (NO requiere clonar el repositorio)
+# Uso rápido en 1 línea:
+#   curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d
+# O descargando el archivo:
+#   curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml
+#   docker compose -f docker-compose.prod.yml up -d
+services:
+  web:
+    image: ${IMAGE_NAME:-athesto/cun-desarrollo-web:latest}
+    container_name: cun-desarrollo-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      PORT: ${PORT:-8000}
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cun}:${POSTGRES_PASSWORD:-cun_pass_segura}@db:5432/${POSTGRES_DB:-cun_cursos}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: cun-desarrollo-web-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cun}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cun_pass_segura}
+      POSTGRES_DB: ${POSTGRES_DB:-cun_cursos}
+    volumes:
+      - cun_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cun} -d ${POSTGRES_DB:-cun_cursos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cun_pgdata:

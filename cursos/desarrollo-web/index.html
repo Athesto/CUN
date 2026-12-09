@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tutorial y bitácora de estudio de la asignatura Desarrollo Web (CUN): arquitectura cliente-servidor, Vue 3, FastAPI con uv, pruebas QA y despliegue en Docker."
+    />
+    <title>Desarrollo Web (CUN) — Tutorial de la Asignatura</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --ink: #0f172a;
+        --ink-soft: #475569;
+        --ink-muted: #64748b;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --accent-border: #99f6e4;
+        --code-bg: #0b1220;
+        --code-ink: #e2e8f0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+        padding: 0.5rem 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.84rem;
+        display: grid;
+        place-items: center;
+      }
+
+      .brand strong { display: block; font-size: 0.95rem; line-height: 1.2; }
+      .brand span { display: block; font-size: 0.76rem; color: var(--ink-muted); }
+
+      nav.nav-links {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+      }
+
+      nav.nav-links a {
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding: 0.4rem 0.7rem;
+        border-radius: 8px;
+      }
+
+      nav.nav-links a:hover { background: var(--surface-muted); color: var(--ink); }
+      nav.nav-links a.primary-link { background: var(--accent); color: #fff; }
+      nav.nav-links a.primary-link:hover { background: #115e59; }
+
+      main { padding: 2.5rem 0 4rem; }
+
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: clamp(1.5rem, 4vw, 2.75rem);
+        margin-bottom: 2rem;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.55rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 0.85rem;
+        font-size: clamp(1.85rem, 4vw, 2.7rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        max-width: 22ch;
+      }
+
+      .lead {
+        margin: 0 0 1.5rem;
+        color: var(--ink-soft);
+        max-width: 68ch;
+        font-size: 1.03rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.68rem 1.1rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        color: var(--ink);
+        background: var(--surface);
+      }
+
+      .btn:hover { background: var(--surface-muted); }
+      .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-dark:hover { background: #1e293b; }
+
+      section.block { margin-bottom: 2.25rem; }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.45rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-sub {
+        margin: 0.25rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.94rem;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.35rem;
+      }
+
+      .pill {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid var(--accent-border);
+        margin-bottom: 0.65rem;
+      }
+
+      .card h3 { margin: 0 0 0.45rem; font-size: 1.08rem; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+      .card-footer {
+        margin-top: 1rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      .card-footer a { color: var(--accent); text-decoration: none; }
+      .card-footer a:hover { text-decoration: underline; }
+
+      .module-list {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      details.module {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+      }
+
+      details.module[open] { border-color: var(--accent-border); }
+
+      details.module summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      details.module summary::-webkit-details-marker { display: none; }
+
+      .mod-tag {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        background: var(--surface-muted);
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .module-body {
+        margin-top: 0.9rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+        color: var(--ink-soft);
+        font-size: 0.93rem;
+      }
+
+      .module-body ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+      .module-body li { margin-bottom: 0.35rem; }
+
+      .rubric-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        font-size: 0.9rem;
+      }
+
+      .rubric-table th,
+      .rubric-table td {
+        text-align: left;
+        padding: 0.78rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .rubric-table th {
+        background: var(--surface-muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+      }
+
+      .rubric-table tr:last-child td { border-bottom: none; font-weight: 700; }
+
+      .code-box {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .code-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.65rem 1rem;
+        background: #111b2e;
+        font-size: 0.8rem;
+        color: #99f6e4;
+      }
+
+      .copy-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: #e2e8f0;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+      pre { margin: 0; padding: 1rem 1.15rem; overflow-x: auto; font-size: 0.86rem; }
+
+      .note-banner {
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        border-radius: 14px;
+        padding: 1rem 1.2rem;
+        font-size: 0.9rem;
+        color: #134e4a;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1.25rem 0;
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">DW</span>
+          <div>
+            <strong>Desarrollo Web · CUN</strong>
+            <span>Tutorial y Bitácora de la Asignatura</span>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#productos">3 Productos</a>
+          <a href="#modulos">Módulos</a>
+          <a href="#rubrica">Rúbrica ACA</a>
+          <a href="./infraestructura.html">Infraestructura</a>
+          <a
+            class="primary-link"
+            href="https://cun-desarrollo-web-production.up.railway.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Demo en Railway ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Corporación Unificada Nacional · Docente: Pedro Daniel Ospina Arias</p>
+        <h1>Tutorial integral de Desarrollo Web Full-Stack</h1>
+        <p class="lead">
+          Este documento centraliza el proceso de estudio, las bases teóricas y la construcción
+          práctica de la <strong>Actividad de Conocimiento Aplicado (ACA)</strong>: un
+          <em>Sistema de Gestión de Cursos y Tutorías (CUN)</em> desarrollado con
+          <strong>Vue 3</strong>, <strong>Python (FastAPI + uv)</strong>,
+          <strong>PostgreSQL/SQLite</strong>, pruebas automatizadas y despliegue en contenedores
+          Docker multi-cloud.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#modulos">Explorar los módulos de estudio</a>
+          <a class="btn" href="./infraestructura.html">Ver análisis de infraestructura →</a>
+          <a
+            class="btn"
+            href="https://cun-desarrollo-web-production.up.railway.app/docs"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Swagger API (/docs) ↗
+          </a>
+        </div>
+      </section>
+
+      <section id="productos" class="block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Arquitectura del Repositorio</p>
+            <h2>Los 3 productos de esta asignatura</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill">Producto 1 · GitHub Pages</span>
+            <h3>Tutorial de la clase (index.html)</h3>
+            <p>
+              Documento único autocontenido con las unidades del curso, conceptos HTTP/MVC/REST,
+              guías prácticas y notas acumuladas durante el semestre.
+            </p>
+            <div class="card-footer">Estás aquí · <code>desarrollo-web/index.html</code></div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Producto 2 · App Full-Stack</span>
+            <h3>Proyecto ACA: Cursos y Tutorías</h3>
+            <p>
+              Aplicación Full-Stack con <strong>Vue 3 + Vite</strong> en Frontend,
+              <strong>FastAPI + uv + SQLAlchemy</strong> en Backend, CRUD sobre entidades
+              relacionadas y suite de pruebas QA.
+            </p>
+            <div class="card-footer">
+              <a
+                href="https://cun-desarrollo-web-production.up.railway.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Abrir despliegue en vivo ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill">Producto 3 · Cloud &amp; DevOps</span>
+            <h3>Análisis de Infraestructura</h3>
+            <p>
+              Recorrido del código del contenedor multi-stage y comparativa técnica desplegando la
+              misma imagen Docker en <strong>Railway</strong>, <strong>Render</strong>,
+              <strong>AWS ECS (Fargate)</strong> y <strong>Oracle Cloud VM</strong>.
+            </p>
+            <div class="card-footer">
+              <a href="./infraestructura.html">Abrir análisis de infraestructura →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="modulos" class="block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Ruta de Aprendizaje</p>
+            <h2>Recorrido por las temáticas de la materia</h2>
+            <p class="section-sub">
+              Cada unidad conecta los requisitos académicos de la ACA con la implementación real en
+              este repositorio.
+            </p>
+          </div>
+        </div>
+
+        <div class="module-list">
+          <details class="module" open>
+            <summary>
+              <span>Unidad 1 · Fundamentos Web, HTTP/HTTPS y Arquitectura Cliente-Servidor</span>
+              <span class="mod-tag">Actividad 1</span>
+            </summary>
+            <div class="module-body">
+              <p>
+                Separación entre capa de presentación (navegador) y servidor de aplicaciones usando
+                el protocolo HTTP, verbos semánticos (<code>GET</code>, <code>POST</code>,
+                <code>PUT/PATCH</code>, <code>DELETE</code>) y códigos de estado (<code>200</code>,
+                <code>201</code>, <code>400/422</code>, <code>404</code>, <code>500</code>).
+              </p>
+              <ul>
+                <li><strong>Caso de negocio elegido:</strong> Sistema de Gestión de Cursos y Tutorías CUN.</li>
+                <li><strong>Entidades principales:</strong> <code>Cursos</code> (1:N) <code>Tutorías</code> e inscripciones.</li>
+                <li><strong>Contratos API:</strong> JSON estructurado documentado automáticamente con OpenAPI/Swagger.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="module">
+            <summary>
+              <span>Unidad 2 · Frontend Moderno y Responsivo con Vue 3 + Vite</span>
+              <span class="mod-tag">Actividad 2 · 20%</span>
+            </summary>
+            <div class="module-body">
+              <p>
+                Construcción de interfaces desacopladas con <strong>Vue 3</strong> (Composition API
+                <code>&lt;script setup&gt;</code>) y <strong>Vue Router</strong>, garantizando
+                diseño responsivo y validación de formularios en cliente.
+              </p>
+              <ul>
+                <li><strong>4 vistas funcionales:</strong> Dashboard, Catálogo de Cursos, Formulario Crear/Editar y Detalle con Tutorías.</li>
+                <li><strong>Capa de servicios:</strong> Consumo centralizado en <code>frontend/src/services/api.js</code>.</li>
+                <li><strong>Proxy local:</strong> Vite redirige <code>/api</code> hacia FastAPI sin problemas de CORS.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="module">
+            <summary>
+              <span>Unidad 3 · Backend RESTful, Validaciones y Persistencia con FastAPI + uv</span>
+              <span class="mod-tag">Actividad 3 · 20%</span>
+            </summary>
+            <div class="module-body">
+              <p>
+                Servidor Python moderno gestionado con <strong>uv</strong>
+                (<code>pyproject.toml</code> + <code>uv.lock</code>), validación de esquemas con
+                Pydantic y persistencia relacional con SQLAlchemy.
+              </p>
+              <ul>
+                <li><strong>Doble entorno de BD:</strong> SQLite en desarrollo local y PostgreSQL en la nube vía <code>DATABASE_URL</code>.</li>
+                <li><strong>Documentación automática:</strong> Interfaz Swagger interactiva disponible en <code>/docs</code>.</li>
+                <li><strong>SPA Serving:</strong> FastAPI sirve el build de Vue en <code>/</code> y reserva <code>/api/*</code> para JSON.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="module">
+            <summary>
+              <span>Unidad 4 · Pruebas Automatizadas y Aseguramiento de Calidad (QA)</span>
+              <span class="mod-tag">Actividad 4 · 15%</span>
+            </summary>
+            <div class="module-body">
+              <p>
+                Verificación sistemática de flujos exitosos y manejo controlado de errores antes de
+                publicar cada versión.
+              </p>
+              <ul>
+                <li><strong>PyTest + HTTPX:</strong> Ejecución en memoria con <code>TestClient</code> mediante <code>./run.sh test</code>.</li>
+                <li><strong>Smoke Test integrado:</strong> <code>scripts/check.py</code> valida build Vue + API + <code>/local.sh</code>.</li>
+                <li><strong>Colección de API:</strong> Archivo <code>.json</code> exportable para Postman / Thunder Client con ≥ 6 peticiones.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="module">
+            <summary>
+              <span>Unidad 5 · Contenedores Docker, Automatización y Multi-Cloud</span>
+              <span class="mod-tag">Producto 3</span>
+            </summary>
+            <div class="module-body">
+              <p>
+                Empaquetado reproducible en una imagen <strong>Docker multi-stage</strong> y
+                despliegue comparativo en 4 plataformas: Railway, Render, AWS ECS (Fargate) y
+                Oracle Cloud VM.
+              </p>
+              <ul>
+                <li>Orquestador <code>./run.sh</code> y módulos en <code>scripts/</code>.</li>
+                <li>Lanzamiento en cualquier equipo con un solo comando <code>curl</code>.</li>
+                <li>Detalle completo en <a href="./infraestructura.html">infraestructura.html</a>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Prueba Rápida Local</p>
+            <h2>Ejecuta la app en tu PC en 1 línea</h2>
+          </div>
+        </div>
+        <div class="code-box">
+          <div class="code-head">
+            <span>1 contenedor rápido o stack completo (App + PostgreSQL) sin clonar el repo</span>
+            <button class="copy-btn" type="button" id="copy-curl">Copiar</button>
+          </div>
+          <pre><code id="curl-cmd"># Prueba rápida (solo la app):
+docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
+
+# Stack completo con PostgreSQL (estilo Coolify / Oracle VM):
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d</code></pre>
+        </div>
+      </section>
+
+      <section id="rubrica" class="block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Criterios de Evaluación</p>
+            <h2>Rúbrica oficial de la ACA</h2>
+          </div>
+        </div>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Evidencia en este proyecto</th>
+              <th>Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Desarrollo Frontend</td>
+              <td>Vue 3 + Vite + Vue Router, 4+ vistas responsivas y validación en cliente</td>
+              <td>20%</td>
+            </tr>
+            <tr>
+              <td>Desarrollo Backend y Persistencia</td>
+              <td>FastAPI + SQLAlchemy, CRUD sobre Cursos y Tutorías + SQLite/PostgreSQL</td>
+              <td>20%</td>
+            </tr>
+            <tr>
+              <td>Uso de Framework (Plus)</td>
+              <td>Vue 3 + FastAPI + uv + Docker multi-stage</td>
+              <td>15%</td>
+            </tr>
+            <tr>
+              <td>Pruebas de Validación (QA)</td>
+              <td>Suite PyTest automatizada + colección Postman/Thunder Client (.json)</td>
+              <td>15%</td>
+            </tr>
+            <tr>
+              <td>Sustentación Técnica (Video)</td>
+              <td>Demo E2E en vivo en YouTube (máx. 5 min) + ejecución de pruebas</td>
+              <td>15%</td>
+            </tr>
+            <tr>
+              <td>Trabajo en Equipo y Colaboración</td>
+              <td>Repositorio Git, historial de commits y matriz de roles</td>
+              <td>10%</td>
+            </tr>
+            <tr>
+              <td>Documentación y Formato</td>
+              <td>Informe PDF (7 secciones), tutorial web y análisis multi-cloud</td>
+              <td>5%</td>
+            </tr>
+            <tr>
+              <td>TOTAL</td>
+              <td>Actividad de Conocimiento Aplicado (ACA)</td>
+              <td>100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="note-banner">
+        <strong>Bitácora viva:</strong> Esta página está lista para ampliarse con tus resúmenes y
+        apuntes de clase provenientes de OneDrive a medida que avances en cada unidad de la materia.
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>CUN · Asignatura Desarrollo Web · GitHub Pages</span>
+        <span>
+          <a href="./infraestructura.html" style="color: inherit; font-weight: 600">
+            Ver Análisis de Infraestructura →
+          </a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const copyBtn = document.getElementById("copy-curl");
+      const curlCmd = document.getElementById("curl-cmd");
+      if (copyBtn && curlCmd) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(curlCmd.textContent.trim());
+            copyBtn.textContent = "Copiado";
+            setTimeout(() => (copyBtn.textContent = "Copiar"), 1800);
+          } catch {
+            copyBtn.textContent = "Error";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
