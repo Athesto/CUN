@@ -7,7 +7,7 @@
       name="description"
       content="Recorrido interactivo paso a paso de cada parte del código (FastAPI + uv + Vue 3 + PyTest + Docker + run.sh) y análisis de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
     />
-    <title>Recorrido del Código e Infraestructura — Desarrollo Web (CUN)</title>
+    <title>Arquitectura: Código e Infraestructura — Desarrollo Web (CUN)</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -485,10 +485,10 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="brand" href="./index.html">
-          <span class="brand-mark">IF</span>
+          <span class="brand-mark">AR</span>
           <div>
-            <strong>Código e Infraestructura</strong>
-            <span>Producto 3 · Recorrido Técnico &amp; 4 Nubes</span>
+            <strong>Arquitectura del Proyecto</strong>
+            <span>Producto 3 · Recorrido del Código &amp; 4 Nubes</span>
           </div>
         </a>
         <nav class="nav-links" aria-label="Navegación">
@@ -730,13 +730,13 @@
           tag: "Arquitectura",
           title: "Organización del repositorio y separación de capas",
           summary:
-            "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html e infraestructura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
+            "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html y arquitectura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
           why:
-            "Al excluir index.html, infraestructura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
+            "Al excluir index.html, arquitectura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
           file: "desarrollo-web/",
           code: `desarrollo-web/
 ├── index.html                  # [Producto 1] Tutorial de la clase (GitHub Pages)
-├── infraestructura.html        # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
+├── arquitectura.html           # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
 ├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
 ├── docker-compose.yml          # Desarrollo local (build: . + PostgreSQL 16)
 ├── docker-compose.prod.yml     # Usuario final / Oracle VM / Coolify (image: remota + Postgres)

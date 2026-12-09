@@ -3,7 +3,7 @@
 Repositorio de la asignatura **Desarrollo Web (CUN)** organizado en **3 productos**:
 1. **[index.html](./index.html)** — Tutorial y bitácora de la clase en un solo archivo (GitHub Pages).
 2. **Proyecto ACA (`backend/` + `frontend/` + `Dockerfile`)** — *Sistema de Gestión de Cursos y Tutorías (CUN)* construido con **Vue 3 + Vite + Vue Router** y **Python (FastAPI + uv)**.
-3. **[infraestructura.html](./infraestructura.html)** — Análisis del contenedor multi-stage y comparativa de despliegue en **Railway, Render, AWS ECS (Fargate) y Oracle Cloud VM**.
+3. **[arquitectura.html](./arquitectura.html)** — Recorrido interactivo del código (`uv`, FastAPI, Vue 3, PyTest, Docker, `run.sh`) y comparativa de despliegue en **Railway, Render, AWS ECS (Fargate) y Oracle Cloud VM**.
 
 ## Endpoints de la app
 - `GET /` — Interfaz SPA en Vue 3 compilada y servida por FastAPI.
