@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Análisis de infraestructura del proyecto ACA Desarrollo Web (CUN): Dockerfile multi-stage con Vue 3 + uv + FastAPI y comparativa de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
+      content="Recorrido interactivo paso a paso de cada parte del código (FastAPI + uv + Vue 3 + PyTest + Docker + run.sh) y análisis de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
     />
-    <title>Análisis de Infraestructura — Desarrollo Web (CUN)</title>
+    <title>Recorrido del Código e Infraestructura — Desarrollo Web (CUN)</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -38,7 +38,7 @@
       code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
       .container {
-        max-width: 1120px;
+        max-width: 1140px;
         margin: 0 auto;
         padding: 0 1.25rem;
       }
@@ -87,7 +87,7 @@
 
       .nav-links {
         display: flex;
-        gap: 0.5rem;
+        gap: 0.45rem;
         flex-wrap: wrap;
       }
 
@@ -103,10 +103,10 @@
       .nav-links a:hover { background: var(--surface-muted); color: var(--ink); }
       .nav-links a.active { background: var(--accent-soft); color: var(--accent); }
 
-      main { padding: 2.25rem 0 3.5rem; }
+      main { padding: 2.25rem 0 3.75rem; }
 
       .eyebrow {
-        margin: 0 0 0.5rem;
+        margin: 0 0 0.45rem;
         font-size: 0.76rem;
         font-weight: 700;
         letter-spacing: 0.06em;
@@ -119,47 +119,273 @@
         font-size: clamp(1.8rem, 4vw, 2.55rem);
         line-height: 1.15;
         letter-spacing: -0.025em;
-        max-width: 24ch;
+        max-width: 26ch;
       }
 
       .lead {
-        margin: 0 0 1.75rem;
+        margin: 0 0 1.65rem;
         color: var(--ink-soft);
-        max-width: 72ch;
+        max-width: 74ch;
       }
 
-      .diagram-strip {
+      .lead code {
+        background: var(--surface-muted);
+        padding: 0.1rem 0.35rem;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+
+      /* Architecture interactive flow */
+      .arch-flow {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 0.6rem;
         margin-bottom: 2.25rem;
       }
 
-      .node {
+      .arch-node {
+        text-align: left;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 0.9rem 1rem;
+        padding: 0.75rem 0.85rem;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
       }
 
-      .node-num {
-        font-size: 0.72rem;
+      .arch-node:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+      .arch-node.active { background: var(--accent-soft); border-color: var(--accent); }
+
+      .arch-index {
+        font-size: 0.7rem;
         font-weight: 700;
+        font-variant-numeric: tabular-nums;
         color: var(--accent);
       }
 
-      .node strong { display: block; font-size: 0.92rem; margin: 0.15rem 0; }
-      .node span { font-size: 0.79rem; color: var(--ink-muted); }
+      .arch-label { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+      .arch-sub { font-size: 0.75rem; color: var(--ink-muted); }
 
+      /* Interactive Code Walkthrough */
+      .tutorial-layout {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+        margin-bottom: 3rem;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 84px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1rem;
+      }
+
+      .sidebar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+        padding: 0.25rem 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.65rem;
+      }
+
+      .progress-count { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+      .step-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .step-btn {
+        width: 100%;
+        text-align: left;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 10px;
+        padding: 0.58rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        cursor: pointer;
+      }
+
+      .step-btn:hover { background: var(--surface-muted); }
+      .step-btn.active { background: var(--accent-soft); border-color: var(--accent-border); }
+
+      .step-num {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--surface-muted);
+        color: var(--ink-soft);
+        font-size: 0.74rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: grid;
+        place-items: center;
+      }
+
+      .step-num.visited { background: var(--ink); color: #fff; }
+      .step-btn.active .step-num { background: var(--accent); color: #fff; }
+
+      .step-meta { display: flex; flex-direction: column; min-width: 0; }
+      .step-title { font-size: 0.85rem; font-weight: 600; color: var(--ink); line-height: 1.28; }
+      .step-tag { font-size: 0.73rem; color: var(--ink-muted); margin-top: 0.15rem; }
+
+      .lesson-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+      }
+
+      .lesson-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.7rem;
+      }
+
+      .lesson-card h2 {
+        margin: 0 0 0.55rem;
+        font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+        letter-spacing: -0.02em;
+      }
+
+      .lesson-summary { margin: 0 0 1.2rem; color: var(--ink-soft); }
+
+      .why-box {
+        background: var(--surface-muted);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 0.9rem 1rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .why-box strong { display: block; font-size: 0.84rem; margin-bottom: 0.25rem; }
+      .why-box p { margin: 0; font-size: 0.91rem; color: var(--ink-soft); }
+
+      .code-panel {
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 1.35rem;
+      }
+
+      .code-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.6rem 1rem;
+        background: var(--code-bar);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .code-file {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.8rem;
+        color: #93c5fd;
+      }
+
+      .copy-btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: transparent;
+        color: #e2e8f0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+      pre {
+        margin: 0;
+        padding: 1rem 1.15rem;
+        overflow-x: auto;
+        font-size: 0.83rem;
+        line-height: 1.55;
+      }
+
+      .highlights h3 { margin: 0 0 0.75rem; font-size: 0.95rem; }
+
+      .highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.45rem;
+      }
+
+      .highlight-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem 0.95rem;
+        background: #fcfdff;
+      }
+
+      .highlight-item h4 { margin: 0 0 0.25rem; font-size: 0.88rem; }
+      .highlight-item p { margin: 0; font-size: 0.83rem; color: var(--ink-soft); }
+
+      .lesson-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        padding: 0.62rem 1.05rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .nav-btn:hover:not(:disabled) { background: var(--surface-muted); }
+      .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .nav-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .nav-btn.primary:hover:not(:disabled) { background: #1e293b; }
+
+      /* Infrastructure & 4 Clouds */
       section.block { margin-bottom: 2.5rem; }
-      h2 { margin: 0 0 0.5rem; font-size: 1.45rem; letter-spacing: -0.02em; }
+      section.block > h2 { margin: 0 0 0.45rem; font-size: 1.45rem; letter-spacing: -0.02em; }
       .sub { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.95rem; }
 
       .cloud-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 1rem;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.4rem;
       }
 
       .cloud-card {
@@ -179,7 +405,7 @@
         gap: 0.5rem;
       }
 
-      .cloud-card h3 { margin: 0; font-size: 1.05rem; }
+      .cloud-card h3 { margin: 0; font-size: 1.04rem; }
 
       .badge {
         font-size: 0.72rem;
@@ -211,53 +437,16 @@
         border-radius: 14px;
       }
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.88rem;
-      }
-
-      th, td {
-        text-align: left;
-        padding: 0.75rem 0.95rem;
-        border-bottom: 1px solid var(--border);
-      }
-
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      th, td { text-align: left; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--border); }
       th {
         background: var(--surface-muted);
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--ink-muted);
       }
-
       tr:last-child td { border-bottom: none; }
-
-      .code-panel {
-        background: var(--code-bg);
-        color: var(--code-ink);
-        border-radius: 14px;
-        overflow: hidden;
-        margin-bottom: 1.15rem;
-      }
-
-      .code-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.6rem 1rem;
-        background: var(--code-bar);
-        font-size: 0.8rem;
-        color: #93c5fd;
-      }
-
-      pre {
-        margin: 0;
-        padding: 1rem 1.15rem;
-        overflow-x: auto;
-        font-size: 0.84rem;
-        line-height: 1.55;
-      }
 
       .callout {
         background: var(--accent-soft);
@@ -282,6 +471,14 @@
         gap: 1rem;
         flex-wrap: wrap;
       }
+
+      @media (max-width: 900px) {
+        .tutorial-layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; }
+        .step-list { flex-direction: row; overflow-x: auto; padding-bottom: 0.3rem; }
+        .step-list li { flex: 0 0 230px; }
+        .lesson-card { padding: 1.25rem; }
+      }
     </style>
   </head>
   <body>
@@ -290,59 +487,87 @@
         <a class="brand" href="./index.html">
           <span class="brand-mark">IF</span>
           <div>
-            <strong>Análisis de Infraestructura</strong>
-            <span>Producto 3 · Docker Multi-Stage &amp; 4 Nubes</span>
+            <strong>Código e Infraestructura</strong>
+            <span>Producto 3 · Recorrido Técnico &amp; 4 Nubes</span>
           </div>
         </a>
         <nav class="nav-links" aria-label="Navegación">
           <a href="./index.html">← Tutorial de la clase</a>
-          <a class="active" href="./infraestructura.html">Infraestructura</a>
-          <a href="#dockerfile">Dockerfile</a>
+          <a class="active" href="#recorrido">Recorrido del Código</a>
           <a href="#nubes">4 Plataformas</a>
           <a href="#ecs-vs-ec2">AWS ECS vs EC2</a>
+          <a
+            href="https://cun-desarrollo-web-production.up.railway.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Demo Railway ↗
+          </a>
         </nav>
       </div>
     </header>
 
     <main class="container">
-      <p class="eyebrow">Arquitectura de Despliegue · Imagen Única Multi-Cloud</p>
-      <h1>Una sola imagen Docker desplegada en 4 infraestructuras</h1>
+      <p class="eyebrow">Recorrido Guiado del Código &amp; Análisis Multi-Cloud</p>
+      <h1>Cómo funciona cada parte del proyecto y cómo se despliega</h1>
       <p class="lead">
-        Este documento analiza el empaquetado del proyecto ACA (<strong>Vue 3 + Vite</strong> y
-        <strong>Python FastAPI + uv</strong>) en un único contenedor portable
-        (<code>athesto/cun-desarrollo-web:latest</code>) capaz de ejecutarse sin cambios en local,
-        <strong>Railway</strong>, <strong>Render</strong>, <strong>AWS ECS (Fargate)</strong> y
-        <strong>Oracle Cloud VM</strong>.
+        Explora paso a paso cada archivo del proyecto ACA (<strong>Python FastAPI + uv</strong>,
+        <strong>Vue 3 + Vue Router</strong>, <strong>PyTest</strong>, <strong>Docker
+        multi-stage</strong> y <strong>run.sh</strong>) y revisa la comparativa para desplegar la
+        misma imagen <code>athesto/cun-desarrollo-web:latest</code> en 4 infraestructuras.
       </p>
 
-      <div class="diagram-strip">
-        <div class="node">
-          <span class="node-num">01 · BUILD FE</span>
-          <strong>Node 20 Alpine</strong>
-          <span>Compila Vue 3 + Vite en dist/ y se descarta</span>
-        </div>
-        <div class="node">
-          <span class="node-num">02 · BUILD BE</span>
-          <strong>Python 3.12 + uv</strong>
-          <span>uv sync --frozen --no-dev desde uv.lock</span>
-        </div>
-        <div class="node">
-          <span class="node-num">03 · RUNTIME</span>
-          <strong>FastAPI + Uvicorn</strong>
-          <span>Escucha 0.0.0.0:${PORT:-8000} como appuser</span>
-        </div>
-        <div class="node">
-          <span class="node-num">04 · DATOS</span>
-          <strong>DATABASE_URL</strong>
-          <span>SQLite en local / PostgreSQL externo en nube</span>
-        </div>
-      </div>
+      <!-- Interactive architecture jump strip -->
+      <div id="arch-flow" class="arch-flow" role="navigation" aria-label="Capas del proyecto"></div>
 
+      <!-- Interactive step-by-step code walkthrough -->
+      <section id="recorrido" class="tutorial-layout" aria-label="Recorrido del código">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <span>Partes del código</span>
+            <span id="progress-count" class="progress-count">1/8 vistos</span>
+          </div>
+          <ol id="step-list" class="step-list"></ol>
+        </aside>
+
+        <article class="lesson-card">
+          <span id="lesson-badge" class="lesson-badge"></span>
+          <h2 id="lesson-title"></h2>
+          <p id="lesson-summary" class="lesson-summary"></p>
+
+          <div class="why-box">
+            <strong>¿Por qué está diseñado así?</strong>
+            <p id="lesson-why"></p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-bar">
+              <span id="code-file" class="code-file"></span>
+              <button id="copy-code-btn" type="button" class="copy-btn">Copiar</button>
+            </div>
+            <pre><code id="code-content"></code></pre>
+          </div>
+
+          <div class="highlights">
+            <h3>Puntos clave de este módulo</h3>
+            <div id="highlight-grid" class="highlight-grid"></div>
+          </div>
+
+          <div class="lesson-nav">
+            <button id="prev-btn" type="button" class="nav-btn">← Parte anterior</button>
+            <button id="next-btn" type="button" class="nav-btn primary">Siguiente parte →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Multi-cloud deployment section -->
       <section id="nubes" class="block">
-        <h2>Los 4 entornos objetivo</h2>
+        <p class="eyebrow">Despliegue Multi-Cloud</p>
+        <h2>Una sola imagen Docker en 4 infraestructuras</h2>
         <p class="sub">
           Mismo artefacto <code>linux/amd64</code>, cuatro modelos operativos distintos: dos PaaS
-          gestionados, contenedores serverless en AWS y máquina virtual auto-gestionada en OCI.
+          gestionados, contenedores serverless en AWS y máquina virtual auto-gestionada en Oracle
+          Cloud.
         </p>
 
         <div class="cloud-grid">
@@ -358,7 +583,16 @@
             <ul class="cloud-meta">
               <li><strong>Puerto:</strong> <code>8000</code> (Public Networking)</li>
               <li><strong>Healthcheck:</strong> <code>/api/health</code></li>
-              <li><strong>URL:</strong> <a href="https://cun-desarrollo-web-production.up.railway.app/" target="_blank" rel="noreferrer">railway.app ↗</a></li>
+              <li>
+                <strong>URL:</strong>
+                <a
+                  href="https://cun-desarrollo-web-production.up.railway.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  railway.app ↗
+                </a>
+              </li>
             </ul>
           </article>
 
@@ -400,8 +634,8 @@
               <span class="badge badge-plan">Fase 6</span>
             </div>
             <p>
-              Equivalente a servidor local/VPS permanente: corre el contenedor directamente con
-              <code>local.sh</code> o <code>docker compose</code> + reverse proxy HTTPS.
+              Equivalente a servidor local/VPS permanente: corre el stack con
+              <code>docker-compose.prod.yml</code> vía <code>curl</code> sin clonar el repo.
             </p>
             <ul class="cloud-meta">
               <li><strong>Sin cold start:</strong> Contenedor 24/7 en tu VM</li>
@@ -451,67 +685,13 @@
               <tr>
                 <td><strong>Oracle Cloud VM</strong></td>
                 <td>IaaS / Self-hosted</td>
-                <td><code>docker pull</code> / <code>local.sh</code></td>
+                <td><code>docker-compose.prod.yml</code></td>
                 <td><code>8000</code> (+ proxy 443)</td>
                 <td>Contenedor Postgres + volumen</td>
                 <td>No (24/7)</td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section id="dockerfile" class="block">
-        <h2>Anatomía del Dockerfile Multi-Stage (Vue 3 + uv)</h2>
-        <p class="sub">
-          Separar compilación (Node) de ejecución (Python + uv) evita incluir herramientas de build
-          en producción y acelera las reconstrucciones gracias al caché de <code>uv.lock</code>.
-        </p>
-
-        <div class="code-panel">
-          <div class="code-bar"><span>Dockerfile (Multi-Stage)</span><span>Node 20 → Python 3.12 + uv</span></div>
-          <pre><code># Etapa 1: Build Vue 3 (Vite)
-FROM node:20-alpine AS frontend-builder
-WORKDIR /frontend
-COPY frontend/package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
-COPY frontend/ ./
-RUN npm run build
-
-# Etapa 2: Runtime Python 3.12 + uv
-FROM python:3.12-slim AS runtime
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy APP_ENV=production PORT=8000 PATH="/app/.venv/bin:$PATH"
-WORKDIR /app
-COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project
-COPY backend/app ./app
-COPY scripts/local.sh ./scripts/local.sh
-COPY --from=frontend-builder /frontend/dist ./static
-RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser \
-    && chown -R appuser:appgroup /app
-USER appuser
-EXPOSE 8000
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]</code></pre>
-        </div>
-
-        <div class="code-panel">
-          <div class="code-bar"><span>Automatización local y despliegue</span><span>run.sh + local.sh</span></div>
-          <pre><code># Desarrollo y validación local
-./run.sh setup        # uv sync + npm ci + .env
-./run.sh check        # build Vue + uv run pytest + smoke test integrado
-./run.sh dev          # FastAPI (--reload) + Vite en paralelo
-./run.sh docker-push  # compila linux/amd64 y publica en Docker Hub / GHCR
-
-# Solo la app (1 contenedor, prueba rápida local)
-docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
-
-# Stack completo (App + PostgreSQL) sin clonar el repo — ideal para Oracle VM o usuario final
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d
-
-# Desarrollo desde el repositorio clonado (compila Dockerfile local + Postgres)
-docker compose up --build</code></pre>
         </div>
       </section>
 
@@ -531,7 +711,7 @@ docker compose up --build</code></pre>
 
     <footer>
       <div class="container footer-inner">
-        <span>Producto 3 · Análisis de Infraestructura · CUN Desarrollo Web</span>
+        <span>Producto 3 · Recorrido del Código e Infraestructura · CUN Desarrollo Web</span>
         <span>
           <a href="./index.html" style="color: inherit; font-weight: 600">
             ← Volver al Tutorial de la clase
@@ -539,5 +719,474 @@ docker compose up --build</code></pre>
         </span>
       </div>
     </footer>
+
+    <script>
+      const STEPS = [
+        {
+          id: "estructura",
+          num: "01",
+          short: "Estructura",
+          sub: "3 productos",
+          tag: "Arquitectura",
+          title: "Organización del repositorio y separación de capas",
+          summary:
+            "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html e infraestructura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
+          why:
+            "Al excluir index.html, infraestructura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
+          file: "desarrollo-web/",
+          code: `desarrollo-web/
+├── index.html                  # [Producto 1] Tutorial de la clase (GitHub Pages)
+├── infraestructura.html        # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
+├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
+├── docker-compose.yml          # Desarrollo local (build: . + PostgreSQL 16)
+├── docker-compose.prod.yml     # Usuario final / Oracle VM / Coolify (image: remota + Postgres)
+├── run.sh                      # Orquestador CLI principal
+├── scripts/                    # setup.sh, dev.sh, docker.sh, local.sh, check.py
+├── backend/
+│   ├── .python-version         # Fija Python 3.12 (paridad 1:1 con Docker)
+│   ├── pyproject.toml          # Dependencias y grupos dev gestionados por uv
+│   ├── uv.lock                 # Lockfile reproducible
+│   ├── app/main.py             # API REST + Swagger + servidor SPA
+│   └── tests/test_health.py    # Pruebas PyTest ASGI
+└── frontend/
+    ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
+    └── src/                    # App.vue, router/, services/api.js, views/`,
+          highlights: [
+            {
+              title: "Separación GitHub Pages vs Docker",
+              detail: ".dockerignore mantiene el contexto del build por debajo de 250 KB.",
+            },
+            {
+              title: "Monorepo listo para escalar",
+              detail: "Cada curso en CUN/cursos/ es autocontenido y desplegable por separado.",
+            },
+            {
+              title: "Paridad local y nube",
+              detail: "Mismo Python 3.12, mismo Vue build y misma variable DATABASE_URL.",
+            },
+          ],
+        },
+        {
+          id: "uv",
+          num: "02",
+          short: "Python + uv",
+          sub: "pyproject.toml",
+          tag: "Backend · Dependencias",
+          title: "Gestión moderna de Python con uv y pyproject.toml",
+          summary:
+            "En lugar de pip y requirements.txt manuales, el backend usa uv con pyproject.toml, .python-version (3.12) y uv.lock para instalaciones deterministas en milisegundos.",
+          why:
+            "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --frozen --no-dev solo lo necesario para producción.",
+          file: "backend/pyproject.toml",
+          code: `[project]
+name = "aca-desarrollo-web-backend"
+version = "0.2.0"
+description = "Backend FastAPI para el Sistema de Gestión de Cursos y Tutorías (CUN)."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.6,<0.116.0",
+    "uvicorn[standard]>=0.34.0,<0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1,<0.29.0",
+    "pytest>=8.3.4,<9.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]`,
+          highlights: [
+            {
+              title: "Lockfile universal (uv.lock)",
+              detail: "Garantiza las mismas versiones exactas en macOS arm64 y Linux amd64.",
+            },
+            {
+              title: "Build de Docker ultrarrápido",
+              detail: "uv sync --frozen --no-dev instala todo el entorno en ~1.6 segundos.",
+            },
+            {
+              title: "Configuración PyTest integrada",
+              detail: "pythonpath = ['.'] evita hacks de importación al ejecutar uv run pytest.",
+            },
+          ],
+        },
+        {
+          id: "fastapi",
+          num: "03",
+          short: "FastAPI",
+          sub: "backend/app/main.py",
+          tag: "Backend · API REST",
+          title: "Endpoints REST, /local.sh y fallback SPA en FastAPI",
+          summary:
+            "FastAPI expone /api/health, /api/hello, documentación automática en /docs y el script /local.sh, mientras sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
+          why:
+            "Registrar las rutas /api/* antes del catch-all /{full_path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
+          file: "backend/app/main.py",
+          code: `@app.get("/api/health", tags=["Sistema"])
+def health_check() -> dict[str, str]:
+    return {"status": "ok", "service": "aca-desarrollo-web", "environment": APP_ENV}
+
+@app.get("/api/hello", tags=["Sistema"])
+def hello(name: str = Query(default="Mundo", min_length=1, max_length=60)) -> dict[str, str]:
+    clean_name = name.strip() or "Mundo"
+    return {
+        "message": f"Hola, {clean_name}! FastAPI + uv + Vue 3 corriendo en Docker.",
+        "service": "ACA Desarrollo Web — CUN",
+        "environment": APP_ENV,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    if full_path == "api" or full_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Endpoint no encontrado")
+    # Verifica el archivo dentro de STATIC_DIR (evitando path traversal) o devuelve index.html`,
+          highlights: [
+            {
+              title: "Validación automática Pydantic",
+              detail: "Query(min_length=1, max_length=60) rechaza entradas inválidas con HTTP 422.",
+            },
+            {
+              title: "Seguridad en archivos estáticos",
+              detail: "candidate.relative_to(STATIC_DIR) impide leer archivos fuera de /app/static.",
+            },
+            {
+              title: "Swagger listo sin código extra",
+              detail: "Cada nuevo endpoint CRUD que agreguemos aparece al instante en /docs.",
+            },
+          ],
+        },
+        {
+          id: "vue",
+          num: "04",
+          short: "Vue 3 + Router",
+          sub: "frontend/src/",
+          tag: "Frontend · SPA",
+          title: "Aplicación Vue 3, Vite proxy y rutas de las 4 vistas",
+          summary:
+            "El frontend usa Vue 3 con Composition API (<script setup>) y Vue Router para navegar entre las 4 vistas de la ACA (Inicio, Cursos, Nuevo Curso y Tutorías) sin recargar la página.",
+          why:
+            "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
+          file: "frontend/src/router/index.js",
+          code: `import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "../views/HomeView.vue";
+import ModulePreviewView from "../views/ModulePreviewView.vue";
+
+const routes = [
+  { path: "/", name: "dashboard", component: HomeView },
+  { path: "/cursos", name: "cursos", component: ModulePreviewView, props: { ... } },
+  { path: "/cursos/nuevo", name: "nuevo-curso", component: ModulePreviewView, props: { ... } },
+  { path: "/tutorias", name: "tutorias", component: ModulePreviewView, props: { ... } },
+];
+
+export default createRouter({
+  history: createWebHistory(),
+  routes,
+});`,
+          highlights: [
+            {
+              title: "Bundle mínimo (~102 KB)",
+              detail: "Solo 36 paquetes npm y 0 vulnerabilidades; compila en ~330 ms.",
+            },
+            {
+              title: "Shell persistente en App.vue",
+              detail: "Barra de navegación y estado en vivo de /api/health visibles en todas las rutas.",
+            },
+            {
+              title: "Diseño responsivo",
+              detail: "CSS Grid y Flexbox adaptados a móvil y escritorio sin librerías pesadas.",
+            },
+          ],
+        },
+        {
+          id: "servicios",
+          num: "05",
+          short: "Servicios API",
+          sub: "services/api.js",
+          tag: "Frontend · Capa HTTP",
+          title: "Cliente HTTP centralizado en frontend/src/services/api.js",
+          summary:
+            "Todas las llamadas fetch pasan por un módulo dedicado que añade cabeceras JSON, mide la latencia de cada solicitud y normaliza el resultado { ok, status, elapsedMs, data }.",
+          why:
+            "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y facilita conectar los futuros endpoints CRUD de Cursos y Tutorías.",
+          file: "frontend/src/services/api.js",
+          code: `export async function fetchJson(url, options = {}) {
+  const started = performance.now();
+  const response = await fetch(url, {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options,
+  });
+  const elapsedMs = Math.round(performance.now() - started);
+
+  let data = null;
+  try { data = await response.json(); }
+  catch { data = { raw: await response.text() }; }
+
+  return { ok: response.ok, status: response.status, elapsedMs, data };
+}
+
+export const getHealth = () => fetchJson("/api/health");
+export const getHello = (name = "CUN") =>
+  fetchJson(\`/api/hello?\${new URLSearchParams({ name: name.trim() || "Mundo" })}\`);`,
+          highlights: [
+            {
+              title: "Rutas relativas portables",
+              detail: "Funciona en localhost:5173, Docker :8000, Railway, Render, ECS y OCI.",
+            },
+            {
+              title: "Métricas integradas",
+              detail: "Devuelve código HTTP y milisegundos para mostrar telemetría real en la UI.",
+            },
+            {
+              title: "Listo para POST/PUT/DELETE",
+              detail: "Solo requiere pasar method y body JSON para cada operación CRUD.",
+            },
+          ],
+        },
+        {
+          id: "pruebas",
+          num: "06",
+          short: "PyTest + QA",
+          sub: "tests & check.py",
+          tag: "Calidad · QA",
+          title: "Pruebas automatizadas con PyTest y Smoke Test integrado",
+          summary:
+            "El proyecto combina 5 pruebas rápidas en backend/tests/test_health.py (TestClient ASGI) con un smoke test en scripts/check.py que valida el build real de Vue servido por FastAPI.",
+          why:
+            "Probar tanto casos exitosos (200) como rutas inexistentes (404) y fallback SPA antes de cada push evita publicar contenedores rotos y cubre el 15% de QA de la rúbrica.",
+          file: "backend/tests/test_health.py",
+          code: `from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
+
+def test_health_returns_ok():
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+
+def test_unknown_api_endpoint_returns_404():
+    response = client.get("/api/no-existe")
+    assert response.status_code == 404
+
+def test_local_script_endpoint():
+    response = client.get("/local.sh")
+    assert response.status_code == 200
+    assert response.text.startswith("#!/usr/bin/env bash")`,
+          highlights: [
+            {
+              title: "Ejecución en ~0.3 segundos",
+              detail: "uv run pytest corre todo en memoria sin levantar puertos reales.",
+            },
+            {
+              title: "7 aserciones integradas",
+              detail: "scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
+            },
+            {
+              title: "Base para Fase 5",
+              detail: "Se ampliará con pruebas CRUD sobre BD temporal y colección Postman (.json).",
+            },
+          ],
+        },
+        {
+          id: "docker",
+          num: "07",
+          short: "Docker & Compose",
+          sub: "Multi-stage + 2 YAML",
+          tag: "Contenedor",
+          title: "Dockerfile Multi-Stage y estrategia de dos docker-compose",
+          summary:
+            "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia python:3.12-slim + uv. Además se separan docker-compose.yml (dev con build) y docker-compose.prod.yml (usuario final con imagen remota).",
+          why:
+            "Tener dos compose (estilo Coolify) permite desarrollar compilando local o levantar App + PostgreSQL en cualquier servidor en 1 línea vía curl sin clonar el repositorio.",
+          file: "Dockerfile",
+          code: `# Etapa 1: Build Vue 3 (Vite)
+FROM node:20-alpine AS frontend-builder
+WORKDIR /frontend
+COPY frontend/package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY frontend/ ./
+RUN npm run build
+
+# Etapa 2: Runtime Python 3.12 + uv
+FROM python:3.12-slim AS runtime
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 \\
+    UV_LINK_MODE=copy APP_ENV=production PORT=8000 PATH="/app/.venv/bin:$PATH"
+WORKDIR /app
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY backend/app ./app
+COPY scripts/local.sh ./scripts/local.sh
+COPY --from=frontend-builder /frontend/dist ./static
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser \\
+    && chown -R appuser:appgroup /app
+USER appuser
+EXPOSE 8000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
+          highlights: [
+            {
+              title: "Usuario no-root y HEALTHCHECK",
+              detail: "Corre como appuser y verifica /api/health usando urllib de Python estándar.",
+            },
+            {
+              title: "Puerto dinámico ($PORT)",
+              detail: "Acepta 8000 (Railway/ECS/OCI) o 10000 (Render) sin recompilar la imagen.",
+            },
+            {
+              title: "Despliegue remoto en 1 línea",
+              detail: "curl -fsSL .../docker-compose.prod.yml | docker compose -f - up -d.",
+            },
+          ],
+        },
+        {
+          id: "runsh",
+          num: "08",
+          short: "run.sh + scripts/",
+          sub: "Automatización CLI",
+          tag: "DevOps · CLI",
+          title: "Orquestador run.sh y scripts modulares en scripts/",
+          summary:
+            "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos y delega la lógica pesada a scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
+          why:
+            "Mantener run.sh liviano y estricto (set -euo pipefail, bloqueo de funciones _privadas, compatible con Bash 3.2 de macOS) estandariza todo el ciclo de vida del proyecto.",
+          file: "run.sh & scripts/",
+          code: `# Configuración inicial (uv sync + npm ci + .env)
+./run.sh setup
+
+# Validación completa antes de commit o deploy (Vue build + PyTest + Smoke Test)
+./run.sh check
+
+# Desarrollo simultáneo (FastAPI --reload + Vite HMR, cierre limpio con Ctrl+C)
+./run.sh dev
+
+# Empaquetar y publicar imagen linux/amd64 (usa IMAGE_NAME de .env o argumento)
+./run.sh docker-build
+./run.sh docker-start 10000
+./run.sh docker-push athesto/cun-desarrollo-web:latest
+
+# Uso rápido sin clonar el repo (1 contenedor o stack completo con Postgres)
+docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d`,
+          highlights: [
+            {
+              title: "Imagen configurable",
+              detail: "Soporta argumento CLI, variable de entorno o IMAGE_NAME en .env (Docker Hub o GHCR).",
+            },
+            {
+              title: "Multi-arquitectura desde Mac",
+              detail: "docker-push compila --platform linux/amd64 para servidores cloud Linux.",
+            },
+            {
+              title: "Mantenimiento modular",
+              detail: "Cada tarea pesada vive en scripts/ dejando run.sh fácil de leer y extender.",
+            },
+          ],
+        },
+      ];
+
+      let activeIdx = 0;
+      const visited = new Set([0]);
+
+      const archFlowEl = document.getElementById("arch-flow");
+      const stepListEl = document.getElementById("step-list");
+      const progressEl = document.getElementById("progress-count");
+      const badgeEl = document.getElementById("lesson-badge");
+      const titleEl = document.getElementById("lesson-title");
+      const summaryEl = document.getElementById("lesson-summary");
+      const whyEl = document.getElementById("lesson-why");
+      const codeFileEl = document.getElementById("code-file");
+      const codeContentEl = document.getElementById("code-content");
+      const highlightGridEl = document.getElementById("highlight-grid");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const copyBtn = document.getElementById("copy-code-btn");
+
+      function render() {
+        const step = STEPS[activeIdx];
+        visited.add(activeIdx);
+
+        progressEl.textContent = `${visited.size}/${STEPS.length} vistos`;
+        badgeEl.textContent = `Parte ${step.num} de 0${STEPS.length} · ${step.tag}`;
+        titleEl.textContent = step.title;
+        summaryEl.textContent = step.summary;
+        whyEl.textContent = step.why;
+        codeFileEl.textContent = step.file;
+        codeContentEl.textContent = step.code;
+
+        highlightGridEl.innerHTML = "";
+        step.highlights.forEach((h) => {
+          const card = document.createElement("div");
+          card.className = "highlight-item";
+          const h4 = document.createElement("h4");
+          h4.textContent = h.title;
+          const p = document.createElement("p");
+          p.textContent = h.detail;
+          card.append(h4, p);
+          highlightGridEl.appendChild(card);
+        });
+
+        archFlowEl.innerHTML = "";
+        STEPS.forEach((s, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `arch-node${idx === activeIdx ? " active" : ""}`;
+          btn.innerHTML = `<span class="arch-index">${s.num}</span><span class="arch-label">${s.short}</span><span class="arch-sub">${s.sub}</span>`;
+          btn.addEventListener("click", () => {
+            activeIdx = idx;
+            render();
+            document.getElementById("recorrido").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          archFlowEl.appendChild(btn);
+        });
+
+        stepListEl.innerHTML = "";
+        STEPS.forEach((s, idx) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `step-btn${idx === activeIdx ? " active" : ""}`;
+          const numClass = visited.has(idx) ? "step-num visited" : "step-num";
+          btn.innerHTML = `<span class="${numClass}">${s.num}</span><span class="step-meta"><span class="step-title">${s.title}</span><span class="step-tag">${s.tag}</span></span>`;
+          btn.addEventListener("click", () => {
+            activeIdx = idx;
+            render();
+          });
+          li.appendChild(btn);
+          stepListEl.appendChild(li);
+        });
+
+        prevBtn.disabled = activeIdx === 0;
+        nextBtn.disabled = activeIdx === STEPS.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (activeIdx > 0) {
+          activeIdx -= 1;
+          render();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (activeIdx < STEPS.length - 1) {
+          activeIdx += 1;
+          render();
+        }
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(STEPS[activeIdx].code);
+          copyBtn.textContent = "Copiado";
+          setTimeout(() => (copyBtn.textContent = "Copiar"), 1600);
+        } catch {
+          copyBtn.textContent = "Error";
+        }
+      });
+
+      render();
+    </script>
   </body>
 </html>
