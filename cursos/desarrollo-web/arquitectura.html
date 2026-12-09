@@ -5,28 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Recorrido interactivo paso a paso de cada parte del código (FastAPI + uv + Vue 3 + PyTest + Docker + run.sh) y análisis de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
+      content="Recorrido interactivo paso a paso de cada parte del código (FastAPI + uv + Vue 3 + PyTest + Docker + run.sh), cuaderno de preguntas interactivo y análisis de despliegue en Railway, Render, AWS ECS Fargate y Oracle Cloud VM."
     />
     <title>Arquitectura: Código e Infraestructura — Desarrollo Web (CUN)</title>
     <style>
       :root {
         --bg: #f8fafc;
+        --bg-alt: #f1f5f9;
         --surface: #ffffff;
         --surface-muted: #f1f5f9;
         --ink: #0f172a;
         --ink-soft: #475569;
         --ink-muted: #64748b;
         --border: #e2e8f0;
+        --border-strong: #cbd5e1;
         --accent: #1d4ed8;
+        --accent-hover: #1e40af;
         --accent-soft: #eff6ff;
         --accent-border: #bfdbfe;
         --code-bg: #0b1220;
         --code-bar: #111b2e;
+        --code-border: #1e293b;
         --code-ink: #e2e8f0;
+        --term-accent: #60a5fa;
+        --term-amber: #fbbf24;
+        --term-coral: #f87171;
         --ok-bg: #dcfce7;
         --ok-ink: #166534;
+        --warn: #b45309;
         --warn-bg: #fef3c7;
         --warn-ink: #92400e;
+        --danger: #b91c1c;
+        --danger-soft: #fee2e2;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
         line-height: 1.55;
         color: var(--ink);
@@ -34,13 +44,14 @@
       }
 
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body { margin: 0; }
       code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
       .container {
-        max-width: 1140px;
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 0 1.25rem;
+        padding: 0 2.5rem 0 1.25rem;
       }
 
       header.topbar {
@@ -87,6 +98,7 @@
 
       .nav-links {
         display: flex;
+        align-items: center;
         gap: 0.45rem;
         flex-wrap: wrap;
       }
@@ -98,12 +110,15 @@
         color: var(--ink-soft);
         padding: 0.4rem 0.7rem;
         border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
       }
 
       .nav-links a:hover { background: var(--surface-muted); color: var(--ink); }
       .nav-links a.active { background: var(--accent-soft); color: var(--accent); }
 
-      main { padding: 2.25rem 0 3.75rem; }
+      main { padding: 2.25rem 0 4rem; }
 
       .eyebrow {
         margin: 0 0 0.45rem;
@@ -135,10 +150,10 @@
         font-size: 0.9em;
       }
 
-      /* Architecture interactive flow */
+      /* Architecture interactive jump strip */
       .arch-flow {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
         gap: 0.6rem;
         margin-bottom: 2.25rem;
       }
@@ -172,10 +187,11 @@
       /* Interactive Code Walkthrough */
       .tutorial-layout {
         display: grid;
-        grid-template-columns: 290px minmax(0, 1fr);
+        grid-template-columns: 295px minmax(0, 1fr);
         gap: 1.5rem;
         align-items: start;
         margin-bottom: 3rem;
+        scroll-margin-top: 84px;
       }
 
       .sidebar {
@@ -185,6 +201,9 @@
         border: 1px solid var(--border);
         border-radius: 16px;
         padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
       }
 
       .sidebar-header {
@@ -196,12 +215,73 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--ink-muted);
-        padding: 0.25rem 0.5rem 0.75rem;
+        padding: 0.1rem 0.35rem 0.55rem;
         border-bottom: 1px solid var(--border);
-        margin-bottom: 0.65rem;
       }
 
       .progress-count { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+      .progress-track {
+        height: 6px;
+        background: var(--border);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-top: -0.35rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 200ms ease;
+      }
+
+      /* Annotation mode switcher (from muxpm) */
+      .mode-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.6rem 0.7rem;
+      }
+
+      .mode-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin-bottom: 0.45rem;
+      }
+
+      .mode-hint {
+        font-weight: 500;
+        font-size: 0.71rem;
+        color: var(--ink-muted);
+      }
+
+      .mode-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.3rem;
+      }
+
+      .mode-btn {
+        appearance: none;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.32rem 0.45rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+
+      .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
       .step-list {
         list-style: none;
@@ -209,7 +289,7 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        gap: 0.3rem;
       }
 
       .step-btn {
@@ -218,10 +298,10 @@
         border: 1px solid transparent;
         background: transparent;
         border-radius: 10px;
-        padding: 0.58rem;
+        padding: 0.52rem 0.55rem;
         display: flex;
         align-items: flex-start;
-        gap: 0.65rem;
+        gap: 0.6rem;
         cursor: pointer;
       }
 
@@ -230,24 +310,52 @@
 
       .step-num {
         flex: none;
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         border-radius: 8px;
         background: var(--surface-muted);
         color: var(--ink-soft);
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         display: grid;
         place-items: center;
       }
 
-      .step-num.visited { background: var(--ink); color: #fff; }
+      .step-num.done { background: #16a34a; color: #fff; }
       .step-btn.active .step-num { background: var(--accent); color: #fff; }
 
-      .step-meta { display: flex; flex-direction: column; min-width: 0; }
-      .step-title { font-size: 0.85rem; font-weight: 600; color: var(--ink); line-height: 1.28; }
-      .step-tag { font-size: 0.73rem; color: var(--ink-muted); margin-top: 0.15rem; }
+      .step-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+      .step-title { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.28; }
+      .step-tag { font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.12rem; }
+
+      .sidebar-q-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.55rem 0.65rem;
+        border-top: 1px solid var(--border);
+        margin-top: 0.25rem;
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.86rem;
+        font-weight: 700;
+        border-radius: 8px;
+      }
+
+      .sidebar-q-link:hover { background: var(--accent-soft); color: var(--accent); }
+
+      .q-badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.73rem;
+        font-weight: 700;
+        background: var(--bg-alt);
+        color: var(--ink-soft);
+        padding: 0.08rem 0.5rem;
+        border-radius: 99px;
+      }
+
+      .q-badge.has-items { background: var(--accent); color: #fff; }
 
       .lesson-card {
         background: var(--surface);
@@ -255,6 +363,15 @@
         border-radius: 16px;
         padding: 1.75rem;
         box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+      }
+
+      .lesson-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.7rem;
       }
 
       .lesson-badge {
@@ -265,8 +382,24 @@
         background: var(--accent-soft);
         padding: 0.25rem 0.65rem;
         border-radius: 999px;
-        margin-bottom: 0.7rem;
       }
+
+      .done-btn {
+        appearance: none;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.34rem 0.75rem;
+        border-radius: 99px;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+
+      .done-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .done-btn.is-done { background: #16a34a; border-color: #16a34a; color: #fff; }
 
       .lesson-card h2 {
         margin: 0 0 0.55rem;
@@ -291,7 +424,7 @@
         background: var(--code-bg);
         color: var(--code-ink);
         border-radius: 12px;
-        overflow: hidden;
+        overflow: visible;
         margin-bottom: 1.35rem;
       }
 
@@ -302,6 +435,7 @@
         gap: 0.75rem;
         padding: 0.6rem 1rem;
         background: var(--code-bar);
+        border-radius: 12px 12px 0 0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
@@ -358,26 +492,391 @@
         padding-top: 1.1rem;
         border-top: 1px solid var(--border);
         flex-wrap: wrap;
+        margin-top: 1.25rem;
       }
 
-      .nav-btn {
-        padding: 0.62rem 1.05rem;
-        border-radius: 10px;
-        font-size: 0.88rem;
+      .nav-btn,
+      .btn {
+        appearance: none;
+        padding: 0.56rem 1rem;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 0.86rem;
         font-weight: 600;
         cursor: pointer;
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-strong);
         background: var(--surface);
         color: var(--ink);
+        white-space: nowrap;
+        transition: all 140ms ease;
       }
 
-      .nav-btn:hover:not(:disabled) { background: var(--surface-muted); }
-      .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      .nav-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-      .nav-btn.primary:hover:not(:disabled) { background: #1e293b; }
+      .nav-btn:hover:not(:disabled),
+      .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+      .nav-btn:disabled,
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .nav-btn.primary,
+      .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .nav-btn.primary:hover:not(:disabled),
+      .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+      .btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+      /* Per-chapter question box */
+      .chapter-ask {
+        margin-top: 1.25rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+      }
+
+      .chapter-ask-label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin-bottom: 0.5rem;
+      }
+
+      .ask-row {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .ask-input,
+      .ask-select {
+        flex: 1;
+        min-width: 0;
+        padding: 0.5rem 0.72rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.89rem;
+      }
+
+      .ask-select {
+        flex: 0 0 auto;
+        max-width: 245px;
+      }
+
+      .ask-input:focus,
+      .ask-select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .mini-q-list {
+        list-style: none;
+        margin: 0.65rem 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .mini-q-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.45rem 0.65rem;
+      }
+
+      .q-kind-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 19px;
+        height: 19px;
+        border-radius: 99px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        flex-shrink: 0;
+        margin-top: 2px;
+        background: var(--accent-soft);
+        color: var(--accent-hover);
+      }
+
+      .q-kind-dot.is-note { background: var(--warn-bg); color: var(--warn-ink); }
+      .q-kind-dot.is-resolved { background: var(--bg-alt); color: var(--ink-muted); }
+
+      .q-text {
+        flex: 1;
+        min-width: 0;
+        cursor: text;
+        word-break: break-word;
+      }
+
+      .q-quote-chip {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        color: var(--accent-hover);
+        background: var(--accent-soft);
+        padding: 0.05rem 0.38rem;
+        border-radius: 4px;
+        margin-right: 0.35rem;
+      }
+
+      .q-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.15rem;
+        flex-shrink: 0;
+      }
+
+      .q-icon-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.18rem 0.35rem;
+        border-radius: 5px;
+      }
+
+      .q-icon-btn:hover { color: var(--accent); background: var(--accent-soft); }
+      .q-icon-btn.del:hover { color: var(--danger); background: var(--danger-soft); }
+
+      .q-edit-form {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        width: 100%;
+      }
+
+      .q-edit-input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.3rem 0.55rem;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.88rem;
+      }
+
+      .q-btn-sm { padding: 0.25rem 0.55rem; font-size: 0.78rem; }
+
+      /* Annotatable blocks & 3 visual modes */
+      [data-ann-block] { position: relative; }
+
+      .margin-pins {
+        position: absolute;
+        top: 0.15rem;
+        right: -2.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        z-index: 6;
+      }
+
+      .code-panel > .margin-pins { top: 0.6rem; }
+
+      .ann-pin {
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 99px;
+        border: 1.5px solid var(--accent);
+        background: var(--surface);
+        color: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+        transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+      }
+
+      .ann-pin:hover { transform: scale(1.12); background: var(--accent); color: #fff; }
+      .ann-pin.is-note { border-color: var(--warn); color: var(--warn); }
+      .ann-pin.is-note:hover { background: var(--warn); color: #fff; }
+      .ann-pin.is-resolved { border-color: var(--border-strong); color: var(--ink-muted); }
+      .ann-pin.is-resolved:hover { background: var(--ink-muted); border-color: var(--ink-muted); color: #fff; }
+
+      .ann-sup {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: super;
+        width: 15px;
+        height: 15px;
+        margin: 0 1px 0 2px;
+        border-radius: 99px;
+        border: 1px solid var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .ann-sup:hover { background: var(--accent); color: #fff; }
+      .ann-sup.is-note { border-color: var(--warn); background: var(--warn-bg); color: var(--warn-ink); }
+      .ann-sup.is-resolved { border-color: var(--border-strong); background: var(--bg-alt); color: var(--ink-muted); }
+      .code-panel .ann-sup { background: #1e293b; border-color: var(--term-accent); color: var(--term-accent); }
+      .code-panel .ann-sup.is-note { border-color: var(--term-amber); color: var(--term-amber); }
+
+      .ann-dotted {
+        border-bottom: 1.5px dotted var(--accent);
+        cursor: pointer;
+        padding-bottom: 1px;
+      }
+      .ann-dotted:hover { border-bottom-style: solid; }
+      .ann-dotted.is-note { border-bottom-color: var(--warn); }
+      .ann-dotted.is-resolved { border-bottom-color: var(--ink-muted); }
+      .code-panel .ann-dotted { border-bottom-color: var(--term-accent); }
+      .code-panel .ann-dotted.is-note { border-bottom-color: var(--term-amber); }
+
+      /* Floating popovers */
+      .float-pop {
+        position: fixed;
+        z-index: 120;
+        display: none;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border: 1px solid var(--code-border);
+        border-radius: 10px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+        padding: 0.45rem;
+        max-width: min(360px, calc(100vw - 24px));
+      }
+
+      .float-pop.open { display: block; }
+
+      .sel-toolbar { display: flex; align-items: center; gap: 0.35rem; }
+
+      .sel-action {
+        appearance: none;
+        border: 1px solid var(--code-border);
+        background: var(--code-bar);
+        color: var(--code-ink);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.36rem 0.7rem;
+        border-radius: 7px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .sel-action:hover { border-color: var(--term-accent); color: var(--term-accent); }
+      .sel-action.note:hover { border-color: var(--term-amber); color: var(--term-amber); }
+
+      .sel-composer {
+        display: none;
+        padding: 0.35rem;
+        width: min(336px, calc(100vw - 36px));
+      }
+
+      .sel-composer.open { display: block; }
+
+      .pop-quote {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--term-accent);
+        background: rgba(255, 255, 255, 0.06);
+        border-left: 2px solid var(--term-accent);
+        padding: 0.28rem 0.5rem;
+        border-radius: 0 5px 5px 0;
+        margin-bottom: 0.45rem;
+        word-break: break-word;
+      }
+
+      .pop-quote.is-note { color: var(--term-amber); border-left-color: var(--term-amber); }
+
+      .pop-input {
+        width: 100%;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--code-border);
+        border-radius: 6px;
+        background: var(--code-bar);
+        color: var(--code-ink);
+        font-family: inherit;
+        font-size: 0.88rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .pop-input:focus { outline: 1.5px solid var(--term-accent); }
+      .pop-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+
+      .pop-btn {
+        appearance: none;
+        border: 1px solid var(--code-border);
+        background: var(--code-bar);
+        color: var(--code-ink);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.3rem 0.6rem;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .pop-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .pop-btn.del:hover { border-color: var(--term-coral); color: var(--term-coral); }
+
+      .pin-card {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--border-strong);
+        padding: 0.75rem 0.85rem;
+        width: min(350px, calc(100vw - 24px));
+      }
+
+      .pin-card .pop-quote {
+        color: var(--accent-hover);
+        background: var(--accent-soft);
+        border-left-color: var(--accent);
+      }
+
+      .pin-card .pop-quote.is-note {
+        color: var(--warn-ink);
+        background: var(--warn-bg);
+        border-left-color: var(--warn);
+      }
+
+      .pin-card-text { font-size: 0.9rem; margin: 0 0 0.6rem; word-break: break-word; }
+
+      .pin-card .pop-btn {
+        background: var(--bg);
+        color: var(--ink-soft);
+        border-color: var(--border-strong);
+      }
+
+      .pin-card .pop-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-hover);
+      }
+
+      .pin-card .pop-input {
+        background: var(--bg);
+        color: var(--ink);
+        border-color: var(--border-strong);
+      }
 
       /* Infrastructure & 4 Clouds */
-      section.block { margin-bottom: 2.5rem; }
+      section.block { margin-bottom: 2.75rem; scroll-margin-top: 84px; }
       section.block > h2 { margin: 0 0 0.45rem; font-size: 1.45rem; letter-spacing: -0.02em; }
       .sub { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.95rem; }
 
@@ -398,13 +897,7 @@
         gap: 0.55rem;
       }
 
-      .cloud-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
+      .cloud-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
       .cloud-card h3 { margin: 0; font-size: 1.04rem; }
 
       .badge {
@@ -457,6 +950,74 @@
         color: #1e3a8a;
       }
 
+      /* Questions Hub */
+      .questions-hub {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 2px solid var(--accent);
+        scroll-margin-top: 84px;
+      }
+
+      .hub-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .questions-hub h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.75rem); }
+
+      .q-empty {
+        padding: 1.2rem;
+        border: 1px dashed var(--border-strong);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        margin: 1rem 0;
+      }
+
+      .q-group {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        margin: 0.8rem 0;
+      }
+
+      .q-group-title {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        display: block;
+      }
+
+      .q-group-title button {
+        appearance: none;
+        border: none;
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .q-group-title button:hover { text-decoration: underline; }
+
+      .hub-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+
+      .copy-feedback { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+
       footer {
         border-top: 1px solid var(--border);
         background: var(--surface);
@@ -465,19 +1026,18 @@
         color: var(--ink-muted);
       }
 
-      .footer-inner {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        flex-wrap: wrap;
-      }
+      .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
       @media (max-width: 900px) {
+        .container { padding: 0 1.1rem; }
         .tutorial-layout { grid-template-columns: 1fr; }
         .sidebar { position: static; }
         .step-list { flex-direction: row; overflow-x: auto; padding-bottom: 0.3rem; }
         .step-list li { flex: 0 0 230px; }
         .lesson-card { padding: 1.25rem; }
+        .margin-pins { position: static; flex-direction: row; margin-top: 0.4rem; }
+        .ask-row { flex-direction: column; }
+        .ask-select { max-width: none; }
       }
     </style>
   </head>
@@ -492,16 +1052,20 @@
           </div>
         </a>
         <nav class="nav-links" aria-label="Navegación">
-          <a href="./index.html">← Tutorial de la clase</a>
-          <a class="active" href="#recorrido">Recorrido del Código</a>
+          <a href="./index.html">← Tutorial</a>
+          <a class="active" href="#recorrido">Código</a>
           <a href="#nubes">4 Plataformas</a>
           <a href="#ecs-vs-ec2">AWS ECS vs EC2</a>
+          <a href="#mis-preguntas" id="topbar-q-link">
+            <span>Mis preguntas</span>
+            <span class="q-badge" id="topbar-q-count">0</span>
+          </a>
           <a
             href="https://cun-desarrollo-web-production.up.railway.app/"
             target="_blank"
             rel="noreferrer"
           >
-            Demo Railway ↗
+            Demo ↗
           </a>
         </nav>
       </div>
@@ -513,25 +1077,49 @@
       <p class="lead">
         Explora paso a paso cada archivo del proyecto ACA (<strong>Python FastAPI + uv</strong>,
         <strong>Vue 3 + Vue Router</strong>, <strong>PyTest</strong>, <strong>Docker
-        multi-stage</strong> y <strong>run.sh</strong>) y revisa la comparativa para desplegar la
-        misma imagen <code>athesto/cun-desarrollo-web:latest</code> en 4 infraestructuras.
+        multi-stage</strong> y <strong>run.sh</strong>). <strong>Tip:</strong> selecciona
+        cualquier texto o línea de código para anotar una <code>? Pregunta</code> o un
+        <code>! Apunte</code> y exportarlos en Markdown al final.
       </p>
 
-      <!-- Interactive architecture jump strip -->
       <div id="arch-flow" class="arch-flow" role="navigation" aria-label="Capas del proyecto"></div>
 
-      <!-- Interactive step-by-step code walkthrough -->
       <section id="recorrido" class="tutorial-layout" aria-label="Recorrido del código">
         <aside class="sidebar">
           <div class="sidebar-header">
-            <span>Partes del código</span>
-            <span id="progress-count" class="progress-count">1/8 vistos</span>
+            <span>Progreso</span>
+            <span id="progress-count" class="progress-count">0 / 8</span>
           </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="mode-box">
+            <div class="mode-label">
+              <span>Estilo de marcas</span>
+              <span class="mode-hint">Selecciona texto</span>
+            </div>
+            <div class="mode-grid" role="group" aria-label="Estilo visual de anotaciones">
+              <button type="button" class="mode-btn" data-ann-mode-btn="margin">1. Margen</button>
+              <button type="button" class="mode-btn" data-ann-mode-btn="sup">2. Superíndice</button>
+              <button type="button" class="mode-btn" data-ann-mode-btn="dotted">3. Punteado</button>
+              <button type="button" class="mode-btn" data-ann-mode-btn="hidden">Ocultar</button>
+            </div>
+          </div>
+
           <ol id="step-list" class="step-list"></ol>
+
+          <a href="#mis-preguntas" id="sidebar-q-link" class="sidebar-q-link">
+            <span>Mis preguntas</span>
+            <span class="q-badge" id="sidebar-q-count">0</span>
+          </a>
         </aside>
 
-        <article class="lesson-card">
-          <span id="lesson-badge" class="lesson-badge"></span>
+        <article id="lesson-card" class="lesson-card" data-chapter-scope="">
+          <div class="lesson-top-row">
+            <span id="lesson-badge" class="lesson-badge"></span>
+            <button id="done-btn" type="button" class="done-btn">Marcar entendido</button>
+          </div>
           <h2 id="lesson-title"></h2>
           <p id="lesson-summary" class="lesson-summary"></p>
 
@@ -553,6 +1141,22 @@
             <div id="highlight-grid" class="highlight-grid"></div>
           </div>
 
+          <div class="chapter-ask">
+            <label class="chapter-ask-label" for="lesson-ask-input">
+              ¿Te quedó alguna duda en esta parte?
+            </label>
+            <form class="ask-row" id="lesson-ask-form">
+              <input
+                type="text"
+                id="lesson-ask-input"
+                class="ask-input"
+                placeholder="Anota tu pregunta aquí (Enter para guardarla)..."
+              />
+              <button type="submit" class="btn">+ Guardar duda</button>
+            </form>
+            <ul id="lesson-mini-list" class="mini-q-list"></ul>
+          </div>
+
           <div class="lesson-nav">
             <button id="prev-btn" type="button" class="nav-btn">← Parte anterior</button>
             <button id="next-btn" type="button" class="nav-btn primary">Siguiente parte →</button>
@@ -560,8 +1164,7 @@
         </article>
       </section>
 
-      <!-- Multi-cloud deployment section -->
-      <section id="nubes" class="block">
+      <section id="nubes" class="block" data-chapter-scope="nubes">
         <p class="eyebrow">Despliegue Multi-Cloud</p>
         <h2>Una sola imagen Docker en 4 infraestructuras</h2>
         <p class="sub">
@@ -693,9 +1296,25 @@
             </tbody>
           </table>
         </div>
+
+        <div class="chapter-ask">
+          <label class="chapter-ask-label" for="nubes-ask-input">
+            ¿Dudas sobre Railway, Render, AWS ECS u Oracle Cloud VM?
+          </label>
+          <form class="ask-row" id="nubes-ask-form">
+            <input
+              type="text"
+              id="nubes-ask-input"
+              class="ask-input"
+              placeholder="Anota tu duda de despliegue aquí..."
+            />
+            <button type="submit" class="btn">+ Guardar duda</button>
+          </form>
+          <ul id="nubes-mini-list" class="mini-q-list"></ul>
+        </div>
       </section>
 
-      <section id="ecs-vs-ec2" class="block">
+      <section id="ecs-vs-ec2" class="block" data-chapter-scope="ecs">
         <h2>AWS ECS (Fargate) vs. EC2: qué cambia</h2>
         <div class="callout">
           <strong>Diferencia clave:</strong> En <strong>EC2</strong> aprovisionas una máquina
@@ -707,11 +1326,62 @@
           generaremos <code>infra/aws-ecs/task-definition.json</code> y el paso a paso completo.
         </div>
       </section>
+
+      <!-- Questions Notebook Hub -->
+      <section id="mis-preguntas" class="questions-hub" aria-labelledby="hub-title">
+        <div class="hub-header-row">
+          <div>
+            <p class="eyebrow">Cuaderno de dudas</p>
+            <h2 id="hub-title">Mis preguntas y apuntes de arquitectura</h2>
+          </div>
+          <button type="button" class="btn" id="btn-return-reading" style="display: none">
+            ← Volver donde estaba
+          </button>
+        </div>
+        <p class="sub">
+          Anota tus dudas en cada parte del código, selecciona cualquier texto para marcarlo con
+          <code>?</code> o <code>!</code>, o agrégalas aquí abajo. Todo se guarda en tu navegador y
+          puedes copiarlo en Markdown listo para el chat o descargarlo como <code>.md</code>.
+        </p>
+
+        <form class="ask-row" id="hub-ask-form">
+          <select class="ask-select" id="hub-chapter-select" aria-label="Sección">
+            <option value="General">General</option>
+          </select>
+          <input
+            type="text"
+            class="ask-input"
+            id="hub-ask-input"
+            placeholder="Escribe una pregunta general o sobre algún archivo..."
+            aria-label="Nueva pregunta"
+          />
+          <button type="submit" class="btn btn-primary">Agregar</button>
+        </form>
+
+        <div id="hub-questions-list"></div>
+
+        <div class="code-panel" id="hub-preview-card" style="display: none; margin-top: 1rem">
+          <div class="code-bar">
+            <span class="code-file">Resumen Markdown listo para pegar en el chat</span>
+            <span id="hub-preview-count" style="font-size: 0.78rem; color: #93c5fd">0 preguntas</span>
+          </div>
+          <pre><code id="hub-markdown-preview"></code></pre>
+        </div>
+
+        <div class="hub-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-q">
+            Copiar preguntas para el chat
+          </button>
+          <button type="button" class="btn" id="btn-download-q">Descargar .md</button>
+          <button type="button" class="btn btn-danger" id="btn-clear-q">Borrar todas</button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
-        <span>Producto 3 · Recorrido del Código e Infraestructura · CUN Desarrollo Web</span>
+        <span>Producto 3 · Arquitectura: Código e Infraestructura · CUN Desarrollo Web</span>
         <span>
           <a href="./index.html" style="color: inherit; font-weight: 600">
             ← Volver al Tutorial de la clase
@@ -720,21 +1390,72 @@
       </div>
     </footer>
 
+    <!-- Floating selection popover (? Preguntar / ! Apunte) -->
+    <div class="float-pop" id="sel-popover" role="dialog" aria-label="Anotar selección">
+      <div class="sel-toolbar" id="sel-toolbar">
+        <button type="button" class="sel-action" id="sel-btn-q"><span>?</span> Preguntar</button>
+        <button type="button" class="sel-action note" id="sel-btn-n"><span>!</span> Apunte</button>
+      </div>
+      <form class="sel-composer" id="sel-composer">
+        <div class="pop-quote" id="sel-quote"></div>
+        <input
+          type="text"
+          class="pop-input"
+          id="sel-input"
+          placeholder="Escribe tu duda o apunte..."
+          aria-label="Texto de la anotación"
+        />
+        <div class="pop-row">
+          <button type="button" class="pop-btn" id="sel-cancel">Cancelar</button>
+          <button type="submit" class="pop-btn primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Floating pin inspector popover -->
+    <div class="float-pop pin-card" id="pin-popover" role="dialog" aria-label="Detalle de anotación">
+      <div class="pop-quote" id="pin-quote" style="display: none"></div>
+      <p class="pin-card-text" id="pin-text"></p>
+      <form id="pin-edit-form" style="display: none">
+        <input type="text" class="pop-input" id="pin-edit-input" aria-label="Editar anotación" />
+        <div class="pop-row" style="margin-bottom: 0.45rem">
+          <button type="button" class="pop-btn" id="pin-edit-cancel">Cancelar</button>
+          <button type="submit" class="pop-btn primary">Guardar</button>
+        </div>
+      </form>
+      <div class="pop-row" id="pin-controls">
+        <div style="display: flex; gap: 0.25rem">
+          <button type="button" class="pop-btn" data-set-kind="question" title="Duda">?</button>
+          <button type="button" class="pop-btn" data-set-kind="note" title="Apunte">!</button>
+          <button type="button" class="pop-btn" data-set-kind="resolved" title="Resuelta">✓</button>
+        </div>
+        <div style="display: flex; gap: 0.25rem">
+          <button type="button" class="pop-btn" id="pin-btn-edit" title="Editar">✎</button>
+          <button type="button" class="pop-btn del" id="pin-btn-del" title="Eliminar">×</button>
+        </div>
+      </div>
+    </div>
+
     <script>
-      const STEPS = [
-        {
-          id: "estructura",
-          num: "01",
-          short: "Estructura",
-          sub: "3 productos",
-          tag: "Arquitectura",
-          title: "Organización del repositorio y separación de capas",
-          summary:
-            "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html y arquitectura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
-          why:
-            "Al excluir index.html, arquitectura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
-          file: "desarrollo-web/",
-          code: `desarrollo-web/
+      (function () {
+        var DONE_KEY = "desarrollo_web_arq_done_v1";
+        var QUESTIONS_KEY = "desarrollo_web_arq_questions_v1";
+        var MODE_KEY = "desarrollo_web_arq_ann_mode_v1";
+
+        var STEPS = [
+          {
+            id: "estructura",
+            num: "01",
+            short: "Estructura",
+            sub: "3 productos",
+            tag: "Arquitectura",
+            title: "Organización del repositorio y separación de capas",
+            summary:
+              "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html y arquitectura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
+            why:
+              "Al excluir index.html, arquitectura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
+            file: "desarrollo-web/",
+            code: `desarrollo-web/
 ├── index.html                  # [Producto 1] Tutorial de la clase (GitHub Pages)
 ├── arquitectura.html           # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
 ├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
@@ -751,34 +1472,34 @@
 └── frontend/
     ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
     └── src/                    # App.vue, router/, services/api.js, views/`,
-          highlights: [
-            {
-              title: "Separación GitHub Pages vs Docker",
-              detail: ".dockerignore mantiene el contexto del build por debajo de 250 KB.",
-            },
-            {
-              title: "Monorepo listo para escalar",
-              detail: "Cada curso en CUN/cursos/ es autocontenido y desplegable por separado.",
-            },
-            {
-              title: "Paridad local y nube",
-              detail: "Mismo Python 3.12, mismo Vue build y misma variable DATABASE_URL.",
-            },
-          ],
-        },
-        {
-          id: "uv",
-          num: "02",
-          short: "Python + uv",
-          sub: "pyproject.toml",
-          tag: "Backend · Dependencias",
-          title: "Gestión moderna de Python con uv y pyproject.toml",
-          summary:
-            "En lugar de pip y requirements.txt manuales, el backend usa uv con pyproject.toml, .python-version (3.12) y uv.lock para instalaciones deterministas en milisegundos.",
-          why:
-            "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --frozen --no-dev solo lo necesario para producción.",
-          file: "backend/pyproject.toml",
-          code: `[project]
+            highlights: [
+              {
+                title: "Separación GitHub Pages vs Docker",
+                detail: ".dockerignore mantiene el contexto del build por debajo de 250 KB.",
+              },
+              {
+                title: "Monorepo listo para escalar",
+                detail: "Cada curso en CUN/cursos/ es autocontenido y desplegable por separado.",
+              },
+              {
+                title: "Paridad local y nube",
+                detail: "Mismo Python 3.12, mismo Vue build y misma variable DATABASE_URL.",
+              },
+            ],
+          },
+          {
+            id: "uv",
+            num: "02",
+            short: "Python + uv",
+            sub: "pyproject.toml",
+            tag: "Backend · Dependencias",
+            title: "Gestión moderna de Python con uv y pyproject.toml",
+            summary:
+              "En lugar de pip y requirements.txt manuales, el backend usa uv con pyproject.toml, .python-version (3.12) y uv.lock para instalaciones deterministas en milisegundos.",
+            why:
+              "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --frozen --no-dev solo lo necesario para producción.",
+            file: "backend/pyproject.toml",
+            code: `[project]
 name = "aca-desarrollo-web-backend"
 version = "0.2.0"
 description = "Backend FastAPI para el Sistema de Gestión de Cursos y Tutorías (CUN)."
@@ -797,34 +1518,34 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]`,
-          highlights: [
-            {
-              title: "Lockfile universal (uv.lock)",
-              detail: "Garantiza las mismas versiones exactas en macOS arm64 y Linux amd64.",
-            },
-            {
-              title: "Build de Docker ultrarrápido",
-              detail: "uv sync --frozen --no-dev instala todo el entorno en ~1.6 segundos.",
-            },
-            {
-              title: "Configuración PyTest integrada",
-              detail: "pythonpath = ['.'] evita hacks de importación al ejecutar uv run pytest.",
-            },
-          ],
-        },
-        {
-          id: "fastapi",
-          num: "03",
-          short: "FastAPI",
-          sub: "backend/app/main.py",
-          tag: "Backend · API REST",
-          title: "Endpoints REST, /local.sh y fallback SPA en FastAPI",
-          summary:
-            "FastAPI expone /api/health, /api/hello, documentación automática en /docs y el script /local.sh, mientras sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
-          why:
-            "Registrar las rutas /api/* antes del catch-all /{full_path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
-          file: "backend/app/main.py",
-          code: `@app.get("/api/health", tags=["Sistema"])
+            highlights: [
+              {
+                title: "Lockfile universal (uv.lock)",
+                detail: "Garantiza las mismas versiones exactas en macOS arm64 y Linux amd64.",
+              },
+              {
+                title: "Build de Docker ultrarrápido",
+                detail: "uv sync --frozen --no-dev instala todo el entorno en ~1.6 segundos.",
+              },
+              {
+                title: "Configuración PyTest integrada",
+                detail: "pythonpath = ['.'] evita hacks de importación al ejecutar uv run pytest.",
+              },
+            ],
+          },
+          {
+            id: "fastapi",
+            num: "03",
+            short: "FastAPI",
+            sub: "backend/app/main.py",
+            tag: "Backend · API REST",
+            title: "Endpoints REST, /local.sh y fallback SPA en FastAPI",
+            summary:
+              "FastAPI expone /api/health, /api/hello, documentación automática en /docs y el script /local.sh, mientras sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
+            why:
+              "Registrar las rutas /api/* antes del catch-all /{full_path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
+            file: "backend/app/main.py",
+            code: `@app.get("/api/health", tags=["Sistema"])
 def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "aca-desarrollo-web", "environment": APP_ENV}
 
@@ -843,34 +1564,34 @@ def serve_spa(full_path: str):
     if full_path == "api" or full_path.startswith("api/"):
         raise HTTPException(status_code=404, detail="Endpoint no encontrado")
     # Verifica el archivo dentro de STATIC_DIR (evitando path traversal) o devuelve index.html`,
-          highlights: [
-            {
-              title: "Validación automática Pydantic",
-              detail: "Query(min_length=1, max_length=60) rechaza entradas inválidas con HTTP 422.",
-            },
-            {
-              title: "Seguridad en archivos estáticos",
-              detail: "candidate.relative_to(STATIC_DIR) impide leer archivos fuera de /app/static.",
-            },
-            {
-              title: "Swagger listo sin código extra",
-              detail: "Cada nuevo endpoint CRUD que agreguemos aparece al instante en /docs.",
-            },
-          ],
-        },
-        {
-          id: "vue",
-          num: "04",
-          short: "Vue 3 + Router",
-          sub: "frontend/src/",
-          tag: "Frontend · SPA",
-          title: "Aplicación Vue 3, Vite proxy y rutas de las 4 vistas",
-          summary:
-            "El frontend usa Vue 3 con Composition API (<script setup>) y Vue Router para navegar entre las 4 vistas de la ACA (Inicio, Cursos, Nuevo Curso y Tutorías) sin recargar la página.",
-          why:
-            "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
-          file: "frontend/src/router/index.js",
-          code: `import { createRouter, createWebHistory } from "vue-router";
+            highlights: [
+              {
+                title: "Validación automática Pydantic",
+                detail: "Query(min_length=1, max_length=60) rechaza entradas inválidas con HTTP 422.",
+              },
+              {
+                title: "Seguridad en archivos estáticos",
+                detail: "candidate.relative_to(STATIC_DIR) impide leer archivos fuera de /app/static.",
+              },
+              {
+                title: "Swagger listo sin código extra",
+                detail: "Cada nuevo endpoint CRUD que agreguemos aparece al instante en /docs.",
+              },
+            ],
+          },
+          {
+            id: "vue",
+            num: "04",
+            short: "Vue 3 + Router",
+            sub: "frontend/src/",
+            tag: "Frontend · SPA",
+            title: "Aplicación Vue 3, Vite proxy y rutas de las 4 vistas",
+            summary:
+              "El frontend usa Vue 3 con Composition API (<script setup>) y Vue Router para navegar entre las 4 vistas de la ACA (Inicio, Cursos, Nuevo Curso y Tutorías) sin recargar la página.",
+            why:
+              "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
+            file: "frontend/src/router/index.js",
+            code: `import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
 import ModulePreviewView from "../views/ModulePreviewView.vue";
 
@@ -885,34 +1606,34 @@ export default createRouter({
   history: createWebHistory(),
   routes,
 });`,
-          highlights: [
-            {
-              title: "Bundle mínimo (~102 KB)",
-              detail: "Solo 36 paquetes npm y 0 vulnerabilidades; compila en ~330 ms.",
-            },
-            {
-              title: "Shell persistente en App.vue",
-              detail: "Barra de navegación y estado en vivo de /api/health visibles en todas las rutas.",
-            },
-            {
-              title: "Diseño responsivo",
-              detail: "CSS Grid y Flexbox adaptados a móvil y escritorio sin librerías pesadas.",
-            },
-          ],
-        },
-        {
-          id: "servicios",
-          num: "05",
-          short: "Servicios API",
-          sub: "services/api.js",
-          tag: "Frontend · Capa HTTP",
-          title: "Cliente HTTP centralizado en frontend/src/services/api.js",
-          summary:
-            "Todas las llamadas fetch pasan por un módulo dedicado que añade cabeceras JSON, mide la latencia de cada solicitud y normaliza el resultado { ok, status, elapsedMs, data }.",
-          why:
-            "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y facilita conectar los futuros endpoints CRUD de Cursos y Tutorías.",
-          file: "frontend/src/services/api.js",
-          code: `export async function fetchJson(url, options = {}) {
+            highlights: [
+              {
+                title: "Bundle mínimo (~102 KB)",
+                detail: "Solo 36 paquetes npm y 0 vulnerabilidades; compila en ~330 ms.",
+              },
+              {
+                title: "Shell persistente en App.vue",
+                detail: "Barra de navegación y estado en vivo de /api/health visibles en todas las rutas.",
+              },
+              {
+                title: "Diseño responsivo",
+                detail: "CSS Grid y Flexbox adaptados a móvil y escritorio sin librerías pesadas.",
+              },
+            ],
+          },
+          {
+            id: "servicios",
+            num: "05",
+            short: "Servicios API",
+            sub: "services/api.js",
+            tag: "Frontend · Capa HTTP",
+            title: "Cliente HTTP centralizado en frontend/src/services/api.js",
+            summary:
+              "Todas las llamadas fetch pasan por un módulo dedicado que añade cabeceras JSON, mide la latencia de cada solicitud y normaliza el resultado { ok, status, elapsedMs, data }.",
+            why:
+              "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y facilita conectar los futuros endpoints CRUD de Cursos y Tutorías.",
+            file: "frontend/src/services/api.js",
+            code: `export async function fetchJson(url, options = {}) {
   const started = performance.now();
   const response = await fetch(url, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
@@ -930,34 +1651,34 @@ export default createRouter({
 export const getHealth = () => fetchJson("/api/health");
 export const getHello = (name = "CUN") =>
   fetchJson(\`/api/hello?\${new URLSearchParams({ name: name.trim() || "Mundo" })}\`);`,
-          highlights: [
-            {
-              title: "Rutas relativas portables",
-              detail: "Funciona en localhost:5173, Docker :8000, Railway, Render, ECS y OCI.",
-            },
-            {
-              title: "Métricas integradas",
-              detail: "Devuelve código HTTP y milisegundos para mostrar telemetría real en la UI.",
-            },
-            {
-              title: "Listo para POST/PUT/DELETE",
-              detail: "Solo requiere pasar method y body JSON para cada operación CRUD.",
-            },
-          ],
-        },
-        {
-          id: "pruebas",
-          num: "06",
-          short: "PyTest + QA",
-          sub: "tests & check.py",
-          tag: "Calidad · QA",
-          title: "Pruebas automatizadas con PyTest y Smoke Test integrado",
-          summary:
-            "El proyecto combina 5 pruebas rápidas en backend/tests/test_health.py (TestClient ASGI) con un smoke test en scripts/check.py que valida el build real de Vue servido por FastAPI.",
-          why:
-            "Probar tanto casos exitosos (200) como rutas inexistentes (404) y fallback SPA antes de cada push evita publicar contenedores rotos y cubre el 15% de QA de la rúbrica.",
-          file: "backend/tests/test_health.py",
-          code: `from fastapi.testclient import TestClient
+            highlights: [
+              {
+                title: "Rutas relativas portables",
+                detail: "Funciona en localhost:5173, Docker :8000, Railway, Render, ECS y OCI.",
+              },
+              {
+                title: "Métricas integradas",
+                detail: "Devuelve código HTTP y milisegundos para mostrar telemetría real en la UI.",
+              },
+              {
+                title: "Listo para POST/PUT/DELETE",
+                detail: "Solo requiere pasar method y body JSON para cada operación CRUD.",
+              },
+            ],
+          },
+          {
+            id: "pruebas",
+            num: "06",
+            short: "PyTest + QA",
+            sub: "tests & check.py",
+            tag: "Calidad · QA",
+            title: "Pruebas automatizadas con PyTest y Smoke Test integrado",
+            summary:
+              "El proyecto combina 5 pruebas rápidas en backend/tests/test_health.py (TestClient ASGI) con un smoke test en scripts/check.py que valida el build real de Vue servido por FastAPI.",
+            why:
+              "Probar tanto casos exitosos (200) como rutas inexistentes (404) y fallback SPA antes de cada push evita publicar contenedores rotos y cubre el 15% de QA de la rúbrica.",
+            file: "backend/tests/test_health.py",
+            code: `from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
@@ -975,34 +1696,34 @@ def test_local_script_endpoint():
     response = client.get("/local.sh")
     assert response.status_code == 200
     assert response.text.startswith("#!/usr/bin/env bash")`,
-          highlights: [
-            {
-              title: "Ejecución en ~0.3 segundos",
-              detail: "uv run pytest corre todo en memoria sin levantar puertos reales.",
-            },
-            {
-              title: "7 aserciones integradas",
-              detail: "scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
-            },
-            {
-              title: "Base para Fase 5",
-              detail: "Se ampliará con pruebas CRUD sobre BD temporal y colección Postman (.json).",
-            },
-          ],
-        },
-        {
-          id: "docker",
-          num: "07",
-          short: "Docker & Compose",
-          sub: "Multi-stage + 2 YAML",
-          tag: "Contenedor",
-          title: "Dockerfile Multi-Stage y estrategia de dos docker-compose",
-          summary:
-            "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia python:3.12-slim + uv. Además se separan docker-compose.yml (dev con build) y docker-compose.prod.yml (usuario final con imagen remota).",
-          why:
-            "Tener dos compose (estilo Coolify) permite desarrollar compilando local o levantar App + PostgreSQL en cualquier servidor en 1 línea vía curl sin clonar el repositorio.",
-          file: "Dockerfile",
-          code: `# Etapa 1: Build Vue 3 (Vite)
+            highlights: [
+              {
+                title: "Ejecución en ~0.3 segundos",
+                detail: "uv run pytest corre todo en memoria sin levantar puertos reales.",
+              },
+              {
+                title: "7 aserciones integradas",
+                detail: "scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
+              },
+              {
+                title: "Base para Fase 5",
+                detail: "Se ampliará con pruebas CRUD sobre BD temporal y colección Postman (.json).",
+              },
+            ],
+          },
+          {
+            id: "docker",
+            num: "07",
+            short: "Docker & Compose",
+            sub: "Multi-stage + 2 YAML",
+            tag: "Contenedor",
+            title: "Dockerfile Multi-Stage y estrategia de dos docker-compose",
+            summary:
+              "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia python:3.12-slim + uv. Además se separan docker-compose.yml (dev con build) y docker-compose.prod.yml (usuario final con imagen remota).",
+            why:
+              "Tener dos compose (estilo Coolify) permite desarrollar compilando local o levantar App + PostgreSQL en cualquier servidor en 1 línea vía curl sin clonar el repositorio.",
+            file: "Dockerfile",
+            code: `# Etapa 1: Build Vue 3 (Vite)
 FROM node:20-alpine AS frontend-builder
 WORKDIR /frontend
 COPY frontend/package*.json ./
@@ -1026,34 +1747,34 @@ RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser \\
 USER appuser
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
-          highlights: [
-            {
-              title: "Usuario no-root y HEALTHCHECK",
-              detail: "Corre como appuser y verifica /api/health usando urllib de Python estándar.",
-            },
-            {
-              title: "Puerto dinámico ($PORT)",
-              detail: "Acepta 8000 (Railway/ECS/OCI) o 10000 (Render) sin recompilar la imagen.",
-            },
-            {
-              title: "Despliegue remoto en 1 línea",
-              detail: "curl -fsSL .../docker-compose.prod.yml | docker compose -f - up -d.",
-            },
-          ],
-        },
-        {
-          id: "runsh",
-          num: "08",
-          short: "run.sh + scripts/",
-          sub: "Automatización CLI",
-          tag: "DevOps · CLI",
-          title: "Orquestador run.sh y scripts modulares en scripts/",
-          summary:
-            "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos y delega la lógica pesada a scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
-          why:
-            "Mantener run.sh liviano y estricto (set -euo pipefail, bloqueo de funciones _privadas, compatible con Bash 3.2 de macOS) estandariza todo el ciclo de vida del proyecto.",
-          file: "run.sh & scripts/",
-          code: `# Configuración inicial (uv sync + npm ci + .env)
+            highlights: [
+              {
+                title: "Usuario no-root y HEALTHCHECK",
+                detail: "Corre como appuser y verifica /api/health usando urllib de Python estándar.",
+              },
+              {
+                title: "Puerto dinámico ($PORT)",
+                detail: "Acepta 8000 (Railway/ECS/OCI) o 10000 (Render) sin recompilar la imagen.",
+              },
+              {
+                title: "Despliegue remoto en 1 línea",
+                detail: "curl -fsSL .../docker-compose.prod.yml | docker compose -f - up -d.",
+              },
+            ],
+          },
+          {
+            id: "runsh",
+            num: "08",
+            short: "run.sh + scripts/",
+            sub: "Automatización CLI",
+            tag: "DevOps · CLI",
+            title: "Orquestador run.sh y scripts modulares en scripts/",
+            summary:
+              "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos y delega la lógica pesada a scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
+            why:
+              "Mantener run.sh liviano y estricto (set -euo pipefail, bloqueo de funciones _privadas, compatible con Bash 3.2 de macOS) estandariza todo el ciclo de vida del proyecto.",
+            file: "run.sh & scripts/",
+            code: `# Configuración inicial (uv sync + npm ci + .env)
 ./run.sh setup
 
 # Validación completa antes de commit o deploy (Vue build + PyTest + Smoke Test)
@@ -1070,123 +1791,908 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
 # Uso rápido sin clonar el repo (1 contenedor o stack completo con Postgres)
 docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
 curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d`,
-          highlights: [
-            {
-              title: "Imagen configurable",
-              detail: "Soporta argumento CLI, variable de entorno o IMAGE_NAME en .env (Docker Hub o GHCR).",
-            },
-            {
-              title: "Multi-arquitectura desde Mac",
-              detail: "docker-push compila --platform linux/amd64 para servidores cloud Linux.",
-            },
-            {
-              title: "Mantenimiento modular",
-              detail: "Cada tarea pesada vive en scripts/ dejando run.sh fácil de leer y extender.",
-            },
-          ],
-        },
-      ];
+            highlights: [
+              {
+                title: "Imagen configurable",
+                detail: "Soporta argumento CLI, variable de entorno o IMAGE_NAME en .env (Docker Hub o GHCR).",
+              },
+              {
+                title: "Multi-arquitectura desde Mac",
+                detail: "docker-push compila --platform linux/amd64 para servidores cloud Linux.",
+              },
+              {
+                title: "Mantenimiento modular",
+                detail: "Cada tarea pesada vive en scripts/ dejando run.sh fácil de leer y extender.",
+              },
+            ],
+          },
+        ];
 
-      let activeIdx = 0;
-      const visited = new Set([0]);
-
-      const archFlowEl = document.getElementById("arch-flow");
-      const stepListEl = document.getElementById("step-list");
-      const progressEl = document.getElementById("progress-count");
-      const badgeEl = document.getElementById("lesson-badge");
-      const titleEl = document.getElementById("lesson-title");
-      const summaryEl = document.getElementById("lesson-summary");
-      const whyEl = document.getElementById("lesson-why");
-      const codeFileEl = document.getElementById("code-file");
-      const codeContentEl = document.getElementById("code-content");
-      const highlightGridEl = document.getElementById("highlight-grid");
-      const prevBtn = document.getElementById("prev-btn");
-      const nextBtn = document.getElementById("next-btn");
-      const copyBtn = document.getElementById("copy-code-btn");
-
-      function render() {
-        const step = STEPS[activeIdx];
-        visited.add(activeIdx);
-
-        progressEl.textContent = `${visited.size}/${STEPS.length} vistos`;
-        badgeEl.textContent = `Parte ${step.num} de 0${STEPS.length} · ${step.tag}`;
-        titleEl.textContent = step.title;
-        summaryEl.textContent = step.summary;
-        whyEl.textContent = step.why;
-        codeFileEl.textContent = step.file;
-        codeContentEl.textContent = step.code;
-
-        highlightGridEl.innerHTML = "";
-        step.highlights.forEach((h) => {
-          const card = document.createElement("div");
-          card.className = "highlight-item";
-          const h4 = document.createElement("h4");
-          h4.textContent = h.title;
-          const p = document.createElement("p");
-          p.textContent = h.detail;
-          card.append(h4, p);
-          highlightGridEl.appendChild(card);
+        var chapterLabels = { General: "General" };
+        STEPS.forEach(function (s) {
+          chapterLabels[s.id] = "Parte " + s.num + " — " + s.short;
         });
+        chapterLabels.nubes = "Despliegue — 4 Plataformas Multi-Cloud";
+        chapterLabels.ecs = "Despliegue — AWS ECS (Fargate) vs EC2";
 
-        archFlowEl.innerHTML = "";
-        STEPS.forEach((s, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `arch-node${idx === activeIdx ? " active" : ""}`;
-          btn.innerHTML = `<span class="arch-index">${s.num}</span><span class="arch-label">${s.short}</span><span class="arch-sub">${s.sub}</span>`;
-          btn.addEventListener("click", () => {
-            activeIdx = idx;
-            render();
-            document.getElementById("recorrido").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-          archFlowEl.appendChild(btn);
-        });
-
-        stepListEl.innerHTML = "";
-        STEPS.forEach((s, idx) => {
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `step-btn${idx === activeIdx ? " active" : ""}`;
-          const numClass = visited.has(idx) ? "step-num visited" : "step-num";
-          btn.innerHTML = `<span class="${numClass}">${s.num}</span><span class="step-meta"><span class="step-title">${s.title}</span><span class="step-tag">${s.tag}</span></span>`;
-          btn.addEventListener("click", () => {
-            activeIdx = idx;
-            render();
-          });
-          li.appendChild(btn);
-          stepListEl.appendChild(li);
-        });
-
-        prevBtn.disabled = activeIdx === 0;
-        nextBtn.disabled = activeIdx === STEPS.length - 1;
-      }
-
-      prevBtn.addEventListener("click", () => {
-        if (activeIdx > 0) {
-          activeIdx -= 1;
-          render();
+        function loadJson(key, fallback) {
+          try {
+            return JSON.parse(localStorage.getItem(key) || "") || fallback;
+          } catch (e) {
+            return fallback;
+          }
         }
-      });
 
-      nextBtn.addEventListener("click", () => {
-        if (activeIdx < STEPS.length - 1) {
-          activeIdx += 1;
-          render();
+        function saveJson(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
         }
-      });
 
-      copyBtn.addEventListener("click", async () => {
+        var activeIdx = 0;
+        var doneMap = loadJson(DONE_KEY, {});
+        var questions = loadJson(QUESTIONS_KEY, []);
+        if (!Array.isArray(questions)) questions = [];
+        var annMode = "margin";
         try {
-          await navigator.clipboard.writeText(STEPS[activeIdx].code);
-          copyBtn.textContent = "Copiado";
-          setTimeout(() => (copyBtn.textContent = "Copiar"), 1600);
-        } catch {
-          copyBtn.textContent = "Error";
-        }
-      });
+          var savedMode = localStorage.getItem(MODE_KEY);
+          if (savedMode && ["margin", "sup", "dotted", "hidden"].indexOf(savedMode) !== -1) {
+            annMode = savedMode;
+          }
+        } catch (e) {}
 
-      render();
+        var archFlowEl = document.getElementById("arch-flow");
+        var stepListEl = document.getElementById("step-list");
+        var progressEl = document.getElementById("progress-count");
+        var progressFillEl = document.getElementById("progress-fill");
+        var lessonCardEl = document.getElementById("lesson-card");
+        var badgeEl = document.getElementById("lesson-badge");
+        var doneBtnEl = document.getElementById("done-btn");
+        var titleEl = document.getElementById("lesson-title");
+        var summaryEl = document.getElementById("lesson-summary");
+        var whyEl = document.getElementById("lesson-why");
+        var codeFileEl = document.getElementById("code-file");
+        var codeContentEl = document.getElementById("code-content");
+        var highlightGridEl = document.getElementById("highlight-grid");
+        var lessonMiniListEl = document.getElementById("lesson-mini-list");
+        var nubesMiniListEl = document.getElementById("nubes-mini-list");
+        var prevBtn = document.getElementById("prev-btn");
+        var nextBtn = document.getElementById("next-btn");
+        var copyBtn = document.getElementById("copy-code-btn");
+
+        var sidebarCount = document.getElementById("sidebar-q-count");
+        var topbarCount = document.getElementById("topbar-q-count");
+        var hubSelect = document.getElementById("hub-chapter-select");
+        var hubList = document.getElementById("hub-questions-list");
+        var hubPreviewCard = document.getElementById("hub-preview-card");
+        var hubPreviewCount = document.getElementById("hub-preview-count");
+        var hubMarkdown = document.getElementById("hub-markdown-preview");
+        var copyFeedback = document.getElementById("copy-feedback");
+
+        Object.keys(chapterLabels).forEach(function (id) {
+          if (id === "General") return;
+          var opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = chapterLabels[id];
+          hubSelect.appendChild(opt);
+        });
+
+        function kindSymbol(kind) {
+          if (kind === "note") return "!";
+          if (kind === "resolved") return "✓";
+          return "?";
+        }
+
+        function kindClass(kind) {
+          if (kind === "note") return "is-note";
+          if (kind === "resolved") return "is-resolved";
+          return "is-question";
+        }
+
+        var blockMap = {};
+        var BLOCK_SELECTOR = "p, li, .code-panel, .why-box, .callout, .highlight-item, tr";
+
+        function tagAnnotatableBlocks() {
+          blockMap = {};
+          document.querySelectorAll("[data-ann-block]").forEach(function (el) {
+            el.removeAttribute("data-ann-block");
+          });
+          var scopes = document.querySelectorAll("[data-chapter-scope]");
+          Array.prototype.forEach.call(scopes, function (scope) {
+            var chId = scope.getAttribute("data-chapter-scope");
+            if (!chId) return;
+            var nodes = scope.querySelectorAll(BLOCK_SELECTOR);
+            var idx = 0;
+            Array.prototype.forEach.call(nodes, function (el) {
+              if (el.closest(".chapter-ask")) return;
+              var key = chId + ":" + idx;
+              el.setAttribute("data-ann-block", key);
+              blockMap[key] = el;
+              idx++;
+            });
+          });
+        }
+
+        function jumpToChapter(chId) {
+          var stepIdx = STEPS.findIndex(function (s) { return s.id === chId; });
+          if (stepIdx !== -1) {
+            activeIdx = stepIdx;
+            renderLesson();
+            document.getElementById("recorrido").scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          if (chId === "nubes") {
+            document.getElementById("nubes").scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (chId === "ecs") {
+            document.getElementById("ecs-vs-ec2").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+
+        function renderProgress() {
+          var doneCount = STEPS.filter(function (s) { return Boolean(doneMap[s.id]); }).length;
+          progressEl.textContent = doneCount + " / " + STEPS.length;
+          progressFillEl.style.width = Math.round((doneCount / STEPS.length) * 100) + "%";
+        }
+
+        function renderLesson() {
+          var step = STEPS[activeIdx];
+          lessonCardEl.setAttribute("data-chapter-scope", step.id);
+
+          badgeEl.textContent = "Parte " + step.num + " de 0" + STEPS.length + " · " + step.tag;
+          var isDone = Boolean(doneMap[step.id]);
+          doneBtnEl.classList.toggle("is-done", isDone);
+          doneBtnEl.textContent = isDone ? "Entendido ✓" : "Marcar entendido";
+
+          titleEl.textContent = step.title;
+          summaryEl.textContent = step.summary;
+          whyEl.textContent = step.why;
+          codeFileEl.textContent = step.file;
+          codeContentEl.textContent = step.code;
+
+          highlightGridEl.innerHTML = "";
+          step.highlights.forEach(function (h) {
+            var card = document.createElement("div");
+            card.className = "highlight-item";
+            var h4 = document.createElement("h4");
+            h4.textContent = h.title;
+            var p = document.createElement("p");
+            p.textContent = h.detail;
+            card.append(h4, p);
+            highlightGridEl.appendChild(card);
+          });
+
+          archFlowEl.innerHTML = "";
+          STEPS.forEach(function (s, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "arch-node" + (idx === activeIdx ? " active" : "");
+            btn.innerHTML =
+              '<span class="arch-index">' +
+              s.num +
+              '</span><span class="arch-label">' +
+              s.short +
+              '</span><span class="arch-sub">' +
+              s.sub +
+              "</span>";
+            btn.addEventListener("click", function () {
+              activeIdx = idx;
+              renderLesson();
+              document.getElementById("recorrido").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            archFlowEl.appendChild(btn);
+          });
+
+          stepListEl.innerHTML = "";
+          STEPS.forEach(function (s, idx) {
+            var li = document.createElement("li");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "step-btn" + (idx === activeIdx ? " active" : "");
+            var numClass = doneMap[s.id] ? "step-num done" : "step-num";
+            var qCount = questions.filter(function (q) { return q.chapter === s.id; }).length;
+            var qPill = qCount > 0 ? ' <span class="q-badge has-items">' + qCount + "</span>" : "";
+            btn.innerHTML =
+              '<span class="' +
+              numClass +
+              '">' +
+              (doneMap[s.id] ? "✓" : s.num) +
+              '</span><span class="step-meta"><span class="step-title">' +
+              s.title +
+              '</span><span class="step-tag">' +
+              s.tag +
+              qPill +
+              "</span></span>";
+            btn.addEventListener("click", function () {
+              activeIdx = idx;
+              renderLesson();
+            });
+            li.appendChild(btn);
+            stepListEl.appendChild(li);
+          });
+
+          prevBtn.disabled = activeIdx === 0;
+          nextBtn.disabled = activeIdx === STEPS.length - 1;
+
+          renderProgress();
+          tagAnnotatableBlocks();
+          renderQuestions();
+        }
+
+        function addQuestion(chapterId, rawText, extra) {
+          var text = (rawText || "").trim();
+          if (!text) return;
+          var opts = extra || {};
+          questions.push({
+            id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+            chapter: chapterId || "General",
+            kind: opts.kind || "question",
+            quote: (opts.quote || "").trim(),
+            blockKey: opts.blockKey || "",
+            text: text,
+          });
+          saveJson(QUESTIONS_KEY, questions);
+          renderLesson();
+        }
+
+        function removeQuestion(qid) {
+          questions = questions.filter(function (q) { return q.id !== qid; });
+          saveJson(QUESTIONS_KEY, questions);
+          closePinPopover();
+          renderLesson();
+        }
+
+        function updateQuestion(qid, rawText, newKind) {
+          var text = rawText !== null && rawText !== undefined ? String(rawText).trim() : null;
+          questions = questions.map(function (q) {
+            if (q.id !== qid) return q;
+            return {
+              id: q.id,
+              chapter: q.chapter,
+              kind: newKind || q.kind || "question",
+              quote: q.quote || "",
+              blockKey: q.blockKey || "",
+              text: text !== null && text !== "" ? text : q.text,
+            };
+          });
+          saveJson(QUESTIONS_KEY, questions);
+          renderLesson();
+        }
+
+        function buildMarkdown() {
+          if (questions.length === 0) return "";
+          var order = Object.keys(chapterLabels);
+          var grouped = {};
+          questions.forEach(function (q) {
+            if (!grouped[q.chapter]) grouped[q.chapter] = [];
+            grouped[q.chapter].push(q);
+          });
+          var lines = [
+            "Tengo estas preguntas después de revisar la arquitectura de desarrollo-web:",
+            "",
+          ];
+          var n = 1;
+          order.forEach(function (chId) {
+            if (!grouped[chId] || grouped[chId].length === 0) return;
+            lines.push("### " + chapterLabels[chId]);
+            grouped[chId].forEach(function (q) {
+              var tag =
+                q.kind === "note" ? "[Apunte] " : q.kind === "resolved" ? "[Resuelta] " : "";
+              var quotePart = q.quote ? "Sobre `" + q.quote.replace(/`/g, "'") + "`: " : "";
+              lines.push(n + ". " + tag + quotePart + q.text);
+              n++;
+            });
+            lines.push("");
+          });
+          return lines.join("\n").trim();
+        }
+
+        function startInlineEdit(li, q) {
+          li.innerHTML = "";
+          var form = document.createElement("form");
+          form.className = "q-edit-form";
+
+          var inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "q-edit-input";
+          inp.value = q.text;
+          inp.setAttribute("aria-label", "Editar pregunta");
+
+          var saveBtn = document.createElement("button");
+          saveBtn.type = "submit";
+          saveBtn.className = "btn btn-primary q-btn-sm";
+          saveBtn.textContent = "Guardar";
+
+          var cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn q-btn-sm";
+          cancelBtn.textContent = "Cancelar";
+
+          form.append(inp, saveBtn, cancelBtn);
+          li.appendChild(form);
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var next = inp.value.trim();
+            if (next) updateQuestion(q.id, next, null);
+            else renderQuestions();
+          });
+
+          cancelBtn.addEventListener("click", renderQuestions);
+          inp.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape") renderQuestions();
+          });
+        }
+
+        function createQuestionItem(q) {
+          var li = document.createElement("li");
+          li.className = "mini-q-item";
+
+          var dot = document.createElement("span");
+          dot.className = "q-kind-dot " + kindClass(q.kind);
+          dot.textContent = kindSymbol(q.kind);
+          dot.title = q.kind === "note" ? "Apunte" : q.kind === "resolved" ? "Resuelta" : "Duda";
+
+          var span = document.createElement("span");
+          span.className = "q-text";
+          span.title = "Doble clic para editar";
+          if (q.quote) {
+            var chip = document.createElement("span");
+            chip.className = "q-quote-chip";
+            chip.textContent = q.quote.length > 36 ? q.quote.slice(0, 36) + "…" : q.quote;
+            span.appendChild(chip);
+          }
+          span.appendChild(document.createTextNode(q.text));
+          span.addEventListener("dblclick", function () { startInlineEdit(li, q); });
+
+          var actions = document.createElement("span");
+          actions.className = "q-actions";
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "q-icon-btn";
+          editBtn.title = "Editar";
+          editBtn.setAttribute("aria-label", "Editar pregunta");
+          editBtn.textContent = "✎";
+          editBtn.addEventListener("click", function () { startInlineEdit(li, q); });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "q-icon-btn del";
+          delBtn.title = "Eliminar";
+          delBtn.setAttribute("aria-label", "Eliminar pregunta");
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", function () { removeQuestion(q.id); });
+
+          actions.append(editBtn, delBtn);
+          li.append(dot, span, actions);
+          return li;
+        }
+
+        // --- Visual annotations (margin / sup / dotted / hidden) ---
+        function clearVisualAnnotations() {
+          document.querySelectorAll(".margin-pins, .ann-sup").forEach(function (el) {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          });
+          document.querySelectorAll(".ann-dotted").forEach(function (span) {
+            var parent = span.parentNode;
+            if (!parent) return;
+            while (span.firstChild) parent.insertBefore(span.firstChild, span);
+            parent.removeChild(span);
+            parent.normalize();
+          });
+        }
+
+        function findQuoteTextNode(root, quote) {
+          if (!quote) return null;
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (!node.nodeValue) continue;
+            if (node.parentElement && node.parentElement.closest(".margin-pins, .ann-sup")) {
+              continue;
+            }
+            var idx = node.nodeValue.indexOf(quote);
+            if (idx !== -1) return { node: node, index: idx };
+          }
+          return null;
+        }
+
+        function renderVisualAnnotations() {
+          clearVisualAnnotations();
+          document.querySelectorAll("[data-ann-mode-btn]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-ann-mode-btn") === annMode);
+          });
+          if (annMode === "hidden") return;
+
+          var byBlock = {};
+          questions.forEach(function (q) {
+            if (!q.blockKey || !blockMap[q.blockKey]) return;
+            if (!byBlock[q.blockKey]) byBlock[q.blockKey] = [];
+            byBlock[q.blockKey].push(q);
+          });
+
+          if (annMode === "margin" || annMode === "dotted") {
+            Object.keys(byBlock).forEach(function (bKey) {
+              var block = blockMap[bKey];
+              var gutter = document.createElement("div");
+              gutter.className = "margin-pins";
+              byBlock[bKey].forEach(function (q) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "ann-pin " + kindClass(q.kind);
+                btn.textContent = kindSymbol(q.kind);
+                btn.title = (q.quote ? q.quote + " — " : "") + q.text;
+                btn.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  openPinPopover(q, btn);
+                });
+                gutter.appendChild(btn);
+              });
+              block.appendChild(gutter);
+            });
+          }
+
+          if (annMode === "sup") {
+            Object.keys(byBlock).forEach(function (bKey) {
+              var block = blockMap[bKey];
+              byBlock[bKey].forEach(function (q) {
+                var sup = document.createElement("button");
+                sup.type = "button";
+                sup.className = "ann-sup " + kindClass(q.kind);
+                sup.textContent = kindSymbol(q.kind);
+                sup.title = (q.quote ? q.quote + " — " : "") + q.text;
+                sup.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  openPinPopover(q, sup);
+                });
+                var hit = findQuoteTextNode(block, q.quote);
+                if (hit) {
+                  var after = hit.node.splitText(hit.index + q.quote.length);
+                  hit.node.parentNode.insertBefore(sup, after);
+                } else {
+                  block.appendChild(sup);
+                }
+              });
+            });
+          }
+
+          if (annMode === "dotted") {
+            Object.keys(byBlock).forEach(function (bKey) {
+              var block = blockMap[bKey];
+              byBlock[bKey].forEach(function (q) {
+                var hit = findQuoteTextNode(block, q.quote);
+                if (!hit) return;
+                var mid = hit.node.splitText(hit.index);
+                mid.splitText(q.quote.length);
+                var wrap = document.createElement("span");
+                wrap.className = "ann-dotted " + kindClass(q.kind);
+                wrap.title = q.text;
+                mid.parentNode.insertBefore(wrap, mid);
+                wrap.appendChild(mid);
+                wrap.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  openPinPopover(q, wrap);
+                });
+              });
+            });
+          }
+        }
+
+        function renderQuestions() {
+          var total = String(questions.length);
+          sidebarCount.textContent = total;
+          sidebarCount.classList.toggle("has-items", questions.length > 0);
+          topbarCount.textContent = total;
+          topbarCount.classList.toggle("has-items", questions.length > 0);
+
+          var currentStepId = STEPS[activeIdx].id;
+          lessonMiniListEl.innerHTML = "";
+          questions.forEach(function (q) {
+            if (q.chapter === currentStepId) lessonMiniListEl.appendChild(createQuestionItem(q));
+          });
+
+          nubesMiniListEl.innerHTML = "";
+          questions.forEach(function (q) {
+            if (q.chapter === "nubes" || q.chapter === "ecs") {
+              nubesMiniListEl.appendChild(createQuestionItem(q));
+            }
+          });
+
+          hubList.innerHTML = "";
+          if (questions.length === 0) {
+            var empty = document.createElement("div");
+            empty.className = "q-empty";
+            empty.textContent =
+              "Todavía no has anotado preguntas. Selecciona cualquier texto arriba o escribe tu duda en cada capítulo.";
+            hubList.appendChild(empty);
+            hubPreviewCard.style.display = "none";
+            renderVisualAnnotations();
+            return;
+          }
+
+          Object.keys(chapterLabels).forEach(function (chId) {
+            var items = questions.filter(function (q) { return q.chapter === chId; });
+            if (items.length === 0) return;
+            var group = document.createElement("div");
+            group.className = "q-group";
+            var title = document.createElement("span");
+            title.className = "q-group-title";
+            if (chId !== "General") {
+              var jumpBtn = document.createElement("button");
+              jumpBtn.type = "button";
+              jumpBtn.textContent = chapterLabels[chId] + " ↗";
+              jumpBtn.addEventListener("click", function () { jumpToChapter(chId); });
+              title.appendChild(jumpBtn);
+            } else {
+              title.textContent = chapterLabels[chId];
+            }
+            var ul = document.createElement("ul");
+            ul.className = "mini-q-list";
+            ul.style.marginTop = "0";
+            items.forEach(function (q) { ul.appendChild(createQuestionItem(q)); });
+            group.append(title, ul);
+            hubList.appendChild(group);
+          });
+
+          hubPreviewCard.style.display = "block";
+          hubPreviewCount.textContent =
+            questions.length + (questions.length === 1 ? " pregunta" : " preguntas");
+          hubMarkdown.textContent = buildMarkdown();
+          renderVisualAnnotations();
+        }
+
+        // --- Selection popover ---
+        var selPop = document.getElementById("sel-popover");
+        var selToolbar = document.getElementById("sel-toolbar");
+        var selComposer = document.getElementById("sel-composer");
+        var selQuoteEl = document.getElementById("sel-quote");
+        var selInput = document.getElementById("sel-input");
+        var pendingSel = null;
+
+        var pinPop = document.getElementById("pin-popover");
+        var pinQuote = document.getElementById("pin-quote");
+        var pinText = document.getElementById("pin-text");
+        var pinEditForm = document.getElementById("pin-edit-form");
+        var pinEditInput = document.getElementById("pin-edit-input");
+        var pinControls = document.getElementById("pin-controls");
+        var activePinId = null;
+
+        function positionPopover(el, rect) {
+          el.classList.add("open");
+          var pw = el.offsetWidth || 220;
+          var ph = el.offsetHeight || 44;
+          var left = rect.left + rect.width / 2 - pw / 2;
+          left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+          var top = rect.top - ph - 10;
+          if (top < 12) top = rect.bottom + 10;
+          el.style.left = Math.round(left) + "px";
+          el.style.top = Math.round(top) + "px";
+        }
+
+        function closeSelPopover() {
+          selPop.classList.remove("open");
+          selComposer.classList.remove("open");
+          selToolbar.style.display = "flex";
+          selInput.value = "";
+          pendingSel = null;
+        }
+
+        function closePinPopover() {
+          pinPop.classList.remove("open");
+          pinEditForm.style.display = "none";
+          pinText.style.display = "block";
+          pinControls.style.display = "flex";
+          activePinId = null;
+        }
+
+        function openPinPopover(q, anchorEl) {
+          closeSelPopover();
+          activePinId = q.id;
+          if (q.quote) {
+            pinQuote.style.display = "block";
+            pinQuote.className = "pop-quote " + kindClass(q.kind);
+            pinQuote.textContent = '"' + q.quote + '"';
+          } else {
+            pinQuote.style.display = "none";
+          }
+          pinText.textContent = q.text;
+          pinText.style.display = "block";
+          pinEditForm.style.display = "none";
+          pinControls.style.display = "flex";
+          pinPop.querySelectorAll("[data-set-kind]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-set-kind") === (q.kind || "question"));
+          });
+          positionPopover(pinPop, anchorEl.getBoundingClientRect());
+        }
+
+        document.addEventListener("mouseup", function (ev) {
+          if (selPop.contains(ev.target) || pinPop.contains(ev.target)) return;
+          setTimeout(function () {
+            var sel = window.getSelection ? window.getSelection() : null;
+            if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+              closeSelPopover();
+              return;
+            }
+            var text = sel.toString().replace(/\s+/g, " ").trim();
+            if (!text || text.length < 2 || text.length > 220) {
+              closeSelPopover();
+              return;
+            }
+            var range = sel.getRangeAt(0);
+            var anchorEl =
+              range.commonAncestorContainer.nodeType === 1
+                ? range.commonAncestorContainer
+                : range.commonAncestorContainer.parentElement;
+            if (
+              !anchorEl ||
+              anchorEl.closest("input, textarea, form, .chapter-ask, .questions-hub")
+            ) {
+              closeSelPopover();
+              return;
+            }
+            var scope = anchorEl.closest("[data-chapter-scope]");
+            if (!scope) {
+              closeSelPopover();
+              return;
+            }
+            var block = anchorEl.closest("[data-ann-block]");
+            pendingSel = {
+              chapter: scope.getAttribute("data-chapter-scope"),
+              blockKey: block ? block.getAttribute("data-ann-block") : "",
+              quote: text,
+              kind: "question",
+              rect: range.getBoundingClientRect(),
+            };
+            closePinPopover();
+            selComposer.classList.remove("open");
+            selToolbar.style.display = "flex";
+            positionPopover(selPop, pendingSel.rect);
+          }, 10);
+        });
+
+        function openSelComposer(kind) {
+          if (!pendingSel) return;
+          pendingSel.kind = kind;
+          selToolbar.style.display = "none";
+          selComposer.classList.add("open");
+          selQuoteEl.className = "pop-quote " + kindClass(kind);
+          selQuoteEl.textContent = '"' + pendingSel.quote + '"';
+          selInput.placeholder =
+            kind === "note" ? "Tu apunte personal sobre esto..." : "¿Qué quieres preguntar sobre esto?";
+          positionPopover(selPop, pendingSel.rect);
+          selInput.focus();
+        }
+
+        document.getElementById("sel-btn-q").addEventListener("click", function () {
+          openSelComposer("question");
+        });
+        document.getElementById("sel-btn-n").addEventListener("click", function () {
+          openSelComposer("note");
+        });
+        document.getElementById("sel-cancel").addEventListener("click", closeSelPopover);
+        selComposer.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!pendingSel) return;
+          var txt = selInput.value.trim();
+          if (!txt) return;
+          addQuestion(pendingSel.chapter, txt, {
+            kind: pendingSel.kind,
+            quote: pendingSel.quote,
+            blockKey: pendingSel.blockKey,
+          });
+          if (window.getSelection) window.getSelection().removeAllRanges();
+          closeSelPopover();
+        });
+
+        pinPop.querySelectorAll("[data-set-kind]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!activePinId) return;
+            var k = btn.getAttribute("data-set-kind");
+            updateQuestion(activePinId, null, k);
+            var updated = questions.filter(function (x) { return x.id === activePinId; })[0];
+            if (updated) {
+              pinQuote.className = "pop-quote " + kindClass(updated.kind);
+              pinPop.querySelectorAll("[data-set-kind]").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-set-kind") === updated.kind);
+              });
+            }
+          });
+        });
+
+        document.getElementById("pin-btn-edit").addEventListener("click", function () {
+          var cur = questions.filter(function (x) { return x.id === activePinId; })[0];
+          if (!cur) return;
+          pinText.style.display = "none";
+          pinControls.style.display = "none";
+          pinEditForm.style.display = "block";
+          pinEditInput.value = cur.text;
+          pinEditInput.focus();
+        });
+
+        document.getElementById("pin-edit-cancel").addEventListener("click", function () {
+          pinEditForm.style.display = "none";
+          pinText.style.display = "block";
+          pinControls.style.display = "flex";
+        });
+
+        pinEditForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!activePinId) return;
+          updateQuestion(activePinId, pinEditInput.value, null);
+          closePinPopover();
+        });
+
+        document.getElementById("pin-btn-del").addEventListener("click", function () {
+          if (activePinId) removeQuestion(activePinId);
+        });
+
+        document.addEventListener("mousedown", function (ev) {
+          if (pinPop.classList.contains("open") && !pinPop.contains(ev.target)) closePinPopover();
+          if (selPop.classList.contains("open") && !selPop.contains(ev.target)) closeSelPopover();
+        });
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") {
+            closeSelPopover();
+            closePinPopover();
+          }
+        });
+
+        // Mode switcher
+        document.querySelectorAll("[data-ann-mode-btn]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            annMode = btn.getAttribute("data-ann-mode-btn");
+            try { localStorage.setItem(MODE_KEY, annMode); } catch (e) {}
+            renderVisualAnnotations();
+          });
+        });
+
+        // Done toggle & chapter navigation
+        doneBtnEl.addEventListener("click", function () {
+          var stepId = STEPS[activeIdx].id;
+          doneMap[stepId] = !doneMap[stepId];
+          saveJson(DONE_KEY, doneMap);
+          renderLesson();
+        });
+
+        prevBtn.addEventListener("click", function () {
+          if (activeIdx > 0) {
+            activeIdx -= 1;
+            renderLesson();
+          }
+        });
+
+        nextBtn.addEventListener("click", function () {
+          if (activeIdx < STEPS.length - 1) {
+            activeIdx += 1;
+            renderLesson();
+          }
+        });
+
+        copyBtn.addEventListener("click", async function () {
+          try {
+            await navigator.clipboard.writeText(STEPS[activeIdx].code);
+            copyBtn.textContent = "Copiado";
+            setTimeout(function () { copyBtn.textContent = "Copiar"; }, 1600);
+          } catch (e) {
+            copyBtn.textContent = "Error";
+          }
+        });
+
+        // Question forms
+        document.getElementById("lesson-ask-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var inp = document.getElementById("lesson-ask-input");
+          addQuestion(STEPS[activeIdx].id, inp.value);
+          inp.value = "";
+          inp.focus();
+        });
+
+        document.getElementById("nubes-ask-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var inp = document.getElementById("nubes-ask-input");
+          addQuestion("nubes", inp.value);
+          inp.value = "";
+          inp.focus();
+        });
+
+        document.getElementById("hub-ask-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var inp = document.getElementById("hub-ask-input");
+          addQuestion(hubSelect.value, inp.value);
+          inp.value = "";
+          inp.focus();
+        });
+
+        // Return to reading position
+        var returnScrollY = null;
+        var btnReturn = document.getElementById("btn-return-reading");
+        function rememberScroll() {
+          var hubEl = document.getElementById("mis-preguntas");
+          var hubTop = hubEl.getBoundingClientRect().top + window.scrollY;
+          if (window.scrollY < hubTop - 120) {
+            returnScrollY = window.scrollY;
+            btnReturn.textContent = "← Volver a Parte " + STEPS[activeIdx].num;
+            btnReturn.style.display = "inline-block";
+          }
+        }
+        document.getElementById("sidebar-q-link").addEventListener("click", rememberScroll);
+        document.getElementById("topbar-q-link").addEventListener("click", rememberScroll);
+        btnReturn.addEventListener("click", function () {
+          window.scrollTo({ top: returnScrollY !== null ? returnScrollY : 0, behavior: "smooth" });
+        });
+
+        // Copy / Download / Clear hub actions
+        function flashFeedback(msg) {
+          copyFeedback.textContent = msg;
+          setTimeout(function () {
+            if (copyFeedback.textContent === msg) copyFeedback.textContent = "";
+          }, 3200);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            flashFeedback("¡Copiado! Pégalo en el chat ✓");
+          } catch (e) {
+            flashFeedback("No se pudo copiar automático; selecciona el bloque de arriba.");
+          }
+          document.body.removeChild(ta);
+        }
+
+        document.getElementById("btn-copy-q").addEventListener("click", function () {
+          var md = buildMarkdown();
+          if (!md) {
+            flashFeedback("Agrega al menos una pregunta primero.");
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(md).then(
+              function () { flashFeedback("¡Copiado! Pégalo en el chat ✓"); },
+              function () { fallbackCopy(md); }
+            );
+          } else {
+            fallbackCopy(md);
+          }
+        });
+
+        document.getElementById("btn-download-q").addEventListener("click", function () {
+          var md = buildMarkdown();
+          if (!md) {
+            flashFeedback("No hay preguntas para descargar.");
+            return;
+          }
+          var blob = new Blob([md + "\n"], { type: "text/markdown;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "preguntas-desarrollo-web.md";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          flashFeedback("Descargado como preguntas-desarrollo-web.md ✓");
+        });
+
+        document.getElementById("btn-clear-q").addEventListener("click", function () {
+          if (questions.length === 0) return;
+          if (!window.confirm("¿Borrar todas las preguntas guardadas?")) return;
+          questions = [];
+          saveJson(QUESTIONS_KEY, questions);
+          renderLesson();
+          flashFeedback("Lista limpiada.");
+        });
+
+        renderLesson();
+      })();
     </script>
   </body>
 </html>
