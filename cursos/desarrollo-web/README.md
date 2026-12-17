@@ -2,7 +2,7 @@
 
 Repositorio de la asignatura **Desarrollo Web (CUN)** organizado en **3 productos**:
 1. **[index.html](./index.html)** — Tutorial y bitácora de la clase en un solo archivo (GitHub Pages).
-2. **Proyecto ACA (`backend/` + `frontend/` + `Dockerfile`)** — *Sistema de Gestión de Cursos y Tutorías (CUN)* construido con **Vue 3 + Vite + Vue Router** y **Python (FastAPI + uv)**.
+2. **Proyecto ACA (`app/` — `backend/` + `frontend/` + `Dockerfile`)** — *Sistema de Gestión de Cursos y Tutorías (CUN)* construido con **Vue 3 + Vite + Vue Router** y **Python (FastAPI + uv)**. Los documentos e informes del entregable viven en **`aca/`** (como [Formato_ACA_Desarrollo_Web.pdf](./aca/Formato_ACA_Desarrollo_Web.pdf)).
 3. **[arquitectura.html](./arquitectura.html)** — Recorrido interactivo del código (`uv`, FastAPI, Vue 3, PyTest, Docker, `run.sh`) y comparativa de despliegue en **Railway, Render, AWS ECS (Fargate) y Oracle Cloud VM**.
 
 ## Endpoints de la app
@@ -22,20 +22,20 @@ docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
 ```
 
 ### Opción 2 — Stack completo estilo Coolify / Oracle VM (App + PostgreSQL persistente)
-Usa `docker-compose.prod.yml` directamente desde GitHub Pages:
+Usa `app/docker-compose.prod.yml` directamente desde GitHub Pages:
 
 ```bash
 # Directo en 1 línea (sin descargar archivos):
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d
 
 # O guardando el archivo en tu servidor / PC:
-curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml
+curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml
 docker compose -f docker-compose.prod.yml up -d
 ```
 
 ### Opción 3 — Desarrollo local desde el repositorio clonado (`build: .` + PostgreSQL)
 ```bash
-docker compose up --build
+docker compose -f app/docker-compose.yml up --build
 ```
 
 ---

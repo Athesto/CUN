@@ -1,14 +1,7 @@
 .git
 .gitignore
 .DS_Store
-*.pdf
-README.md
-index.html
-arquitectura.html
 docker-compose*.yml
-infra/
-aca/
-run.sh
 scripts/
 !scripts/local.sh
 .env

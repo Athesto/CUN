@@ -1,8 +1,8 @@
 # Compose para usuario final / Oracle Cloud VM / Coolify (NO requiere clonar el repositorio)
 # Uso rápido en 1 línea:
-#   curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d
+#   curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d
 # O descargando el archivo:
-#   curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml
+#   curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml
 #   docker compose -f docker-compose.prod.yml up -d
 services:
   web:

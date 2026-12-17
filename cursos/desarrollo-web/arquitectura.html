@@ -1451,31 +1451,34 @@
             tag: "Arquitectura",
             title: "Organización del repositorio y separación de capas",
             summary:
-              "El directorio desarrollo-web/ convive limpiamente con los 3 productos: las páginas estáticas de GitHub Pages (index.html y arquitectura.html), el proyecto ACA (backend/ + frontend/) y los archivos de Docker y automatización.",
+              "El directorio desarrollo-web/ separa limpiamente los 3 productos: las páginas estáticas de GitHub Pages en la raíz (index.html y arquitectura.html), los informes en aca/ y la aplicación desplegable autocontenida en app/ (backend/, frontend/, Docker y scripts).",
             why:
-              "Al excluir index.html, arquitectura.html, docker-compose*.yml y scripts locales en .dockerignore, GitHub Pages publica la documentación directamente desde la raíz mientras el contenedor Docker empaca solo la app Vue 3 + FastAPI.",
+              "Aislar todo el código desplegable en app/ mantiene la raíz limpia para GitHub Pages, simplifica el contexto de Docker (.dockerignore) y permite usar app/ directamente como Root Directory en Render o Railway sin disparar deploys al editar documentación.",
             file: "desarrollo-web/",
             code: `desarrollo-web/
-├── index.html                  # [Producto 1] Tutorial de la clase (GitHub Pages)
-├── arquitectura.html           # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
-├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
-├── docker-compose.yml          # Desarrollo local (build: . + PostgreSQL 16)
-├── docker-compose.prod.yml     # Usuario final / Oracle VM / Coolify (image: remota + Postgres)
-├── run.sh                      # Orquestador CLI principal
-├── scripts/                    # setup.sh, dev.sh, docker.sh, local.sh, check.py
-├── backend/
-│   ├── .python-version         # Fija Python 3.12 (paridad 1:1 con Docker)
-│   ├── pyproject.toml          # Dependencias y grupos dev gestionados por uv
-│   ├── uv.lock                 # Lockfile reproducible
-│   ├── app/main.py             # API REST + Swagger + servidor SPA
-│   └── tests/test_health.py    # Pruebas PyTest ASGI
-└── frontend/
-    ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
-    └── src/                    # App.vue, router/, services/api.js, views/`,
+├── index.html                      # [Producto 1] Tutorial de la clase (GitHub Pages)
+├── arquitectura.html               # [Producto 3] Recorrido del código + 4 nubes (GitHub Pages)
+├── run.sh                          # Orquestador CLI principal (apunta a app/)
+├── aca/
+│   └── Formato_ACA_Desarrollo_Web.pdf  # Documentos e informes del ACA
+└── app/                            # [Producto 2] Aplicación desplegable (Root Directory cloud)
+    ├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
+    ├── docker-compose.yml          # Desarrollo local (build: . + PostgreSQL 16)
+    ├── docker-compose.prod.yml     # Usuario final / Oracle VM / Coolify (image: remota + Postgres)
+    ├── scripts/                    # setup.sh, dev.sh, docker.sh, local.sh, check.py
+    ├── backend/
+    │   ├── .python-version         # Fija Python 3.12 (paridad 1:1 con Docker)
+    │   ├── pyproject.toml          # Dependencias y grupos dev gestionados por uv
+    │   ├── uv.lock                 # Lockfile reproducible
+    │   ├── app/main.py             # API REST + Swagger + servidor SPA
+    │   └── tests/test_health.py    # Pruebas PyTest ASGI
+    └── frontend/
+        ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
+        └── src/                    # App.vue, router/, services/api.js, views/`,
             highlights: [
               {
-                title: "Separación GitHub Pages vs Docker",
-                detail: ".dockerignore mantiene el contexto del build por debajo de 250 KB.",
+                title: "Separación GitHub Pages vs app/",
+                detail: "La app desplegable vive aislada en app/ y los informes en aca/.",
               },
               {
                 title: "Monorepo listo para escalar",
@@ -1498,7 +1501,7 @@
               "En lugar de pip y requirements.txt manuales, el backend usa uv con pyproject.toml, .python-version (3.12) y uv.lock para instalaciones deterministas en milisegundos.",
             why:
               "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --frozen --no-dev solo lo necesario para producción.",
-            file: "backend/pyproject.toml",
+            file: "app/backend/pyproject.toml",
             code: `[project]
 name = "aca-desarrollo-web-backend"
 version = "0.2.0"
@@ -1537,14 +1540,14 @@ testpaths = ["tests"]`,
             id: "fastapi",
             num: "03",
             short: "FastAPI",
-            sub: "backend/app/main.py",
+            sub: "app/backend/app/main.py",
             tag: "Backend · API REST",
             title: "Endpoints REST, /local.sh y fallback SPA en FastAPI",
             summary:
               "FastAPI expone /api/health, /api/hello, documentación automática en /docs y el script /local.sh, mientras sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
             why:
               "Registrar las rutas /api/* antes del catch-all /{full_path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
-            file: "backend/app/main.py",
+            file: "app/backend/app/main.py",
             code: `@app.get("/api/health", tags=["Sistema"])
 def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "aca-desarrollo-web", "environment": APP_ENV}
@@ -1583,14 +1586,14 @@ def serve_spa(full_path: str):
             id: "vue",
             num: "04",
             short: "Vue 3 + Router",
-            sub: "frontend/src/",
+            sub: "app/frontend/src/",
             tag: "Frontend · SPA",
             title: "Aplicación Vue 3, Vite proxy y rutas de las 4 vistas",
             summary:
               "El frontend usa Vue 3 con Composition API (<script setup>) y Vue Router para navegar entre las 4 vistas de la ACA (Inicio, Cursos, Nuevo Curso y Tutorías) sin recargar la página.",
             why:
               "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
-            file: "frontend/src/router/index.js",
+            file: "app/frontend/src/router/index.js",
             code: `import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
 import ModulePreviewView from "../views/ModulePreviewView.vue";
@@ -1627,12 +1630,12 @@ export default createRouter({
             short: "Servicios API",
             sub: "services/api.js",
             tag: "Frontend · Capa HTTP",
-            title: "Cliente HTTP centralizado en frontend/src/services/api.js",
+            title: "Cliente HTTP centralizado en app/frontend/src/services/api.js",
             summary:
               "Todas las llamadas fetch pasan por un módulo dedicado que añade cabeceras JSON, mide la latencia de cada solicitud y normaliza el resultado { ok, status, elapsedMs, data }.",
             why:
               "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y facilita conectar los futuros endpoints CRUD de Cursos y Tutorías.",
-            file: "frontend/src/services/api.js",
+            file: "app/frontend/src/services/api.js",
             code: `export async function fetchJson(url, options = {}) {
   const started = performance.now();
   const response = await fetch(url, {
@@ -1674,10 +1677,10 @@ export const getHello = (name = "CUN") =>
             tag: "Calidad · QA",
             title: "Pruebas automatizadas con PyTest y Smoke Test integrado",
             summary:
-              "El proyecto combina 5 pruebas rápidas en backend/tests/test_health.py (TestClient ASGI) con un smoke test en scripts/check.py que valida el build real de Vue servido por FastAPI.",
+              "El proyecto combina 5 pruebas rápidas en app/backend/tests/test_health.py (TestClient ASGI) con un smoke test en app/scripts/check.py que valida el build real de Vue servido por FastAPI.",
             why:
               "Probar tanto casos exitosos (200) como rutas inexistentes (404) y fallback SPA antes de cada push evita publicar contenedores rotos y cubre el 15% de QA de la rúbrica.",
-            file: "backend/tests/test_health.py",
+            file: "app/backend/tests/test_health.py",
             code: `from fastapi.testclient import TestClient
 from app.main import app
 
@@ -1703,7 +1706,7 @@ def test_local_script_endpoint():
               },
               {
                 title: "7 aserciones integradas",
-                detail: "scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
+                detail: "app/scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
               },
               {
                 title: "Base para Fase 5",
@@ -1722,7 +1725,7 @@ def test_local_script_endpoint():
               "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia python:3.12-slim + uv. Además se separan docker-compose.yml (dev con build) y docker-compose.prod.yml (usuario final con imagen remota).",
             why:
               "Tener dos compose (estilo Coolify) permite desarrollar compilando local o levantar App + PostgreSQL en cualquier servidor en 1 línea vía curl sin clonar el repositorio.",
-            file: "Dockerfile",
+            file: "app/Dockerfile",
             code: `# Etapa 1: Build Vue 3 (Vite)
 FROM node:20-alpine AS frontend-builder
 WORKDIR /frontend
@@ -1758,22 +1761,22 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
               },
               {
                 title: "Despliegue remoto en 1 línea",
-                detail: "curl -fsSL .../docker-compose.prod.yml | docker compose -f - up -d.",
+                detail: "curl -fsSL .../app/docker-compose.prod.yml | docker compose -f - up -d.",
               },
             ],
           },
           {
             id: "runsh",
             num: "08",
-            short: "run.sh + scripts/",
+            short: "run.sh + app/scripts/",
             sub: "Automatización CLI",
             tag: "DevOps · CLI",
-            title: "Orquestador run.sh y scripts modulares en scripts/",
+            title: "Orquestador run.sh y scripts modulares en app/scripts/",
             summary:
-              "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos y delega la lógica pesada a scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
+              "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos en la raíz y delega la lógica pesada a app/scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
             why:
               "Mantener run.sh liviano y estricto (set -euo pipefail, bloqueo de funciones _privadas, compatible con Bash 3.2 de macOS) estandariza todo el ciclo de vida del proyecto.",
-            file: "run.sh & scripts/",
+            file: "run.sh & app/scripts/",
             code: `# Configuración inicial (uv sync + npm ci + .env)
 ./run.sh setup
 
@@ -1790,7 +1793,7 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
 
 # Uso rápido sin clonar el repo (1 contenedor o stack completo con Postgres)
 docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d`,
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d`,
             highlights: [
               {
                 title: "Imagen configurable",
@@ -1802,7 +1805,7 @@ curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.pr
               },
               {
                 title: "Mantenimiento modular",
-                detail: "Cada tarea pesada vive en scripts/ dejando run.sh fácil de leer y extender.",
+                detail: "Cada tarea pesada vive en app/scripts/ dejando run.sh fácil de leer y extender.",
               },
             ],
           },

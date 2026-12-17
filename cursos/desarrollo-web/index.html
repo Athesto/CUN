@@ -506,7 +506,7 @@
               </p>
               <ul>
                 <li><strong>4 vistas funcionales:</strong> Dashboard, Catálogo de Cursos, Formulario Crear/Editar y Detalle con Tutorías.</li>
-                <li><strong>Capa de servicios:</strong> Consumo centralizado en <code>frontend/src/services/api.js</code>.</li>
+                <li><strong>Capa de servicios:</strong> Consumo centralizado en <code>app/frontend/src/services/api.js</code>.</li>
                 <li><strong>Proxy local:</strong> Vite redirige <code>/api</code> hacia FastAPI sin problemas de CORS.</li>
               </ul>
             </div>
@@ -543,7 +543,7 @@
               </p>
               <ul>
                 <li><strong>PyTest + HTTPX:</strong> Ejecución en memoria con <code>TestClient</code> mediante <code>./run.sh test</code>.</li>
-                <li><strong>Smoke Test integrado:</strong> <code>scripts/check.py</code> valida build Vue + API + <code>/local.sh</code>.</li>
+                <li><strong>Smoke Test integrado:</strong> <code>app/scripts/check.py</code> valida build Vue + API + <code>/local.sh</code>.</li>
                 <li><strong>Colección de API:</strong> Archivo <code>.json</code> exportable para Postman / Thunder Client con ≥ 6 peticiones.</li>
               </ul>
             </div>
@@ -561,7 +561,7 @@
                 Oracle Cloud VM.
               </p>
               <ul>
-                <li>Orquestador <code>./run.sh</code> y módulos en <code>scripts/</code>.</li>
+                <li>Orquestador <code>./run.sh</code> y módulos en <code>app/scripts/</code>.</li>
                 <li>Lanzamiento en cualquier equipo con un solo comando <code>curl</code>.</li>
                 <li>Detalle completo en <a href="./arquitectura.html">arquitectura.html</a>.</li>
               </ul>
@@ -586,7 +586,7 @@
 docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
 
 # Stack completo con PostgreSQL (estilo Coolify / Oracle VM):
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/docker-compose.prod.yml | docker compose -f - up -d</code></pre>
+curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d</code></pre>
         </div>
       </section>
 

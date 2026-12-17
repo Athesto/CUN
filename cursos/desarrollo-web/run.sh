@@ -7,9 +7,10 @@ set -euo pipefail # ExitOnError | UnsetError | PipelineFail
 
 PROGRAM=$(basename "$0")
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-SCRIPTS_DIR="$ROOT_DIR/scripts"
-BACKEND_DIR="$ROOT_DIR/backend"
-FRONTEND_DIR="$ROOT_DIR/frontend"
+APP_DIR="$ROOT_DIR/app"
+SCRIPTS_DIR="$APP_DIR/scripts"
+BACKEND_DIR="$APP_DIR/backend"
+FRONTEND_DIR="$APP_DIR/frontend"
 VENV_DIR="$BACKEND_DIR/.venv"
 IMAGE_NAME="${IMAGE_NAME:-athesto/cun-desarrollo-web:latest}"
 DEFAULT_ARG='--help'
@@ -22,7 +23,7 @@ Setup, build, test, run, and package the ACA Desarrollo Web app (FastAPI + uv + 
 
 Commands:
   setup                     Sync Python deps with uv, install Node deps, and initialize .env
-  build                     Build the Vue 3 (Vite) frontend into frontend/dist
+  build                     Build the Vue 3 (Vite) frontend into app/frontend/dist
   test [pytest-args...]     Run backend PyTest suite via uv
   check                     Run build, PyTest suite, and integrated Vue SPA + API smoke test
   dev                       Run FastAPI (reload) and Vite dev server concurrently
@@ -121,6 +122,7 @@ clean() {
         "$FRONTEND_DIR/dist" \
         "$FRONTEND_DIR/.vite" \
         "$ROOT_DIR/.pytest_cache" \
+        "$APP_DIR/.pytest_cache" \
         "$BACKEND_DIR/.pytest_cache"
     find "$BACKEND_DIR" -type d -name '__pycache__' -prune -exec rm -rf -- {} +
 
