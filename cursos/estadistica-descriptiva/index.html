@@ -8,7 +8,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light;--paper:#fffefa;--bg:#f4f3ee;--ink:#26342f;--muted:#69766d;--accent:#275d4c;--line:#d6ddd2;--wash:#eaf0e7;--focus:#b27b35;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus)}[hidden]{display:none!important}h1,h2,h3,h4{line-height:1.2}h1{font:500 clamp(2.3rem,5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h2{font:500 1.8rem/1.2 Georgia,serif;margin:1.6em 0 .7em}h3{font-size:1.2rem;margin:1.6em 0 .75em}p{margin:.7em 0 1em}.layout{display:grid;grid-template-columns:266px minmax(0,1fr);max-width:1450px;margin:auto;min-height:100vh}.sidebar{position:sticky;top:0;height:100dvh;overflow:auto;padding:34px 22px;border-right:1px solid var(--line)}.brand{font-weight:700;letter-spacing:.08em;font-size:11px;color:var(--accent);text-transform:uppercase}.sidebar-title{font:500 24px/1.15 Georgia,serif;margin:14px 0 26px}.progress{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.track{height:5px;background:#dfe3da;border-radius:5px;margin:8px 0 22px;overflow:hidden}.track span{display:block;background:var(--accent);height:100%;width:0}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:6px;font-size:14px;color:var(--ink);line-height:1.35}.nav a.active{background:var(--wash);color:var(--accent);font-weight:650}.nav-num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.done-mark{margin-left:auto;color:var(--accent)}.hub-nav{display:flex;justify-content:space-between!important;border-top:1px solid var(--line);margin-top:15px;padding-top:18px!important}.badge{background:var(--wash);border-radius:15px;min-width:23px;padding:1px 6px;text-align:center;font-size:12px}.mobile-top{display:none}.content{max-width:1100px;width:100%;min-width:0;padding:46px clamp(22px,5vw,64px) 80px;margin:0 auto}.page-head{padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.subtitle,.reading-meta,.back{color:var(--muted)}.back{display:inline-block;font-size:13px;margin-bottom:15px}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.session-card{display:flex;flex-direction:column;min-height:132px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.session-card:hover{border-color:var(--accent);text-decoration:none}.card-date{font-size:12px;color:var(--muted)}.session-card h3{font:500 22px/1.2 Georgia,serif;margin:10px 0 16px}.card-link{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--accent);margin-top:auto}.table-wrap{overflow-x:auto;margin:16px 0 0}table{border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:100%;text-align:left;background:var(--paper);font-size:14px;line-height:1.55}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--wash);color:var(--accent);font-size:12px;letter-spacing:.04em}tbody tr:last-child>*{border-bottom:0}tr{position:relative}.cornell tbody th{width:32%;color:var(--accent);background:#f4f6ee;font-weight:650;border-right:1px solid var(--line)}.cornell td{width:68%}.synthesis{background:var(--wash);border:1px solid var(--line);border-top:0;padding:15px 18px;margin:0 0 24px;border-radius:0 0 6px 6px;font-size:14px}.lesson-content>h3{margin-top:32px;color:var(--accent)}.lesson-content>h3:first-child{margin-top:0}ul,ol{padding-left:1.4em}li{margin:7px 0}code{background:#e9ede5;font-size:.9em;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:5px;font-size:13px;font-weight:650}button:hover{border-color:var(--accent)}button.primary{color:white;background:var(--accent);border-color:var(--accent)}.recording{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden}.recording summary{cursor:pointer;padding:15px 18px;font-weight:650;color:var(--accent)}.recording summary span{float:right;font-size:12px;font-weight:400;color:var(--muted)}.video-frame{aspect-ratio:16/9;background:#182820}.video-frame iframe{width:100%;height:100%;border:0}.source-links{display:flex;gap:16px;padding:12px 18px;font-size:13px;flex-wrap:wrap}.review .cornell td,.review .synthesis{position:relative;color:transparent;user-select:none}.review .cornell td>*,.review .synthesis>*{visibility:hidden}.review .cornell td::after,.review .synthesis::after{content:'Respuesta oculta';color:var(--muted);position:absolute;inset:0;display:grid;place-content:center;background:var(--paper);font-size:12px}.ask-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:36px}.ask-box h2{margin:0 0 14px}.ask-box form,.hub-form{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{background:white;border:1px solid var(--line);border-radius:5px;padding:9px 12px;color:var(--ink);min-width:0;font-size:14px}input[name=text]{flex:1 1 180px}.question-list{list-style:none;padding:0;margin:10px 0 0}.question-list:empty{display:none}.q-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.q-main{min-width:0;overflow-wrap:anywhere}.q-main p{margin:4px 0}.q-main small{color:var(--accent);font-weight:650}.q-main blockquote{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin:5px 0}.q-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.q-actions button{padding:4px 8px;font-size:12px}.q-group{border:1px solid var(--line);border-radius:6px;margin:15px 0;padding:12px 18px;background:var(--paper)}.q-group h3{margin:4px 0}.pin{font-size:11px;border:none;padding:1px 5px;background:#dce9ce;color:var(--accent);margin-left:5px;vertical-align:super}.pin[data-kind=resolved]{background:#d9e8dc}.pin[data-kind=note]{background:#f4e6c7}.ann-hidden .pin{display:none}.ann-dot{text-decoration:underline dotted var(--accent);text-underline-offset:3px}.ann-hidden .ann-dot{text-decoration:none}.popover{position:fixed;z-index:100;width:min(340px,calc(100vw - 24px));padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 7px 25px #273c3228}.popover .toolbar{margin:0}.popover textarea{width:100%;min-height:75px;resize:vertical}.popover blockquote{max-height:95px;overflow:auto;margin:6px 0 10px;color:var(--muted);font-size:13px}.export-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:15px;font-size:13px;border-radius:6px;max-height:300px;overflow:auto}.status{font-size:13px;color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.storage-warning{padding:10px;background:#fff1d7;color:#644c18;font-size:13px}.overview h2{margin-top:35px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus)}[hidden]{display:none!important}h1,h2,h3,h4{line-height:1.2}h1{font:500 clamp(2.3rem,5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h2{font:500 1.8rem/1.2 Georgia,serif;margin:1.6em 0 .7em}h3{font-size:1.2rem;margin:1.6em 0 .75em}p{margin:.7em 0 1em}.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1450px;margin:auto;min-height:100vh}.sidebar{position:sticky;top:0;height:100dvh;overflow:auto;padding:34px 18px;border-right:1px solid var(--line)}.brand{font-weight:700;letter-spacing:.08em;font-size:11px;color:var(--accent);text-transform:uppercase}.sidebar-title{font:500 24px/1.15 Georgia,serif;margin:14px 0 26px}.progress{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.track{height:5px;background:#dfe3da;border-radius:5px;margin:8px 0 22px;overflow:hidden}.track span{display:block;background:var(--accent);height:100%;width:0}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:6px;font-size:14px;color:var(--ink);line-height:1.35}.nav a.active{background:var(--wash);color:var(--accent);font-weight:650}.nav-num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.done-mark{margin-left:auto;color:var(--accent);font-size:13px}.hub-nav{display:flex;justify-content:space-between!important;border-top:1px solid var(--line);margin-top:15px;padding-top:18px!important}.badge{background:var(--wash);border-radius:15px;min-width:23px;padding:1px 6px;text-align:center;font-size:12px}.mobile-top{display:none}.content{max-width:1100px;width:100%;min-width:0;padding:46px clamp(22px,5vw,64px) 80px;margin:0 auto}.page-head{padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.subtitle,.reading-meta,.back{color:var(--muted)}.back{display:inline-block;font-size:13px;margin-bottom:15px}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.session-card{display:flex;flex-direction:column;min-height:132px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.session-card:hover{border-color:var(--accent);text-decoration:none}.card-date{font-size:12px;color:var(--muted)}.session-card h3{font:500 22px/1.2 Georgia,serif;margin:10px 0 16px}.card-link{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--accent);margin-top:auto}.table-wrap{overflow-x:auto;margin:16px 0 0}table{border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:100%;text-align:left;background:var(--paper);font-size:14px;line-height:1.55}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--wash);color:var(--accent);font-size:12px;letter-spacing:.04em}tbody tr:last-child>*{border-bottom:0}tr{position:relative}.cornell tbody th{width:32%;color:var(--accent);background:#f4f6ee;font-weight:650;border-right:1px solid var(--line)}.cornell td{width:68%}.synthesis{background:var(--wash);border:1px solid var(--line);border-top:0;padding:15px 18px;margin:0 0 24px;border-radius:0 0 6px 6px;font-size:14px}.lesson-content>h3{margin-top:32px;color:var(--accent)}.lesson-content>h3:first-child{margin-top:0}ul,ol{padding-left:1.4em}li{margin:7px 0}code{background:#e9ede5;font-size:.9em;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:5px;font-size:13px;font-weight:650}button:hover{border-color:var(--accent)}button.primary{color:white;background:var(--accent);border-color:var(--accent)}.recording{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden}.recording summary{cursor:pointer;padding:15px 18px;font-weight:650;color:var(--accent)}.recording summary span{float:right;font-size:12px;font-weight:400;color:var(--muted)}.video-frame{aspect-ratio:16/9;background:#182820}.video-frame iframe{width:100%;height:100%;border:0}.source-links{display:flex;gap:16px;padding:12px 18px;font-size:13px;flex-wrap:wrap}.review .cornell td,.review .synthesis{position:relative;color:transparent;user-select:none}.review .cornell td>*,.review .synthesis>*{visibility:hidden}.review .cornell td::after,.review .synthesis::after{content:'Respuesta oculta';color:var(--muted);position:absolute;inset:0;display:grid;place-content:center;background:var(--paper);font-size:12px}.ask-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:36px}.ask-box h2{margin:0 0 14px}.ask-box form,.hub-form{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{background:white;border:1px solid var(--line);border-radius:5px;padding:9px 12px;color:var(--ink);min-width:0;font-size:14px}input[name=text]{flex:1 1 180px}.question-list{list-style:none;padding:0;margin:10px 0 0}.question-list:empty{display:none}.q-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.q-main{min-width:0;overflow-wrap:anywhere}.q-main p{margin:4px 0}.q-main small{color:var(--accent);font-weight:650}.q-main blockquote{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin:5px 0}.q-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.q-actions button{padding:4px 8px;font-size:12px}.q-group{border:1px solid var(--line);border-radius:6px;margin:15px 0;padding:12px 18px;background:var(--paper)}.q-group h3{margin:4px 0}.pin{font-size:11px;border:none;padding:1px 5px;background:#dce9ce;color:var(--accent);margin-left:5px;vertical-align:super}.pin[data-kind=resolved]{background:#d9e8dc}.pin[data-kind=note]{background:#f4e6c7}.ann-hidden .pin{display:none}.ann-dot{text-decoration:underline dotted var(--accent);text-underline-offset:3px}.ann-hidden .ann-dot{text-decoration:none}.popover{position:fixed;z-index:100;width:min(340px,calc(100vw - 24px));padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 7px 25px #273c3228}.popover .toolbar{margin:0}.popover textarea{width:100%;min-height:75px;resize:vertical}.popover blockquote{max-height:95px;overflow:auto;margin:6px 0 10px;color:var(--muted);font-size:13px}.export-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:15px;font-size:13px;border-radius:6px;max-height:300px;overflow:auto}.status{font-size:13px;color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.storage-warning{padding:10px;background:#fff1d7;color:#644c18;font-size:13px}.overview h2{margin-top:35px}
 @media(max-width:800px){.layout{display:block}.sidebar{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.sidebar.open{display:block}.sidebar-title{display:none}.sidebar .brand{display:none}.mobile-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:650;position:sticky;top:0;z-index:20}.content{padding:25px 18px 60px}.session-grid{grid-template-columns:1fr}.q-item{flex-wrap:wrap}.q-actions{justify-content:flex-start}.cornell th,.cornell td{padding:10px;font-size:13px}.cornell tbody th{width:35%}.data-table{min-width:540px}.recording summary span{float:none;display:block}.video-frame{min-height:180px}}
 @media print{body{background:white}.layout{display:block}.sidebar,.mobile-top,.toolbar,.recording,.ask-box,.popover,.pin,.back{display:none!important}.content{max-width:none;padding:0}.review .cornell td,.review .synthesis{color:var(--ink);user-select:auto}.review .cornell td::after,.review .synthesis::after{display:none}.review .cornell td>*,.review .synthesis>*{visibility:visible}.table-wrap{overflow:visible}tr{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
 
@@ -44,12 +44,29 @@
 .video-time-fallback{display:none;padding:5px 10px;background:var(--paper);font-size:12px;text-align:right;border-top:1px solid var(--line);color:var(--accent)}
 .recording.floating .video-time-fallback:not([hidden]){display:block}
 
-.nav-group{display:grid;gap:3px;min-width:0}
-.nav-heading{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:12px 9px 5px}
-.session-nav-title{font-size:15px;font-weight:650;line-height:1.3;color:var(--ink);padding:2px 9px 9px}
-.nav a.topic-link{font-size:13px;padding:8px 10px;border-left:2px solid transparent;border-radius:0 5px 5px 0}
-.nav a.topic-link.subtopic{padding-left:20px;color:var(--muted)}
-.nav a.topic-link.active{border-left-color:var(--accent);color:var(--accent)}
+.nav-group{display:grid;gap:4px;min-width:0}
+.nav-heading{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:12px 9px 4px}
+.nav-session{display:grid;gap:2px;min-width:0}
+.nav-session-row{display:flex;align-items:flex-start;gap:4px;border-radius:6px;transition:background .15s ease}
+.nav-session.active>.nav-session-row{background:var(--wash)}
+.nav-session-row:hover{background:#eef3eb}
+.nav a.nav-session-link{flex:1;min-width:0;align-items:flex-start;gap:9px;padding:8px 6px 8px 9px;font-size:13.5px;color:var(--ink);line-height:1.35}
+.nav a.nav-session-link:hover{text-decoration:none;color:var(--accent)}
+.nav a.nav-session-link.active{background:transparent;color:var(--accent);font-weight:650}
+.nav-session-link .nav-num{padding-top:2px;flex-shrink:0}
+.nav-session-link.active .nav-num{color:var(--accent)}
+.nav-label{min-width:0;flex:1}
+.nav-toggle{flex-shrink:0;width:28px;height:28px;margin:4px 4px 0 0;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted);display:grid;place-items:center;font-weight:400}
+.nav-toggle:hover{background:#dce6d8;color:var(--accent);border-color:transparent}
+.nav-caret{display:block;transition:transform .16s ease}
+.nav-session.expanded>.nav-session-row .nav-caret{transform:rotate(90deg)}
+.nav-session.active>.nav-session-row .nav-toggle{color:var(--accent)}
+.nav-topics{display:grid;gap:1px;margin:2px 0 8px 16px;padding-left:10px;border-left:1.5px solid var(--line)}
+.nav a.topic-link{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);padding:5px 8px 5px 10px;margin-left:-11.5px;border-left:2px solid transparent;border-radius:0 5px 5px 0}
+.nav a.topic-link:hover{color:var(--ink);background:#eef3eb;text-decoration:none}
+.nav a.topic-link.subtopic{padding-left:20px;font-size:12px}
+.nav a.topic-link.active{border-left-color:var(--accent);background:var(--wash);color:var(--accent);font-weight:600}
+@media(prefers-reduced-motion:reduce){.nav-caret,.nav-session-row{transition:none}}
 .session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:24px}
 @media(max-width:800px){.session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:72px}}
 
@@ -60,15 +77,14 @@
 </style>
 </head>
 <body>
-<div class="mobile-top"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Índice</button><span>Estadística Descriptiva</span><a href="#preguntas">Dudas</a></div>
+<div class="mobile-top"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Clases y temas</button><span>Estadística Descriptiva</span><a href="#preguntas">Dudas</a></div>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="brand">CUN · Cuaderno de clase</div><div class="sidebar-title">Estadística<br>Descriptiva</div><div class="progress"><span>Progreso de estudio</span><span id="progress-label">0 / 5</span></div><div class="track"><span id="progress-fill"></span></div><nav class="nav" aria-label="Navegación del cuaderno">
 <a href="#inicio" data-route="inicio" id="course-back">Resumen de la materia</a>
-<div id="course-nav" class="nav-group"><div class="nav-heading">Sesiones del curso</div><a href="#sesion-1" data-route="sesion-1"><span class="nav-num">01</span><span>Presentación del curso y fundamentos</span><span class="done-mark" data-done-mark="sesion-1"></span></a>
-<a href="#sesion-2" data-route="sesion-2"><span class="nav-num">02</span><span>Variables y tablas de frecuencias sin agrupar</span><span class="done-mark" data-done-mark="sesion-2"></span></a>
-<a href="#sesion-3" data-route="sesion-3"><span class="nav-num">03</span><span>Tablas agrupadas y gráficos</span><span class="done-mark" data-done-mark="sesion-3"></span></a>
-<a href="#sesion-4" data-route="sesion-4"><span class="nav-num">04</span><span>Gráficos y medidas de tendencia central</span><span class="done-mark" data-done-mark="sesion-4"></span></a>
-<a href="#sesion-5" data-route="sesion-5"><span class="nav-num">05</span><span>Medidas de posición: cuartiles, deciles y percentiles</span><span class="done-mark" data-done-mark="sesion-5"></span></a></div>
-<div id="session-nav" class="nav-group" hidden><div class="nav-heading" id="session-nav-label"></div><div class="session-nav-title" id="session-nav-title"></div><div id="session-topics" class="nav-group"></div></div>
+<div id="course-nav" class="nav-group"><div class="nav-heading">Clases y temas</div><div class="nav-session" data-nav-session="sesion-1"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-1" data-route="sesion-1"><span class="nav-num">01</span><span class="nav-label">Presentación del curso y fundamentos</span><span class="done-mark" data-done-mark="sesion-1"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-1" aria-label="Temas de la sesión 1"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-1" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-2"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-2" data-route="sesion-2"><span class="nav-num">02</span><span class="nav-label">Variables y tablas de frecuencias sin agrupar</span><span class="done-mark" data-done-mark="sesion-2"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-2" aria-label="Temas de la sesión 2"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-2" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-3"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-3" data-route="sesion-3"><span class="nav-num">03</span><span class="nav-label">Tablas agrupadas y gráficos</span><span class="done-mark" data-done-mark="sesion-3"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-3" aria-label="Temas de la sesión 3"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-3" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-4"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-4" data-route="sesion-4"><span class="nav-num">04</span><span class="nav-label">Gráficos y medidas de tendencia central</span><span class="done-mark" data-done-mark="sesion-4"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-4" aria-label="Temas de la sesión 4"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-4" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-5"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-5" data-route="sesion-5"><span class="nav-num">05</span><span class="nav-label">Medidas de posición: cuartiles, deciles y percentiles</span><span class="done-mark" data-done-mark="sesion-5"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-5" aria-label="Temas de la sesión 5"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-5" hidden></div></div></div>
 <a class="hub-nav" href="#preguntas" data-route="preguntas">Mis preguntas <span class="badge" id="question-count">0</span></a></nav></aside>
 <main class="content"><p class="storage-warning" id="storage-warning" hidden>El navegador no permite guardar anotaciones. Exporta tus preguntas antes de cerrar.</p><article class="view overview" id="inicio" data-view="inicio"><header class="page-head"><p class="eyebrow">CUN · Escuela de Ingeniería</p><h1>Estadística Descriptiva</h1><p class="subtitle">Notas de clase, actividades y repaso de las cinco sesiones.</p></header><div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div><div class="session-grid"><a class="session-card" href="#sesion-1"><span class="card-date">Sesión 1 · Fecha por confirmar</span><h3>Presentación del curso y fundamentos</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
 <a class="session-card" href="#sesion-2"><span class="card-date">Sesión 2 · Fecha por confirmar</span><h3>Variables y tablas de frecuencias sin agrupar</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
@@ -143,7 +159,7 @@
 </ol>
 <p id="inicio-b9" data-block="inicio-b9">Las notas conservan las citas temporales y señalan contradicciones o datos que no pueden recuperarse del audio. Las presentaciones y PDF de <code>descargas/</code> se reservan para una posterior fase de enriquecimiento.</p></article>
 <article class="view session" id="sesion-1" data-view="sesion-1" hidden>
-<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 1 · Fecha por confirmar</p><h1>Presentación del curso y fundamentos</h1><p class="reading-meta">Grabación 01:42:59</p></header>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 1 · Fecha por confirmar</p><h1>Presentación del curso y fundamentos</h1><p class="reading-meta">Grabación 01:42:59</p></header>
 <details class="recording" id="sesion-1-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
 <div class="video-slot"><div class="video-player">
   <div class="player-controls"><span data-video-label>Video · Sesión 1</span><div>
@@ -280,7 +296,7 @@
 <section class="ask-box" id="sesion-1-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-1"><label class="sr-only" for="ask-sesion-1">Pregunta</label><input id="ask-sesion-1" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-1"></ul></section>
 </article>
 <article class="view session" id="sesion-2" data-view="sesion-2" hidden>
-<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 2 · Fecha por confirmar</p><h1>Variables y tablas de frecuencias sin agrupar</h1><p class="reading-meta">Grabación 01:32:54</p></header>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 2 · Fecha por confirmar</p><h1>Variables y tablas de frecuencias sin agrupar</h1><p class="reading-meta">Grabación 01:32:54</p></header>
 <details class="recording" id="sesion-2-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
 <div class="video-slot"><div class="video-player">
   <div class="player-controls"><span data-video-label>Video · Sesión 2</span><div>
@@ -417,7 +433,7 @@
 <section class="ask-box" id="sesion-2-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-2"><label class="sr-only" for="ask-sesion-2">Pregunta</label><input id="ask-sesion-2" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-2"></ul></section>
 </article>
 <article class="view session" id="sesion-3" data-view="sesion-3" hidden>
-<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 3 · 2026-12-10</p><h1>Tablas agrupadas y gráficos</h1><p class="reading-meta">Grabación 01:30:16</p></header>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 3 · 2026-12-10</p><h1>Tablas agrupadas y gráficos</h1><p class="reading-meta">Grabación 01:30:16</p></header>
 <details class="recording" id="sesion-3-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
 <div class="video-slot"><div class="video-player">
   <div class="player-controls"><span data-video-label>Video · Sesión 3</span><div>
@@ -561,7 +577,7 @@
 <section class="ask-box" id="sesion-3-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-3"><label class="sr-only" for="ask-sesion-3">Pregunta</label><input id="ask-sesion-3" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-3"></ul></section>
 </article>
 <article class="view session" id="sesion-4" data-view="sesion-4" hidden>
-<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 4 · 2026-12-17</p><h1>Gráficos y medidas de tendencia central</h1><p class="reading-meta">Grabación 01:31:56</p></header>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 4 · 2026-12-17</p><h1>Gráficos y medidas de tendencia central</h1><p class="reading-meta">Grabación 01:31:56</p></header>
 <details class="recording" id="sesion-4-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
 <div class="video-slot"><div class="video-player">
   <div class="player-controls"><span data-video-label>Video · Sesión 4</span><div>
@@ -704,7 +720,7 @@
 <section class="ask-box" id="sesion-4-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-4"><label class="sr-only" for="ask-sesion-4">Pregunta</label><input id="ask-sesion-4" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-4"></ul></section>
 </article>
 <article class="view session" id="sesion-5" data-view="sesion-5" hidden>
-<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 5 · 2026-12-24</p><h1>Medidas de posición: cuartiles, deciles y percentiles</h1><p class="reading-meta">Grabación 01:27:03</p></header>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 5 · 2026-12-24</p><h1>Medidas de posición: cuartiles, deciles y percentiles</h1><p class="reading-meta">Grabación 01:27:03</p></header>
 <details class="recording" id="sesion-5-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
 <div class="video-slot"><div class="video-player">
   <div class="player-controls"><span data-video-label>Video · Sesión 5</span><div>
@@ -880,36 +896,82 @@ let current='inicio', previous=null, pending=null;
 function persist(){try{localStorage.setItem(key,JSON.stringify({items,done:[...done]}));}catch(e){storageOK=false;}$('storage-warning').hidden=storageOK;render();}
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 function button(text,fn){const b=node('button',text);b.type='button';b.addEventListener('click',fn);return b;}
-let topicOwner=null;
-function syncSessionNavigation(){
-  const session=sessions.find(s=>s.id===current);
-  $('course-nav').hidden=Boolean(session);
-  $('session-nav').hidden=!session;
-  $('course-back').textContent=session?'← Todas las sesiones':'Resumen de la materia';
-  $('menu').textContent=session?'☰ Temas de la sesión':'☰ Índice';
-  if(!session)return;
-  if(topicOwner!==session.id){
-    topicOwner=session.id;
-    $('session-nav-label').textContent=`Sesión ${session.id.split('-')[1]} · Temas de la sesión`;
-    $('session-nav-title').textContent=session.querySelector('h1').textContent;
+const sessionNavMap=new Map();
+function closeMobileMenu(){$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
+function setSessionExpanded(sessionId,expanded){
+  const entry=sessionNavMap.get(sessionId);
+  if(!entry)return;
+  entry.root.classList.toggle('expanded',expanded);
+  entry.topics.hidden=!expanded;
+  entry.toggle.setAttribute('aria-expanded',String(expanded));
+}
+function buildSessionMenus(){
+  for(const session of sessions){
+    const root=document.querySelector(`[data-nav-session="${session.id}"]`);
+    if(!root)continue;
+    const toggle=root.querySelector('.nav-toggle');
+    const topics=root.querySelector('.nav-topics');
+    const link=root.querySelector('.nav-session-link');
     const entries=[{id:session.id+'-video',title:'Video de la clase',sub:false}];
     for(const heading of session.querySelectorAll('.lesson-content h3, .lesson-content h4')){
       const title=heading.textContent.replace(/\s+\([\d:–—,;\s]+\)\s*$/,'').trim();
       entries.push({id:heading.id,title,sub:heading.tagName==='H4'});
     }
     entries.push({id:session.id+'-dudas',title:'Mis dudas de esta sesión',sub:false});
-    $('session-topics').replaceChildren(...entries.map(entry=>{
-      const link=node('a',entry.title,'topic-link'+(entry.sub?' subtopic':''));
-      link.href='#'+entry.id;
-      link.dataset.topicTarget=entry.id;
-      return link;
+    topics.replaceChildren(...entries.map(entry=>{
+      const a=node('a',entry.title,'topic-link'+(entry.sub?' subtopic':''));
+      a.href='#'+entry.id;
+      a.dataset.topicTarget=entry.id;
+      a.addEventListener('click',()=>{
+        if(location.hash==='#'+entry.id){
+          const target=$(entry.id);
+          if(target)target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});
+          closeMobileMenu();
+        }
+      });
+      return a;
     }));
+    toggle.addEventListener('click',()=>{
+      setSessionExpanded(session.id,!root.classList.contains('expanded'));
+    });
+    link.addEventListener('click',()=>{
+      setSessionExpanded(session.id,true);
+      if(location.hash==='#'+session.id){
+        window.scrollTo(0,0);
+        closeMobileMenu();
+      }
+    });
+    sessionNavMap.set(session.id,{root,toggle,topics,link});
+  }
+  for(const link of document.querySelectorAll('#course-back,.hub-nav')){
+    link.addEventListener('click',()=>{
+      if(location.hash===link.getAttribute('href')||(!location.hash&&link.dataset.route==='inicio')){
+        closeMobileMenu();
+      }
+    });
+  }
+}
+function syncSessionNavigation(changed){
+  const activeSession=sessions.find(s=>s.id===current);
+  for(const [id,entry] of sessionNavMap){
+    const isActive=Boolean(activeSession&&activeSession.id===id);
+    entry.root.classList.toggle('active',isActive);
+    if(changed){
+      setSessionExpanded(id,isActive);
+    }else if(isActive&&location.hash==='#'+id){
+      setSessionExpanded(id,true);
+    }
   }
   refreshTopicNavigation();
 }
 function refreshTopicNavigation(){
-  if(!sessions.some(s=>s.id===current))return;
-  const links=[...$('session-topics').querySelectorAll('[data-topic-target]')];
+  for(const link of document.querySelectorAll('.nav-topics [data-topic-target]')){
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  }
+  const activeEntry=sessionNavMap.get(current);
+  if(!activeEntry)return;
+  const links=[...activeEntry.topics.querySelectorAll('[data-topic-target]')];
   if(!links.length)return;
   let active=links[0];
   const threshold=matchMedia('(max-width:800px)').matches?100:70;
@@ -917,11 +979,8 @@ function refreshTopicNavigation(){
     const target=$(link.dataset.topicTarget);
     if(target&&target.getBoundingClientRect().top<=threshold)active=link;
   }
-  for(const link of links){
-    link.classList.toggle('active',link===active);
-    if(link===active)link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  }
+  active.classList.add('active');
+  active.setAttribute('aria-current','location');
 }
 let topicTick=false;
 window.addEventListener('scroll',()=>{
@@ -929,7 +988,7 @@ window.addEventListener('scroll',()=>{
   topicTick=true;
   requestAnimationFrame(()=>{topicTick=false;refreshTopicNavigation();});
 },{passive:true});
-function route(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash);}catch(e){}const target=document.getElementById(hash);const view=target?.closest('[data-view]');const next=view?.id||'inicio';if(next==='preguntas'&&current!=='preguntas')previous={id:current,y:window.scrollY};const changed=next!==current;current=next;views.forEach(v=>v.hidden=v.id!==current);document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('return-reading').hidden=!previous;closePop();$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false');if(target&&target!==view){requestAnimationFrame(()=>{target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});refreshTopicNavigation();});}else if(changed){window.scrollTo(0,0);}syncSessionNavigation();}
+function route(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash);}catch(e){}const target=document.getElementById(hash);const view=target?.closest('[data-view]');const next=view?.id||'inicio';if(next==='preguntas'&&current!=='preguntas')previous={id:current,y:window.scrollY};const changed=next!==current;current=next;views.forEach(v=>v.hidden=v.id!==current);document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('return-reading').hidden=!previous;closePop();closeMobileMenu();if(target&&target!==view){requestAnimationFrame(()=>{target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});refreshTopicNavigation();});}else if(changed||target===view){window.scrollTo(0,0);}syncSessionNavigation(changed);}
 window.addEventListener('hashchange',route);
 $('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open));});
 $('return-reading').addEventListener('click',()=>{if(!previous)return;const p=previous;location.hash=p.id;setTimeout(()=>window.scrollTo(0,p.y),40);});
@@ -1072,7 +1131,7 @@ $('selection-actions').addEventListener('pointerdown',e=>e.preventDefault());
 for(const b of document.querySelectorAll('[data-compose]'))b.addEventListener('click',()=>{if(!pending)return;pending.kind=b.dataset.compose;$('selection-actions').hidden=true;$('selection-form').hidden=false;$('selection-quote').textContent=pending.quote;$('selection-text').value='';$('selection-text').focus();});
 $('selection-form').addEventListener('submit',e=>{e.preventDefault();if(pending&&$('selection-text').value.trim()){add(pending.topic,$('selection-text').value,pending.kind,pending.quote,pending.block);closePop();window.getSelection()?.removeAllRanges();}});
 $('selection-close').addEventListener('click',closePop);$('selection-cancel').addEventListener('click',closePop);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.popover,.pin')&&!$('pin-pop').hidden)$('pin-pop').hidden=true;});
-$('storage-warning').hidden=storageOK;render();route();scheduleVideoRefresh();
+$('storage-warning').hidden=storageOK;buildSessionMenus();render();route();scheduleVideoRefresh();
 </script>
 </body>
 </html>
