@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cálculo Multivariado · Cuaderno de clase</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--bg:#f4f3ee;--ink:#26342f;--muted:#69766d;--accent:#275d4c;--line:#d6ddd2;--wash:#eaf0e7;--focus:#b27b35;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus)}[hidden]{display:none!important}h1,h2,h3,h4{line-height:1.2}h1{font:500 clamp(2.3rem,5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h2{font:500 1.8rem/1.2 Georgia,serif;margin:1.6em 0 .7em}h3{font-size:1.2rem;margin:1.6em 0 .75em}p{margin:.7em 0 1em}.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1450px;margin:auto;min-height:100vh}.sidebar{position:sticky;top:0;height:100dvh;overflow:auto;padding:34px 18px;border-right:1px solid var(--line)}.brand{font-weight:700;letter-spacing:.08em;font-size:11px;color:var(--accent);text-transform:uppercase}.sidebar-title{font:500 24px/1.15 Georgia,serif;margin:14px 0 26px}.progress{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.track{height:5px;background:#dfe3da;border-radius:5px;margin:8px 0 22px;overflow:hidden}.track span{display:block;background:var(--accent);height:100%;width:0}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:6px;font-size:14px;color:var(--ink);line-height:1.35}.nav a.active{background:var(--wash);color:var(--accent);font-weight:650}.nav-num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.done-mark{margin-left:auto;color:var(--accent);font-size:13px}.hub-nav{display:flex;justify-content:space-between!important;border-top:1px solid var(--line);margin-top:15px;padding-top:18px!important}.badge{background:var(--wash);border-radius:15px;min-width:23px;padding:1px 6px;text-align:center;font-size:12px}.mobile-top{display:none}.content{max-width:1100px;width:100%;min-width:0;padding:46px clamp(22px,5vw,64px) 80px;margin:0 auto}.page-head{padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.subtitle,.reading-meta,.back{color:var(--muted)}.back{display:inline-block;font-size:13px;margin-bottom:15px}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.session-card{display:flex;flex-direction:column;min-height:132px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.session-card:hover{border-color:var(--accent);text-decoration:none}.card-date{font-size:12px;color:var(--muted)}.session-card h3{font:500 22px/1.2 Georgia,serif;margin:10px 0 16px}.card-link{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--accent);margin-top:auto}.table-wrap{overflow-x:auto;margin:16px 0 0}table{border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:100%;text-align:left;background:var(--paper);font-size:14px;line-height:1.55}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--wash);color:var(--accent);font-size:12px;letter-spacing:.04em}tbody tr:last-child>*{border-bottom:0}tr{position:relative}.cornell tbody th{width:32%;color:var(--accent);background:#f4f6ee;font-weight:650;border-right:1px solid var(--line)}.cornell td{width:68%}.synthesis{background:var(--wash);border:1px solid var(--line);border-top:0;padding:15px 18px;margin:0 0 24px;border-radius:0 0 6px 6px;font-size:14px}.lesson-content>h3{margin-top:32px;color:var(--accent)}.lesson-content>h3:first-child{margin-top:0}ul,ol{padding-left:1.4em}li{margin:7px 0}code{background:#e9ede5;font-size:.9em;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:5px;font-size:13px;font-weight:650}button:hover{border-color:var(--accent)}button.primary{color:white;background:var(--accent);border-color:var(--accent)}.recording{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden}.recording summary{cursor:pointer;padding:15px 18px;font-weight:650;color:var(--accent)}.recording summary span{float:right;font-size:12px;font-weight:400;color:var(--muted)}.video-frame{aspect-ratio:16/9;background:#182820}.video-frame iframe{width:100%;height:100%;border:0}.source-links{display:flex;gap:16px;padding:12px 18px;font-size:13px;flex-wrap:wrap}.review .cornell td,.review .synthesis{position:relative;color:transparent;user-select:none}.review .cornell td>*,.review .synthesis>*{visibility:hidden}.review .cornell td::after,.review .synthesis::after{content:'Respuesta oculta';color:var(--muted);position:absolute;inset:0;display:grid;place-content:center;background:var(--paper);font-size:12px}.ask-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:36px}.ask-box h2{margin:0 0 14px}.ask-box form,.hub-form{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{background:white;border:1px solid var(--line);border-radius:5px;padding:9px 12px;color:var(--ink);min-width:0;font-size:14px}input[name=text]{flex:1 1 180px}.question-list{list-style:none;padding:0;margin:10px 0 0}.question-list:empty{display:none}.q-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.q-main{min-width:0;overflow-wrap:anywhere}.q-main p{margin:4px 0}.q-main small{color:var(--accent);font-weight:650}.q-main blockquote{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin:5px 0}.q-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.q-actions button{padding:4px 8px;font-size:12px}.q-group{border:1px solid var(--line);border-radius:6px;margin:15px 0;padding:12px 18px;background:var(--paper)}.q-group h3{margin:4px 0}.pin{font-size:11px;border:none;padding:1px 5px;background:#dce9ce;color:var(--accent);margin-left:5px;vertical-align:super}.pin[data-kind=resolved]{background:#d9e8dc}.pin[data-kind=note]{background:#f4e6c7}.ann-hidden .pin{display:none}.ann-dot{text-decoration:underline dotted var(--accent);text-underline-offset:3px}.ann-hidden .ann-dot{text-decoration:none}.popover{position:fixed;z-index:100;width:min(340px,calc(100vw - 24px));padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 7px 25px #273c3228}.popover .toolbar{margin:0}.popover textarea{width:100%;min-height:75px;resize:vertical}.popover blockquote{max-height:95px;overflow:auto;margin:6px 0 10px;color:var(--muted);font-size:13px}.export-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:15px;font-size:13px;border-radius:6px;max-height:300px;overflow:auto}.status{font-size:13px;color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.storage-warning{padding:10px;background:#fff1d7;color:#644c18;font-size:13px}.overview h2{margin-top:35px}
+@media(max-width:800px){.layout{display:block}.sidebar{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.sidebar.open{display:block}.sidebar-title{display:none}.sidebar .brand{display:none}.mobile-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:650;position:sticky;top:0;z-index:20}.content{padding:25px 18px 60px}.session-grid{grid-template-columns:1fr}.q-item{flex-wrap:wrap}.q-actions{justify-content:flex-start}.cornell th,.cornell td{padding:10px;font-size:13px}.cornell tbody th{width:35%}.data-table{min-width:540px}.recording summary span{float:none;display:block}.video-frame{min-height:180px}}
+@media print{body{background:white}.layout{display:block}.sidebar,.mobile-top,.toolbar,.recording,.ask-box,.popover,.pin,.back{display:none!important}.content{max-width:none;padding:0}.review .cornell td,.review .synthesis{color:var(--ink);user-select:auto}.review .cornell td::after,.review .synthesis::after{display:none}.review .cornell td>*,.review .synthesis>*{visibility:visible}.table-wrap{overflow:visible}tr{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+
+.semantic{background:transparent;font-weight:650;color:inherit;padding:0 .08em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.semantic-concepto{color:#246348;background:#e5f1e7}
+.semantic-formula{color:#24578c;background:#e8f0fa}
+.semantic-actividad{color:#87520d;background:#fff0d4}
+.semantic-alerta{color:#9c3832;background:#f9e8e5}
+.semantic-ejemplo{color:#70459a;background:#f0e8f8}
+.semantic-legend{display:flex;gap:8px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 22px;align-items:center}
+.semantic-legend .semantic{padding:2px 6px}
+
+.timestamp{color:var(--accent);font-size:.88em;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#85a596;white-space:nowrap}
+.timestamp:hover{text-decoration-color:var(--accent);color:var(--accent)}
+
+.recording-missing{padding:16px 18px}.recording-note{margin:0 0 8px;font-size:14px;color:var(--muted)}.recording-missing .source-links{padding:0}
+.video-slot{aspect-ratio:16/9;min-width:0;position:relative;background:#182820}
+.video-player{width:100%}
+.player-controls{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:var(--paper);color:var(--accent);font-size:12px;font-weight:650;min-height:38px}
+.player-controls>div{display:flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.player-controls select{font-size:12px;padding:3px 5px;max-width:100px}
+.recording[data-video-size="small"]{--player-width:360px}
+.recording[data-video-size="medium"]{--player-width:560px}
+.recording[data-video-size="large"]{--player-width:800px}
+.recording.floating.minimized .video-player{width:min(380px,calc(100vw - 24px))}
+.player-controls button{padding:3px 8px;font-size:15px;line-height:1.45;min-width:30px}
+.recording.floating .video-player{position:fixed;z-index:40;right:20px;bottom:20px;width:min(var(--player-width,560px),calc(100vw - 40px),calc((100dvh - 110px) * 16 / 9));border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 25px #273c3240;overflow:hidden;background:var(--paper)}
+.recording.floating .player-controls{display:flex}
+.recording.floating.minimized .video-frame{height:0;min-height:0;aspect-ratio:auto;overflow:hidden}
+.video-launch{position:fixed;z-index:40;right:20px;bottom:20px;background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:0 4px 14px #273c3233;padding:10px 16px}
+@media(max-width:800px){.recording.floating .video-player{right:12px;bottom:12px;width:min(var(--player-width,560px),calc(100vw - 24px),calc((100dvh - 150px) * 16 / 9))}.video-launch{right:12px;bottom:12px}.video-slot,.video-frame{min-height:0}}
+@media print{.video-launch,.video-player{display:none!important}}
+
+.video-time-fallback{display:none;padding:5px 10px;background:var(--paper);font-size:12px;text-align:right;border-top:1px solid var(--line);color:var(--accent)}
+.recording.floating .video-time-fallback:not([hidden]){display:block}
+
+.nav-group{display:grid;gap:4px;min-width:0}
+.nav-heading{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:12px 9px 4px}
+.nav-session{display:grid;gap:2px;min-width:0}
+.nav-session-row{display:flex;align-items:flex-start;gap:4px;border-radius:6px;transition:background .15s ease}
+.nav-session.active>.nav-session-row{background:var(--wash)}
+.nav-session-row:hover{background:#eef3eb}
+.nav a.nav-session-link{flex:1;min-width:0;align-items:flex-start;gap:9px;padding:8px 6px 8px 9px;font-size:13.5px;color:var(--ink);line-height:1.35}
+.nav a.nav-session-link:hover{text-decoration:none;color:var(--accent)}
+.nav a.nav-session-link.active{background:transparent;color:var(--accent);font-weight:650}
+.nav-session-link .nav-num{padding-top:2px;flex-shrink:0}
+.nav-session-link.active .nav-num{color:var(--accent)}
+.nav-label{min-width:0;flex:1}
+.nav-toggle{flex-shrink:0;width:28px;height:28px;margin:4px 4px 0 0;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted);display:grid;place-items:center;font-weight:400}
+.nav-toggle:hover{background:#dce6d8;color:var(--accent);border-color:transparent}
+.nav-caret{display:block;transition:transform .16s ease}
+.nav-session.expanded>.nav-session-row .nav-caret{transform:rotate(90deg)}
+.nav-session.active>.nav-session-row .nav-toggle{color:var(--accent)}
+.nav-topics{display:grid;gap:1px;margin:2px 0 8px 16px;padding-left:10px;border-left:1.5px solid var(--line)}
+.nav a.topic-link{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);padding:5px 8px 5px 10px;margin-left:-11.5px;border-left:2px solid transparent;border-radius:0 5px 5px 0}
+.nav a.topic-link:hover{color:var(--ink);background:#eef3eb;text-decoration:none}
+.nav a.topic-link.subtopic{padding-left:20px;font-size:12px}
+.nav a.topic-link.active{border-left-color:var(--accent);background:var(--wash);color:var(--accent);font-weight:600}
+@media(prefers-reduced-motion:reduce){.nav-caret,.nav-session-row{transition:none}}
+.session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:24px}
+@media(max-width:800px){.session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:72px}}
+
+.math-expression{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+.math-expression .katex{font-size:1.05em;line-height:1.45}
+.math-expression .katex-display{margin:.25em 0}
+@media(max-width:800px){.math-expression .katex{font-size:1em}}
+</style>
+</head>
+<body>
+<div class="mobile-top"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Clases y temas</button><span>Cálculo Multivariado</span><a href="#preguntas">Dudas</a></div>
+<div class="layout"><aside class="sidebar" id="sidebar"><div class="brand">CUN · Cuaderno de clase</div><div class="sidebar-title">Cálculo<br>Multivariado</div><div class="progress"><span>Progreso de estudio</span><span id="progress-label">0 / 5</span></div><div class="track"><span id="progress-fill"></span></div><nav class="nav" aria-label="Navegación del cuaderno">
+<a href="#inicio" data-route="inicio" id="course-back">Resumen de la materia</a>
+<div id="course-nav" class="nav-group"><div class="nav-heading">Clases y temas</div><div class="nav-session" data-nav-session="sesion-1"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-1" data-route="sesion-1"><span class="nav-num">01</span><span class="nav-label">Presentación, evaluación e introducción multivariada</span><span class="done-mark" data-done-mark="sesion-1"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-1" aria-label="Temas de la sesión 1"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-1" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-2"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-2" data-route="sesion-2"><span class="nav-num">02</span><span class="nav-label">Dominios en dos variables, cónicas, curvas de nivel y límites</span><span class="done-mark" data-done-mark="sesion-2"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-2" aria-label="Temas de la sesión 2"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-2" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-3"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-3" data-route="sesion-3"><span class="nav-num">03</span><span class="nav-label">Derivadas parciales, diferencial total, Clairaut y ACA</span><span class="done-mark" data-done-mark="sesion-3"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-3" aria-label="Temas de la sesión 3"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-3" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-4"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-4" data-route="sesion-4"><span class="nav-num">04</span><span class="nav-label">Vector gradiente, propiedades algebraicas y ortogonalidad</span><span class="done-mark" data-done-mark="sesion-4"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-4" aria-label="Temas de la sesión 4"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-4" hidden></div></div>
+<div class="nav-session" data-nav-session="sesion-5"><div class="nav-session-row"><a class="nav-session-link" href="#sesion-5" data-route="sesion-5"><span class="nav-num">05</span><span class="nav-label">Optimización multivariable, puntos críticos y Hessiano</span><span class="done-mark" data-done-mark="sesion-5"></span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-topics-sesion-5" aria-label="Temas de la sesión 5"><svg class="nav-caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="nav-topics" id="nav-topics-sesion-5" hidden></div></div></div>
+<a class="hub-nav" href="#preguntas" data-route="preguntas">Mis preguntas <span class="badge" id="question-count">0</span></a></nav></aside>
+<main class="content"><p class="storage-warning" id="storage-warning" hidden>El navegador no permite guardar anotaciones. Exporta tus preguntas antes de cerrar.</p><article class="view overview" id="inicio" data-view="inicio"><header class="page-head"><p class="eyebrow">CUN · Escuela de Ingeniería</p><h1>Cálculo Multivariado</h1><p class="subtitle">Notas de clase, actividades y repaso de las cinco sesiones.</p></header><div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div><div class="session-grid"><a class="session-card" href="#sesion-1"><span class="card-date">Sesión 1 · 2026-11-24</span><h3>Presentación, evaluación e introducción multivariada</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-2"><span class="card-date">Sesión 2 · 2026-12-03</span><h3>Dominios en dos variables, cónicas, curvas de nivel y límites</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-3"><span class="card-date">Sesión 3 · 2026-12-10</span><h3>Derivadas parciales, diferencial total, Clairaut y ACA</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-4"><span class="card-date">Sesión 4 · 2026-12-17</span><h3>Vector gradiente, propiedades algebraicas y ortogonalidad</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-5"><span class="card-date">Sesión 5 · 2026-12-24</span><h3>Optimización multivariable, puntos críticos y Hessiano</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a></div><h3 id="inicio-b1" data-block="inicio-b1">Calendario de actividades y evaluaciones</h3>
+<div class="table-wrap"><table class="data-table" id="inicio-b2" data-block="inicio-b2"><thead><tr>
+<th scope="col">Actividad</th>
+<th scope="col">Fecha o periodo anunciado</th>
+<th scope="col">Peso</th>
+<th scope="col">Evidencia</th>
+</tr></thead><tbody>
+<tr id="inicio-b2-1" data-block="inicio-b2-1">
+<td>Reglas de participación y Evaluación docente 1</td>
+<td>Semana 1 (prerrequisito del Quiz 1)</td>
+<td>Requisito</td>
+<td>S1 01:06:40; S2 00:14:13</td>
+</tr>
+<tr id="inicio-b2-2" data-block="inicio-b2-2">
+<td>Quiz 1 (Temas 1 y 2)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">30 nov.–6 dic. 2026</mark> (ampliado en semana 3)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">10 %</mark></td>
+<td>S1 01:04:00; S3 01:25:40; S4 00:10:49</td>
+</tr>
+<tr id="inicio-b2-3" data-block="inicio-b2-3">
+<td>Parcial 1 (Tema 3; 15 preguntas)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">7–13 dic. 2026</mark> (sin prórroga)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">20 %</mark></td>
+<td>S1 01:04:05; S3 01:16:01; S4 00:10:07</td>
+</tr>
+<tr id="inicio-b2-4" data-block="inicio-b2-4">
+<td>Quiz 2 (Tema 4: gradiente; 10 preguntas)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">14–20 dic. 2026</mark> (sin prórroga)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">10 %</mark></td>
+<td>S1 01:04:14; S4 00:10:34; S4 01:32:39</td>
+</tr>
+<tr id="inicio-b2-5" data-block="inicio-b2-5">
+<td>Parcial 2 (Tema 5: optimización)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">21–27 dic. 2026</mark> (sin prórroga)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">20 %</mark></td>
+<td>S1 01:04:14; S5 00:01:43</td>
+</tr>
+<tr id="inicio-b2-6" data-block="inicio-b2-6">
+<td>ACA final (Temas 1 a 7)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">28 dic. 2026–3 ene. 2027</mark> (sin prórroga)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">34 %</mark></td>
+<td>S1 01:04:30; S3 01:17:07; S5 01:27:18</td>
+</tr>
+<tr id="inicio-b2-7" data-block="inicio-b2-7">
+<td>Quiz 3, autoevaluación y coevaluación</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">28 dic.–3 ene.</mark> (335, ficha 5555) / <mark class="semantic semantic-actividad" title="Actividad o fecha">Semana 7</mark> (normal, ficha 5535)</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">6 % conjunto</mark></td>
+<td>S1 00:48:20; S1 01:05:19; S5 00:02:49</td>
+</tr>
+</tbody></table></div>
+<p id="inicio-b3" data-block="inicio-b3"><strong>Horario vigente y avisos clave:</strong></p>
+<ul id="inicio-b4" data-block="inicio-b4">
+<li id="inicio-b4-1" data-block="inicio-b4-1">Clases sincrónicas: reprogramadas desde la semana 2 a <mark class="semantic semantic-actividad" title="Actividad o fecha">jueves desde las 6:15 p. m.</mark> (S2 00:09:21). <mark class="semantic semantic-alerta" title="Advertencia o duda">No habrá clase el 31 de diciembre</mark>; la sesión 6 se reprogramará tentativamente para el <mark class="semantic semantic-actividad" title="Actividad o fecha">29 o 30 de diciembre</mark>, por confirmar por correo (S5 01:28:29–01:28:41).</li>
+<li id="inicio-b4-2" data-block="inicio-b4-2">Tutorías opcionales: <mark class="semantic semantic-actividad" title="Actividad o fecha">miércoles de 5:00 a 6:00 p. m.</mark> (corregido respecto al correo inicial que indicaba viernes; S1 00:18:36, S2 00:09:32).</li>
+<li id="inicio-b4-3" data-block="inicio-b4-3">Regla de evaluaciones: apertura lunes <code>00:01</code> y cierre domingo <code>23:59</code>, con 2 intentos y selección múltiple tipo Saber Pro (S1 00:49:59; S1 00:58:45).</li>
+<li id="inicio-b4-4" data-block="inicio-b4-4">Prórrogas y excusas: solo con <mark class="semantic semantic-actividad" title="Actividad o fecha">excusa certificada</mark> (médica, laboral o calamidad) solicitada máximo <mark class="semantic semantic-actividad" title="Actividad o fecha">3 días hábiles</mark> después del cierre (S1 00:59:14; S5 00:02:10).</li>
+<li id="inicio-b4-5" data-block="inicio-b4-5">Entregas únicamente por CUN Digital; <mark class="semantic semantic-alerta" title="Advertencia o duda">no se reciben trabajos por correo ni WhatsApp</mark>, y los trabajos fabricados con IA reciben <mark class="semantic semantic-alerta" title="Advertencia o duda">nota mínima (0.1)</mark> (S1 00:53:29; S3 01:22:59; S5 01:28:06).</li>
+</ul>
+<h3 id="inicio-b5" data-block="inicio-b5">ACA — lista de trabajo</h3>
+<ul id="inicio-b6" data-block="inicio-b6">
+<li id="inicio-b6-1" data-block="inicio-b6-1">Conformar equipo de <mark class="semantic semantic-actividad" title="Actividad o fecha">3 a 4 integrantes</mark> (permitido mezclar fichas 5535 y 5555 del mismo docente) y registrarlo en el Google Sheet de CUN Digital (S1 00:52:40; S2 00:13:19). <mark class="semantic semantic-alerta" title="Advertencia o duda">No se permite trabajo individual ni grupos de 5</mark> sin excusa de fuerza mayor documentada (S1 00:53:00; S3 01:22:04).</li>
+<li id="inicio-b6-2" data-block="inicio-b6-2">Descargar la guía oficial del ACA en el <mark class="semantic semantic-actividad" title="Actividad o fecha">Tema 7 de CUN Digital</mark> o en el Chat de Google (S3 01:16:33; S5 00:03:44).</li>
+<li id="inicio-b6-3" data-block="inicio-b6-3">Elegir <mark class="semantic semantic-actividad" title="Actividad o fecha">un solo caso o problemática real</mark> (empresa, pyme, emprendimiento o proyecto laboral) y formular contexto, variables, datos reales y pregunta central; <mark class="semantic semantic-alerta" title="Advertencia o duda">no resolver los ejemplos ilustrativos de la guía ni inventar datos con IA</mark> (S3 01:19:26; S4 01:33:45).</li>
+<li id="inicio-b6-4" data-block="inicio-b6-4">Desarrollar los <mark class="semantic semantic-actividad" title="Actividad o fecha">componentes A hasta G</mark> (Temas 1 a 7; se excluyó el Tema 8) de forma secuencial sobre ese mismo caso (S3 01:20:38–01:21:35).</li>
+<li id="inicio-b6-5" data-block="inicio-b6-5">Entregar un <mark class="semantic semantic-actividad" title="Actividad o fecha">documento técnico exclusivamente en PDF</mark> con portada, resumen, modelado, análisis, resolución, recomendación y bibliografía (S3 01:18:12; S3 01:21:41).</li>
+<li id="inicio-b6-6" data-block="inicio-b6-6">Grabar un <mark class="semantic semantic-actividad" title="Actividad o fecha">video de máximo 5 minutos</mark> (<code>.mp4</code> o enlace público de YouTube o Google Drive dentro del PDF) donde <mark class="semantic semantic-actividad" title="Actividad o fecha">todos los integrantes muestren la cara y hablen</mark> (S3 01:18:22–01:19:26).</li>
+<li id="inicio-b6-7" data-block="inicio-b6-7">Cargar el entregable en CUN Digital (Tema 7) entre el <mark class="semantic semantic-actividad" title="Actividad o fecha">28 de diciembre de 2026 y el 3 de enero de 2027</mark>, preferiblemente el 28 o 29 de diciembre por fechas de fin de año (S1 01:04:34; S3 01:17:07; S5 01:27:18).</li>
+</ul>
+<p id="inicio-b7" data-block="inicio-b7">La rúbrica asigna <mark class="semantic semantic-actividad" title="Actividad o fecha">20 % al trabajo en equipo</mark> (S3 01:22:04); verificar el resto de criterios directamente en el PDF del Tema 7.</p>
+<h3 id="inicio-b8" data-block="inicio-b8">Mapa de estudio</h3>
+<ol id="inicio-b9" data-block="inicio-b9">
+<li id="inicio-b9-1" data-block="inicio-b9-1"><strong>Encuadre multivariado (S1):</strong> paso de una variable a varias variables simultáneas, ganancia marginal e intuición de rendimientos decrecientes.</li>
+<li id="inicio-b9-2" data-block="inicio-b9-2"><strong>Dominios, cónicas y límites (S2):</strong> restricciones de denominadores, radicales y logaritmos en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>, completación de cuadrados en cónicas, curvas de nivel y límite por trayectorias.</li>
+<li id="inicio-b9-3" data-block="inicio-b9-3"><strong>Derivadas parciales y diferencial total (S3):</strong> cortes por planos, sensibilidad marginal, aproximación lineal <span class="math-expression" data-tex="dz">\(dz\)</span>, orden superior y teorema de Clairaut.</li>
+<li id="inicio-b9-4" data-block="inicio-b9-4"><strong>Vector gradiente (S4):</strong> definición en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> y <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span>, propiedades algebraicas del operador <span class="math-expression" data-tex="\nabla">\(\nabla\)</span>, dirección de máximo crecimiento y ortogonalidad con curvas y superficies de nivel.</li>
+<li id="inicio-b9-5" data-block="inicio-b9-5"><strong>Optimización sin restricciones (S5):</strong> puntos críticos estacionarios y singulares, teorema de Fermat, criterio del discriminante Hessiano y esquema de extremos absolutos.</li>
+</ol>
+<p id="inicio-b10" data-block="inicio-b10">Las notas conservan las referencias temporales exactas y señalan lapsus orales o diapositivas no dictadas en voz alta sin completarlas por suposición.</p></article>
+<article class="view session" id="sesion-1" data-view="sesion-1" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 1 · 2026-11-24</p><h1>Presentación, evaluación e introducción multivariada</h1><p class="reading-meta">Grabación 01:27:54</p></header>
+
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-1">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-1-b1" data-block="sesion-1-b1">Resumen de la clase</h3>
+<p id="sesion-1-b2" data-block="sesion-1-b2">El profesor John Heiler Oyotos Vega presenta el curso de Cálculo Multivariado (2 créditos, 8 semanas, fichas 5535 <code>26V05</code> y 5555 <code>26P05</code> modalidad 335), la metodología *Caso → Concepto → Solución*, los cortes de evaluación, las reglas del ACA y la hoja de ruta de los 8 temas. Cierra con una introducción conceptual al paso de una variable a varias variables simultáneas mediante dos casos de utilidad empresarial.</p>
+<h3 id="sesion-1-b3" data-block="sesion-1-b3">Actividades y avisos</h3>
+<ul id="sesion-1-b4" data-block="sesion-1-b4">
+<li id="sesion-1-b4-1" data-block="sesion-1-b4-1"><strong>Horarios anunciados en S1:</strong> clases martes de 8:00 a 9:30 p. m. (inicio real 8:05 p. m.; <mark class="semantic semantic-alerta" title="Advertencia o duda">modificado en sesión 2 a jueves 6:15 p. m.</mark>) y tutorías <mark class="semantic semantic-actividad" title="Actividad o fecha">miércoles de 5:00 a 6:00 p. m.</mark> (corregido respecto al correo que decía viernes; 00:18:02–00:18:42, 01:16:44–01:16:54, 01:24:51).</li>
+<li id="sesion-1-b4-2" data-block="sesion-1-b4-2"><strong>Requisitos previos de semana 1:</strong> llenar el formulario de <mark class="semantic semantic-actividad" title="Actividad o fecha">Reglas de participación académica</mark>, marcarlo manualmente como hecho en Moodle y diligenciar la <mark class="semantic semantic-actividad" title="Actividad o fecha">Evaluación docente 1</mark> para habilitar el Quiz 1 (01:06:40–01:07:47, 01:23:35–01:23:54).</li>
+<li id="sesion-1-b4-3" data-block="sesion-1-b4-3"><strong>Sistema de evaluación:</strong></li>
+<li id="sesion-1-b4-4" data-block="sesion-1-b4-4"><mark class="semantic semantic-actividad" title="Actividad o fecha">Corte 1 (30 %)</mark>: Quiz 1 (10 %, Temas 1–2, 30 nov.–6 dic.) y Parcial 1 (20 %, Tema 3, 7–13 dic.) (00:46:36, 01:04:00–01:04:05).</li>
+<li id="sesion-1-b4-5" data-block="sesion-1-b4-5"><mark class="semantic semantic-actividad" title="Actividad o fecha">Corte 2 (30 %)</mark>: Quiz 2 (10 %, Tema 4, 14–20 dic.) y Parcial 2 (20 %, Tema 5, 21–27 dic.) (00:46:47, 01:04:14–01:04:22). En 00:46:54 el docente dice por lapsus «10 %» para el Parcial 2, pero suma 30 % en el corte.</li>
+<li id="sesion-1-b4-6" data-block="sesion-1-b4-6"><mark class="semantic semantic-actividad" title="Actividad o fecha">Corte 3 (40 %)</mark>: ACA (34 %, Temas 1–7, entrega 28 dic.–3 ene.) y Quiz 3 + autoevaluación + coevaluación (6 % conjunto; 00:48:20–00:48:42, 01:04:30–01:06:09).</li>
+<li id="sesion-1-b4-7" data-block="sesion-1-b4-7"><strong>Diferencia por modalidad en cierre:</strong> la ficha <code>5555</code> (<code>26P05</code>, modalidad 335) entrega <mark class="semantic semantic-actividad" title="Actividad o fecha">ACA, Quiz 3, autoevaluación y coevaluación en semana 6</mark> (28 dic.–3 ene.); la ficha <code>5535</code> (<code>26V05</code>, normal) entrega el ACA en semana 6 y el resto en semana 7 (00:48:20–00:49:07, 01:05:19–01:06:09).</li>
+<li id="sesion-1-b4-8" data-block="sesion-1-b4-8"><strong>Formato de exámenes:</strong> selección múltiple tipo Saber Pro, <mark class="semantic semantic-actividad" title="Actividad o fecha">10 a 15 preguntas</mark>, <mark class="semantic semantic-actividad" title="Actividad o fecha">2 intentos</mark>, habilitados de lunes <code>00:01</code> a domingo <code>23:59</code> (00:49:59–00:51:33, 00:58:45–00:59:09).</li>
+<li id="sesion-1-b4-9" data-block="sesion-1-b4-9"><strong>Normas estrictas:</strong> entregas solo por CUN Digital; identificar siempre nombre, curso y ficha al escribir; excusas documentadas máximo <mark class="semantic semantic-actividad" title="Actividad o fecha">3 días hábiles</mark> tras el cierre; <mark class="semantic semantic-alerta" title="Advertencia o duda">fraude o trabajos fabricados con IA reciben 0.1</mark> (00:53:29–00:56:21, 00:58:07–01:00:18).</li>
+<li id="sesion-1-b4-10" data-block="sesion-1-b4-10"><strong>ACA inicial:</strong> equipos de <mark class="semantic semantic-actividad" title="Actividad o fecha">3 a 4 personas</mark> (se permite mezclar fichas 5535 y 5555), registro en Google Sheet de Moodle, PDF + video de máximo 5 min; <mark class="semantic semantic-alerta" title="Advertencia o duda">prohibido individual y grupos de 5</mark> (el 5.º integrante se tacha; 00:32:27–00:38:16, 00:52:40–00:53:22, 01:09:40–01:13:40).</li>
+</ul>
+<h3 id="sesion-1-b5" data-block="sesion-1-b5">Notas Cornell</h3>
+<h4 id="sesion-1-b6" data-block="sesion-1-b6">1. Propósito del cálculo multivariado y metodología (00:08:58–00:24:48; 00:42:03–00:44:23)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b7" data-block="sesion-1-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b7-1" data-block="sesion-1-b7-1">
+<th scope="row">¿Qué diferencia al cálculo multivariado del univariado?</th>
+<td>Escala derivadas e integrales de una entrada (<span class="math-expression" data-tex="x\to y">\(x\to y\)</span>) a <mark class="semantic semantic-concepto" title="Concepto clave">múltiples variables actuando simultáneamente</mark> (<span class="math-expression" data-tex="x,y,z,\dots">\(x,y,z,\dots\)</span>) sobre una salida.</td>
+</tr>
+<tr id="sesion-1-b7-2" data-block="sesion-1-b7-2">
+<th scope="row">¿Por qué es un error mover una sola palanca ignorando las demás?</th>
+<td>En problemas reales interactúan precio, publicidad, costos, dólar y nómina; analizar una variable aislada produce decisiones incompletas.</td>
+</tr>
+<tr id="sesion-1-b7-3" data-block="sesion-1-b7-3">
+<th scope="row">¿Qué intuición anticipa la derivada parcial?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Mantener constantes las demás variables</mark> mientras se varía una sola para medir su efecto aislado sobre el resultado.</td>
+</tr>
+<tr id="sesion-1-b7-4" data-block="sesion-1-b7-4">
+<th scope="row">¿Por qué importa conocer la matemática en Ingeniería de Sistemas?</th>
+<td>Permite salir de la <mark class="semantic semantic-concepto" title="Concepto clave">«caja negra»</mark> de algoritmos y *machine learning* para ajustar parámetros y corregir modelos con criterio técnico (00:13:08–00:14:19).</td>
+</tr>
+<tr id="sesion-1-b7-5" data-block="sesion-1-b7-5">
+<th scope="row">¿Qué estructura sigue cada clase?</th>
+<td>Metodología <mark class="semantic semantic-concepto" title="Concepto clave">Caso → Concepto → Solución</mark>: problema real, fundamento matemático e interpretación técnica o gerencial.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b8" data-block="sesion-1-b8"><strong>Síntesis:</strong> el cálculo multivariado modela sistemas donde varias causas interactúan a la vez, combinando precisión matemática con interpretación de decisiones.</p>
+<h4 id="sesion-1-b9" data-block="sesion-1-b9">2. Hoja de ruta de los 8 temas del curso (00:38:22–00:41:53)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b10" data-block="sesion-1-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b10-1" data-block="sesion-1-b10-1">
+<th scope="row">¿Qué temas cubren el Corte 1?</th>
+<td>Tema 1: <mark class="semantic semantic-concepto" title="Concepto clave">funciones y curvas de nivel</mark> en 3D; Tema 2: <mark class="semantic semantic-concepto" title="Concepto clave">límites en varias variables</mark> (Quiz 1). Tema 3: <mark class="semantic semantic-concepto" title="Concepto clave">derivadas parciales</mark> (Parcial 1).</td>
+</tr>
+<tr id="sesion-1-b10-2" data-block="sesion-1-b10-2">
+<th scope="row">¿Qué temas cubren el Corte 2?</th>
+<td>Tema 4: <mark class="semantic semantic-concepto" title="Concepto clave">vector gradiente</mark> (Quiz 2). Tema 5: <mark class="semantic semantic-concepto" title="Concepto clave">extremos y multiplicadores de Lagrange</mark> (Parcial 2, «clímax del curso»).</td>
+</tr>
+<tr id="sesion-1-b10-3" data-block="sesion-1-b10-3">
+<th scope="row">¿Qué temas cubren las últimas semanas?</th>
+<td>Temas 6 y 7 en semana 6: <mark class="semantic semantic-concepto" title="Concepto clave">campos vectoriales</mark> e <mark class="semantic semantic-concepto" title="Concepto clave">integrales múltiples</mark> (completan el ACA). Tema 8 en semana 7: <mark class="semantic semantic-concepto" title="Concepto clave">teoremas de Green y Stokes</mark>. Semana 8: repaso y cierre de notas.</td>
+</tr>
+<tr id="sesion-1-b10-4" data-block="sesion-1-b10-4">
+<th scope="row">¿Qué imprecisión oral aparece al presentar el gradiente?</th>
+<td>En 00:39:39–00:39:54 el profesor lo describe como primera, segunda y tercera derivada; <mark class="semantic semantic-alerta" title="Advertencia o duda">esto es impreciso</mark>: el gradiente reúne las primeras derivadas parciales respecto a cada variable (se corrige formalmente en sesión 4).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b11" data-block="sesion-1-b11"><strong>Síntesis:</strong> las primeras cinco semanas escalan el cálculo diferencial a varias variables hasta la optimización, y las últimas tres escalan el cálculo integral.</p>
+<h4 id="sesion-1-b12" data-block="sesion-1-b12">3. Casos introductorios de funciones de utilidad (00:44:23–00:45:43; 01:18:15–01:20:25)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b13" data-block="sesion-1-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b13-1" data-block="sesion-1-b13-1">
+<th scope="row">¿Qué muestra el caso de audífonos y teclados?</th>
+<td>Una función de utilidad lineal bivariada donde cada coeficiente es la <mark class="semantic semantic-concepto" title="Concepto clave">ganancia marginal</mark> del producto.</td>
+</tr>
+<tr id="sesion-1-b13-2" data-block="sesion-1-b13-2">
+<th scope="row">¿Qué dato se recupera del caso de audífonos y teclados?</th>
+<td>El coeficiente de teclados es <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="80\,000">\(80\,000\)</span></mark> (00:45:05), por lo que se prioriza vender teclados. <mark class="semantic semantic-alerta" title="Advertencia o duda">La ecuación completa y el coeficiente de audífonos estaban solo en pantalla</mark>.</td>
+</tr>
+<tr id="sesion-1-b13-3" data-block="sesion-1-b13-3">
+<th scope="row">¿Qué plantea el caso de inversión logística?</th>
+<td>Decidir simultáneamente inversión en pauta digital (<span class="math-expression" data-tex="x">\(x\)</span>) y software de ruteo (<span class="math-expression" data-tex="y">\(y\)</span>), en millones, para maximizar utilidad.</td>
+</tr>
+<tr id="sesion-1-b13-4" data-block="sesion-1-b13-4">
+<th scope="row">¿Por qué inyectar más millones no siempre aumenta la utilidad?</th>
+<td>La función incluye términos positivos en <span class="math-expression" data-tex="x,y">\(x,y\)</span> y <mark class="semantic semantic-concepto" title="Concepto clave">términos cuadráticos negativos</mark> (<span class="math-expression" data-tex="-x^2, -y^2">\(-x^2, -y^2\)</span>) que representan sobrecostos y saturación (01:19:18–01:20:19).</td>
+</tr>
+<tr id="sesion-1-b13-5" data-block="sesion-1-b13-5">
+<th scope="row">¿Qué datos faltan para reproducir el caso logístico?</th>
+<td><mark class="semantic semantic-alerta" title="Advertencia o duda">Los coeficientes exactos y las evaluaciones de los escenarios A y B no se dictaron en voz alta</mark>; solo se enuncia que conviene elegir el <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">escenario B</mark>.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b14" data-block="sesion-1-b14"><strong>Síntesis:</strong> modelar varias variables revela efectos marginales y rendimientos decrecientes que impiden asumir que aumentar recursos siempre mejora el resultado.</p>
+<h3 id="sesion-1-b15" data-block="sesion-1-b15">Dudas pendientes</h3>
+<ul id="sesion-1-b16" data-block="sesion-1-b16">
+<li id="sesion-1-b16-1" data-block="sesion-1-b16-1">No se desglosó en voz alta el peso individual de Quiz 3, autoevaluación y coevaluación dentro del 6 % restante del Corte 3.</li>
+<li id="sesion-1-b16-2" data-block="sesion-1-b16-2">Las ecuaciones completas de los dos casos de utilidad mostrados en diapositivas no fueron dictadas en voz alta (00:44:23; 01:18:15).</li>
+<li id="sesion-1-b16-3" data-block="sesion-1-b16-3">En la anécdota de la sonda a Marte se dijo «125.000 millones de dólares» (01:26:38); <mark class="semantic semantic-alerta" title="Advertencia o duda">dato impreciso</mark>, pues la pérdida histórica del Mars Climate Orbiter fue del orden de 125 millones.</li>
+</ul></div>
+<section class="ask-box" id="sesion-1-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-1"><label class="sr-only" for="ask-sesion-1">Pregunta</label><input id="ask-sesion-1" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-1"></ul></section>
+</article>
+<article class="view session" id="sesion-2" data-view="sesion-2" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 2 · 2026-12-03</p><h1>Dominios en dos variables, cónicas, curvas de nivel y límites</h1><p class="reading-meta">Grabación 01:33:18</p></header>
+
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-2">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-2-b1" data-block="sesion-2-b1">Resumen de la clase</h3>
+<p id="sesion-2-b2" data-block="sesion-2-b2">El docente confirma el cambio definitivo del horario a los jueves y desarrolla los Temas 1 y 2: funciones bivariadas, determinación de dominios y rangos en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>, reconocimiento de secciones cónicas completando cuadrados, noción de curvas de nivel y técnicas para evaluar o descartar límites en dos variables mediante trayectorias.</p>
+<h3 id="sesion-2-b3" data-block="sesion-2-b3">Actividades y avisos</h3>
+<ul id="sesion-2-b4" data-block="sesion-2-b4">
+<li id="sesion-2-b4-1" data-block="sesion-2-b4-1"><strong>Cambio de horario definitivo:</strong> los encuentros sincrónicos pasan de martes a <mark class="semantic semantic-actividad" title="Actividad o fecha">jueves desde las 6:15 p. m.</mark> por ajustes administrativos; las tutorías siguen los <mark class="semantic semantic-actividad" title="Actividad o fecha">miércoles de 5:00 a 6:00 p. m.</mark> (00:08:38–00:09:39).</li>
+<li id="sesion-2-b4-2" data-block="sesion-2-b4-2"><strong>Quiz 1 (Semana 2):</strong> evalúa <mark class="semantic semantic-actividad" title="Actividad o fecha">Temas 1 y 2</mark> (teoría y ejercicios); cierra el <mark class="semantic semantic-actividad" title="Actividad o fecha">domingo de la semana 2</mark>. Requiere completar Reglas de participación (marcar manualmente como hecho) y Evaluación docente 1 (00:11:10–00:12:43, 00:14:13–00:14:34, 01:31:53–01:32:45).</li>
+<li id="sesion-2-b4-3" data-block="sesion-2-b4-3"><strong>Grupos del ACA:</strong> obligatorio <mark class="semantic semantic-actividad" title="Actividad o fecha">3 a 4 integrantes</mark>, inscritos en el Google Sheet de CUN Digital; se permite mezclar fichas 5535 y 5555 (00:10:17–00:10:59, 00:13:19–00:13:56). El profesor anuncia que subirá el enunciado del ACA en el Tema 7 «este fin de semana, máximo el lunes» (00:14:00, 01:32:45).</li>
+<li id="sesion-2-b4-4" data-block="sesion-2-b4-4"><strong>Práctica y repasos sugeridos:</strong> resolver el reto rápido y los 4 ejercicios integradores desde la diapositiva 30 de la presentación en CUN Digital; repasar <mark class="semantic semantic-actividad" title="Actividad o fecha">factorización</mark> y <mark class="semantic semantic-actividad" title="Actividad o fecha">derivadas univariadas</mark> antes de la sesión 3 (01:24:24, 01:27:19, 01:29:37–01:31:04).</li>
+</ul>
+<h3 id="sesion-2-b5" data-block="sesion-2-b5">Notas Cornell</h3>
+<h4 id="sesion-2-b6" data-block="sesion-2-b6">1. Funciones bivariadas y límites por trayectorias (00:18:14–00:32:22)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b7" data-block="sesion-2-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b7-1" data-block="sesion-2-b7-1">
+<th scope="row">¿Qué entra y qué sale en <span class="math-expression" data-tex="z=f(x,y)">\(z=f(x,y)\)</span>?</th>
+<td>Entran <mark class="semantic semantic-concepto" title="Concepto clave">dos variables independientes</mark> <span class="math-expression" data-tex="(x,y)">\((x,y)\)</span> y sale <mark class="semantic semantic-concepto" title="Concepto clave">una variable dependiente</mark> <span class="math-expression" data-tex="z">\(z\)</span> (a diferencia de <span class="math-expression" data-tex="y=f(x)">\(y=f(x)\)</span>).</td>
+</tr>
+<tr id="sesion-2-b7-2" data-block="sesion-2-b7-2">
+<th scope="row">¿Qué diferencia un límite en <span class="math-expression" data-tex="\mathbb{R}">\(\mathbb{R}\)</span> de uno en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>?</th>
+<td>En 1D solo hay acercamiento por izquierda y derecha; en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> existen <mark class="semantic semantic-concepto" title="Concepto clave">infinitos caminos</mark> hacia <span class="math-expression" data-tex="(x_0,y_0)">\((x_0,y_0)\)</span> y todos deben dar el mismo valor.</td>
+</tr>
+<tr id="sesion-2-b7-3" data-block="sesion-2-b7-3">
+<th scope="row">¿Cómo probar que un límite en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> no existe?</th>
+<td>Encontrar <mark class="semantic semantic-concepto" title="Concepto clave">dos trayectorias con límites distintos</mark>; basta esa discrepancia para concluir que el límite no existe.</td>
+</tr>
+<tr id="sesion-2-b7-4" data-block="sesion-2-b7-4">
+<th scope="row">¿Cómo se resuelve el caso Fintech <span class="math-expression" data-tex="\lim_{(x,y)\to(0,0)}\dfrac{2xy}{x^2+y^2}">\(\lim_{(x,y)\to(0,0)}\dfrac{2xy}{x^2+y^2}\)</span>?</th>
+<td>Sustitución directa da <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\dfrac{0}{0}">\(\dfrac{0}{0}\)</span></mark>. Por <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="y=x">\(y=x\)</span></mark>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\lim_{x\to 0}\dfrac{2x^2}{2x^2}=1">\(\lim_{x\to 0}\dfrac{2x^2}{2x^2}=1\)</span></mark>. Por <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="y=0">\(y=0\)</span></mark>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\lim_{x\to 0}\dfrac{0}{x^2}=0">\(\lim_{x\to 0}\dfrac{0}{x^2}=0\)</span></mark>. Como <span class="math-expression" data-tex="1\neq 0">\(1\neq 0\)</span>, <mark class="semantic semantic-concepto" title="Concepto clave">el límite no existe</mark> (00:23:50–00:32:17).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b8" data-block="sesion-2-b8"><strong>Síntesis:</strong> una indeterminación <span class="math-expression" data-tex="0/0">\(0/0\)</span> en dos variables exige verificar que el valor no dependa del camino; dos trayectorias incompatibles prueban la no existencia.</p>
+<h4 id="sesion-2-b9" data-block="sesion-2-b9">2. Dominios en ℝ² y las cuatro reglas operativas (00:32:22–01:10:04)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b10" data-block="sesion-2-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b10-1" data-block="sesion-2-b10-1">
+<th scope="row">¿Qué es el dominio de una función bivariada?</th>
+<td>El <mark class="semantic semantic-concepto" title="Concepto clave">subconjunto <span class="math-expression" data-tex="D\subseteq\mathbb{R}^2">\(D\subseteq\mathbb{R}^2\)</span></mark> de pares <span class="math-expression" data-tex="(x,y)">\((x,y)\)</span> admisibles (una región del plano, <mark class="semantic semantic-alerta" title="Advertencia o duda">no un intervalo 1D</mark>). El rango es el conjunto de valores reales de <span class="math-expression" data-tex="z">\(z\)</span>.</td>
+</tr>
+<tr id="sesion-2-b10-2" data-block="sesion-2-b10-2">
+<th scope="row">¿Qué restricciones algebraicas definen el dominio?</th>
+<td>1) <mark class="semantic semantic-formula" title="Fórmula">Denominador <span class="math-expression" data-tex="\neq 0">\(\neq 0\)</span></mark> (ej. <span class="math-expression" data-tex="\frac{1}{x-y}\Rightarrow x\neq y">\(\frac{1}{x-y}\Rightarrow x\neq y\)</span>). 2) <mark class="semantic semantic-formula" title="Fórmula">Radical <span class="math-expression" data-tex="\ge 0">\(\ge 0\)</span></mark> (<span class="math-expression" data-tex="\sqrt{0}=0">\(\sqrt{0}=0\)</span>). 3) <mark class="semantic semantic-formula" title="Fórmula">Logaritmo <span class="math-expression" data-tex="&gt;0">\(&gt;0\)</span></mark> (estrictamente positivo). 4) <mark class="semantic semantic-concepto" title="Concepto clave">Intersección</mark> de todas las condiciones más la lógica del negocio (ej. <span class="math-expression" data-tex="x\ge 0, y\ge 0">\(x\ge 0, y\ge 0\)</span>).</td>
+</tr>
+<tr id="sesion-2-b10-3" data-block="sesion-2-b10-3">
+<th scope="row">¿Qué regla de inecuaciones se aplica al despejar signos negativos?</th>
+<td>Al multiplicar o dividir una desigualdad por un número negativo, <mark class="semantic semantic-concepto" title="Concepto clave">se invierte el sentido de la desigualdad</mark> (00:38:00–00:41:43).</td>
+</tr>
+<tr id="sesion-2-b10-4" data-block="sesion-2-b10-4">
+<th scope="row">¿Cómo se formula el dominio en el caso Café Cumbre S.A.S.?</th>
+<td>Restricciones de radical y logaritmo: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="100-x^2-y^2\ge 0 \Rightarrow x^2+y^2\le 100">\(100-x^2-y^2\ge 0 \Rightarrow x^2+y^2\le 100\)</span></mark> (círculo de radio <span class="math-expression" data-tex="r=10">\(r=10\)</span>) y <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="x+y-4&gt;0 \Rightarrow x+y&gt;4">\(x+y-4&gt;0 \Rightarrow x+y&gt;4\)</span></mark>. Dominio formal: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D=\{(x,y)\in\mathbb{R}^2 \mid x^2+y^2\le 100,\; x+y&gt;4,\; x\ge 0,\; y\ge 0\}">\(D=\{(x,y)\in\mathbb{R}^2 \mid x^2+y^2\le 100,\; x+y&gt;4,\; x\ge 0,\; y\ge 0\}\)</span></mark>.</td>
+</tr>
+<tr id="sesion-2-b10-5" data-block="sesion-2-b10-5">
+<th scope="row">¿Qué plan de inversión resulta viable en Café Cumbre?</th>
+<td><mark class="semantic semantic-ejemplo" title="Ejemplo práctico">Plan A <span class="math-expression" data-tex="(3,4)">\((3,4)\)</span></mark> cumple <span class="math-expression" data-tex="3^2+4^2=25\le 100">\(3^2+4^2=25\le 100\)</span> y <span class="math-expression" data-tex="3+4=7&gt;4">\(3+4=7&gt;4\)</span>. Plan B <span class="math-expression" data-tex="(8,7)">\((8,7)\)</span> falla <span class="math-expression" data-tex="64+49=113\not\le 100">\(64+49=113\not\le 100\)</span>; Plan C <span class="math-expression" data-tex="(1,2)">\((1,2)\)</span> falla <span class="math-expression" data-tex="1+2=3\not&gt; 4">\(1+2=3\not&gt; 4\)</span> (00:39:54–00:43:08).</td>
+</tr>
+<tr id="sesion-2-b10-6" data-block="sesion-2-b10-6">
+<th scope="row">¿Qué errores fatales advierte el docente?</th>
+<td>Confundir <span class="math-expression" data-tex="\ge 0">\(\ge 0\)</span> con <span class="math-expression" data-tex="&gt;0">\(&gt;0\)</span>, escribir el dominio en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> como intervalo y <mark class="semantic semantic-alerta" title="Advertencia o duda">compensar mal la constante</mark> al completar cuadrados (01:01:57–01:03:02).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b11" data-block="sesion-2-b11"><strong>Síntesis:</strong> el dominio en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> es la intersección geométrica de todas las restricciones algebraicas y de contexto; cada desigualdad fija la frontera (incluida o excluida) de la región válida.</p>
+<h4 id="sesion-2-b12" data-block="sesion-2-b12">3. Secciones cónicas y completación de cuadrados (00:43:08–00:50:30; 01:10:12–01:24:33)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b13" data-block="sesion-2-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b13-1" data-block="sesion-2-b13-1">
+<th scope="row">¿Cuál es la forma canónica de circunferencia y elipse?</th>
+<td>Circunferencia: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="(x-h)^2+(y-k)^2=r^2">\((x-h)^2+(y-k)^2=r^2\)</span></mark> con centro <span class="math-expression" data-tex="(h,k)">\((h,k)\)</span> y radio <span class="math-expression" data-tex="r">\(r\)</span>. Elipse: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1">\(\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1\)</span></mark> con centro <span class="math-expression" data-tex="(h,k)">\((h,k)\)</span> y semiejes <span class="math-expression" data-tex="a,b">\(a,b\)</span>. Parábola (con distancia focal <span class="math-expression" data-tex="p">\(p\)</span>) e hipérbola solo se mostraron en pantalla.</td>
+</tr>
+<tr id="sesion-2-b13-2" data-block="sesion-2-b13-2">
+<th scope="row">¿Cómo clasificar <span class="math-expression" data-tex="9x^2-36x+4y^2+8y+4=0">\(9x^2-36x+4y^2+8y+4=0\)</span>?</th>
+<td>Agrupar y factorizar coeficientes: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="9(x^2-4x)+4(y^2+2y)=-4">\(9(x^2-4x)+4(y^2+2y)=-4\)</span></mark>. Completar cuadrados compensando con el factor externo: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="9(x^2-4x+4)+4(y^2+2y+1)=-4+36+4">\(9(x^2-4x+4)+4(y^2+2y+1)=-4+36+4\)</span></mark>.</td>
+</tr>
+<tr id="sesion-2-b13-3" data-block="sesion-2-b13-3">
+<th scope="row">¿Qué cónica resulta al dividir por 36?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="9(x-2)^2+4(y+1)^2=36 \Rightarrow \dfrac{(x-2)^2}{2^2}+\dfrac{(y+1)^2}{3^2}=1">\(9(x-2)^2+4(y+1)^2=36 \Rightarrow \dfrac{(x-2)^2}{2^2}+\dfrac{(y+1)^2}{3^2}=1\)</span></mark>: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">elipse con <span class="math-expression" data-tex="a=2">\(a=2\)</span>, <span class="math-expression" data-tex="b=3">\(b=3\)</span></mark> y centro <span class="math-expression" data-tex="(2,-1)">\((2,-1)\)</span> (01:18:43–01:21:33).</td>
+</tr>
+<tr id="sesion-2-b13-4" data-block="sesion-2-b13-4">
+<th scope="row">¿Cómo se determinó el rango en el ejemplo radical elíptico?</th>
+<td>Para <span class="math-expression" data-tex="z=\sqrt{36-c_1x^2-c_2y^2}">\(z=\sqrt{36-c_1x^2-c_2y^2}\)</span> (<mark class="semantic semantic-alerta" title="Advertencia o duda">coeficientes <span class="math-expression" data-tex="c_1,c_2">\(c_1,c_2\)</span> no dictados</mark>), el dominio es una elipse centrada en <span class="math-expression" data-tex="(0,0)">\((0,0)\)</span>; <span class="math-expression" data-tex="z_{\max}=\sqrt{36}=6">\(z_{\max}=\sqrt{36}=6\)</span> en el origen y <span class="math-expression" data-tex="z_{\min}=0">\(z_{\min}=0\)</span> en el borde, dando <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">rango <span class="math-expression" data-tex="[0,6]">\([0,6]\)</span></mark> (01:21:33–01:24:24).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b14" data-block="sesion-2-b14"><strong>Síntesis:</strong> completar cuadrados transformando la ecuación general a forma canónica permite identificar la cónica que delimita un dominio en el plano, cuidando siempre multiplicar las constantes añadidas por el coeficiente factorizado.</p>
+<h4 id="sesion-2-b15" data-block="sesion-2-b15">4. Curvas de nivel y técnicas de límites (01:24:44–01:29:37)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b16" data-block="sesion-2-b16"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b16-1" data-block="sesion-2-b16-1">
+<th scope="row">¿Qué es una curva de nivel?</th>
+<td>La proyección de un <mark class="semantic semantic-concepto" title="Concepto clave">corte horizontal de una superficie 3D</mark> a altura constante, análoga a las líneas de un mapa topográfico.</td>
+</tr>
+<tr id="sesion-2-b16-2" data-block="sesion-2-b16-2">
+<th scope="row">¿Qué indica la separación entre curvas de nivel?</th>
+<td>Curvas <mark class="semantic semantic-concepto" title="Concepto clave">muy juntas</mark> indican cambio rápido (pendiente empinada); curvas <mark class="semantic semantic-concepto" title="Concepto clave">separadas</mark> indican terreno suave (01:25:30–01:26:10).</td>
+</tr>
+<tr id="sesion-2-b16-3" data-block="sesion-2-b16-3">
+<th scope="row">¿Qué técnicas existen para evaluar límites en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>?</th>
+<td>1) <mark class="semantic semantic-concepto" title="Concepto clave">Sustitución directa</mark>; 2) <mark class="semantic semantic-concepto" title="Concepto clave">simplificación algebraica</mark> (factorización o conjugado ante <span class="math-expression" data-tex="0/0">\(0/0\)</span>); 3) <mark class="semantic semantic-concepto" title="Concepto clave">trayectorias</mark> para probar no existencia; 4) <mark class="semantic semantic-concepto" title="Concepto clave">coordenadas polares</mark> (mencionada, no se profundiza en el curso).</td>
+</tr>
+<tr id="sesion-2-b16-4" data-block="sesion-2-b16-4">
+<th scope="row">¿Por qué no basta probar solo rectas <span class="math-expression" data-tex="y=mx">\(y=mx\)</span>?</th>
+<td>Porque un límite puede coincidir por rectas y fallar por <mark class="semantic semantic-concepto" title="Concepto clave">trayectorias curvas</mark> como parábolas <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="y=x^2">\(y=x^2\)</span></mark>; probar rectas nunca demuestra existencia (01:28:14–01:29:37).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b17" data-block="sesion-2-b17"><strong>Síntesis:</strong> las curvas de nivel traducen superficies 3D a mapas planos y los límites exigen combinar álgebra con trayectorias rectas y curvas antes de concluir.</p>
+<h3 id="sesion-2-b18" data-block="sesion-2-b18">Dudas pendientes</h3>
+<ul id="sesion-2-b19" data-block="sesion-2-b19">
+<li id="sesion-2-b19-1" data-block="sesion-2-b19-1"><strong>Errores algebraicos orales a no replicar:</strong> en 00:57:59–00:58:21 se dice que <span class="math-expression" data-tex="x+y\ge 0">\(x+y\ge 0\)</span> implica «<span class="math-expression" data-tex="x&gt;y">\(x&gt;y\)</span>» (<mark class="semantic semantic-alerta" title="Advertencia o duda">lo correcto es <span class="math-expression" data-tex="x\ge -y">\(x\ge -y\)</span></mark>); en 00:58:41–00:59:15 se dice que <span class="math-expression" data-tex="xy&gt;0">\(xy&gt;0\)</span> implica «<span class="math-expression" data-tex="x&gt;1/y">\(x&gt;1/y\)</span>» (<mark class="semantic semantic-alerta" title="Advertencia o duda">lo correcto es que <span class="math-expression" data-tex="x">\(x\)</span> e <span class="math-expression" data-tex="y">\(y\)</span> tengan igual signo y ninguno sea <span class="math-expression" data-tex="0">\(0\)</span></mark>).</li>
+<li id="sesion-2-b19-2" data-block="sesion-2-b19-2"><strong>Ambigüedades geométricas en audio:</strong> en 00:54:18–00:57:04 se confunde el radio <span class="math-expression" data-tex="r=10">\(r=10\)</span> de la frontera con el valor <span class="math-expression" data-tex="x^2+y^2=0">\(x^2+y^2=0\)</span> del punto <span class="math-expression" data-tex="(0,0)">\((0,0)\)</span> (que sí pertenece al disco, aunque incumple <span class="math-expression" data-tex="x+y&gt;4">\(x+y&gt;4\)</span>); en 01:05:20 se lee «<span class="math-expression" data-tex="\ge 4">\(\ge 4\)</span>» en lugar de <span class="math-expression" data-tex="&gt;4">\(&gt;4\)</span>; y se describe <span class="math-expression" data-tex="a,b">\(a,b\)</span> de la elipse como «distancia total» en lugar de <mark class="semantic semantic-alerta" title="Advertencia o duda">semiejes</mark> (00:47:26, 01:20:20).</li>
+<li id="sesion-2-b19-3" data-block="sesion-2-b19-3">Planos y superficies cuádricas figuraban en el objetivo inicial (00:17:50), pero <mark class="semantic semantic-alerta" title="Advertencia o duda">no se desarrollaron</mark> en esta clase; revisar la presentación oficial.</li>
+<li id="sesion-2-b19-4" data-block="sesion-2-b19-4">Faltan en audio la ecuación completa de Café Cumbre, los coeficientes del ejemplo radical elíptico y los 4 ejercicios integradores desde la diapositiva 30.</li>
+</ul></div>
+<section class="ask-box" id="sesion-2-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-2"><label class="sr-only" for="ask-sesion-2">Pregunta</label><input id="ask-sesion-2" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-2"></ul></section>
+</article>
+<article class="view session" id="sesion-3" data-view="sesion-3" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 3 · 2026-12-10</p><h1>Derivadas parciales, diferencial total, Clairaut y ACA</h1><p class="reading-meta">Grabación 01:25:48</p></header>
+
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-3">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-3-b1" data-block="sesion-3-b1">Resumen de la clase</h3>
+<p id="sesion-3-b2" data-block="sesion-3-b2">La grabación inicia tras una caída de conexión que dejó fuera los avisos iniciales de la semana. Bajo el título «El bisturí del cambio», el profesor repasa continuidad y desarrolla <mark class="semantic semantic-concepto" title="Concepto clave">derivadas parciales</mark>, sensibilidad marginal, <mark class="semantic semantic-concepto" title="Concepto clave">incremento y diferencial total</mark>, derivadas de orden superior y el <mark class="semantic semantic-concepto" title="Concepto clave">teorema de Clairaut</mark>. Al final explica en detalle las instrucciones y requisitos del ACA.</p>
+<h3 id="sesion-3-b3" data-block="sesion-3-b3">Actividades y avisos</h3>
+<ul id="sesion-3-b4" data-block="sesion-3-b4">
+<li id="sesion-3-b4-1" data-block="sesion-3-b4-1"><strong>Evaluaciones abiertas en semana 3:</strong> <mark class="semantic semantic-actividad" title="Actividad o fecha">Quiz 1</mark> (ampliado) y <mark class="semantic semantic-actividad" title="Actividad o fecha">Parcial 1</mark> (00:01:33, 01:25:40–01:25:45).</li>
+<li id="sesion-3-b4-2" data-block="sesion-3-b4-2"><strong>Parcial 1:</strong> vale <mark class="semantic semantic-actividad" title="Actividad o fecha">20 %</mark>, tiene <mark class="semantic semantic-actividad" title="Actividad o fecha">15 preguntas</mark>, evalúa todo el <mark class="semantic semantic-actividad" title="Actividad o fecha">Tema 3</mark> (3.1 a 3.6) y tiene <mark class="semantic semantic-alerta" title="Advertencia o duda">cero prórroga sin excusa documental</mark> (01:16:01–01:16:18).</li>
+<li id="sesion-3-b4-3" data-block="sesion-3-b4-3"><strong>Tutorías y canal rápido:</strong> tutorías los <mark class="semantic semantic-actividad" title="Actividad o fecha">miércoles a las 5:00 p. m.</mark> y dudas por Chat de Google (01:22:42–01:22:54).</li>
+<li id="sesion-3-b4-4" data-block="sesion-3-b4-4"><strong>Material autónomo:</strong> ejemplos de geometría, física y ejercicios de práctica de las diapositivas finales quedan para revisión del estudiante (01:12:19–01:15:25).</li>
+</ul>
+<h4 id="sesion-3-b5" data-block="sesion-3-b5">ACA — instrucciones detalladas del docente (01:16:26–01:25:31)</h4>
+<ul id="sesion-3-b6" data-block="sesion-3-b6">
+<li id="sesion-3-b6-1" data-block="sesion-3-b6-1">Descargar la guía ya publicada en el <mark class="semantic semantic-actividad" title="Actividad o fecha">Tema 7 de CUN Digital</mark> y en el Chat de Google (01:16:33, 01:25:21).</li>
+<li id="sesion-3-b6-2" data-block="sesion-3-b6-2">Entregar a más tardar el <mark class="semantic semantic-actividad" title="Actividad o fecha">3 de enero de 2027</mark> (Semana 6); <mark class="semantic semantic-alerta" title="Advertencia o duda">no habrá prórroga sin excusa válida</mark> (01:17:07–01:18:07).</li>
+<li id="sesion-3-b6-3" data-block="sesion-3-b6-3">Trabajar en equipos de <mark class="semantic semantic-actividad" title="Actividad o fecha">3 a 4 personas</mark>; la rúbrica asigna <mark class="semantic semantic-actividad" title="Actividad o fecha">20 % al trabajo en equipo</mark> (excepción individual solo por fuerza mayor con evidencia; 01:18:07, 01:22:04–01:22:33).</li>
+<li id="sesion-3-b6-4" data-block="sesion-3-b6-4">Entregar <mark class="semantic semantic-actividad" title="Actividad o fecha">documento técnico exclusivamente en PDF</mark> (no Word, Excel ni PowerPoint) con portada, resumen, modelado, análisis, resolución, recomendación y bibliografía (01:18:12–01:18:22, 01:21:41–01:21:50).</li>
+<li id="sesion-3-b6-5" data-block="sesion-3-b6-5">Incluir <mark class="semantic semantic-actividad" title="Actividad o fecha">video de máximo 5 minutos</mark> (<code>.mp4</code> o enlace público de YouTube/Drive en el PDF) donde <mark class="semantic semantic-actividad" title="Actividad o fecha">todos los integrantes muestren el rostro y hablen</mark>; verificar permisos abiertos (01:18:22–01:19:26).</li>
+<li id="sesion-3-b6-6" data-block="sesion-3-b6-6">Construir los <mark class="semantic semantic-actividad" title="Actividad o fecha">componentes A a G</mark> (Temas 1 a 7; se eliminó el Tema 8) sobre <mark class="semantic semantic-actividad" title="Actividad o fecha">una sola problemática real</mark> (empresa, pyme, emprendimiento o proyecto laboral), sin usar los ejemplos de la guía como ejercicios por resolver ni fabricar el trabajo con IA (nota mínima; 01:19:26–01:21:35, 01:22:59–01:25:07).</li>
+</ul>
+<h3 id="sesion-3-b7" data-block="sesion-3-b7">Notas Cornell</h3>
+<h4 id="sesion-3-b8" data-block="sesion-3-b8">1. Repaso: dominio, límites y continuidad (00:04:21–00:08:51)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b9" data-block="sesion-3-b9"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b9-1" data-block="sesion-3-b9-1">
+<th scope="row">¿Cuál es la condición del dominio en <span class="math-expression" data-tex="f(x,y)=\sqrt{g(x,y)}">\(f(x,y)=\sqrt{g(x,y)}\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="g(x,y)\ge 0">\(g(x,y)\ge 0\)</span></mark> (en 00:05:45 el docente dice «estrictamente mayor o igual», que es un lapsus por simplemente <span class="math-expression" data-tex="\ge 0">\(\ge 0\)</span>).</td>
+</tr>
+<tr id="sesion-3-b9-2" data-block="sesion-3-b9-2">
+<th scope="row">¿Qué concluyes si por el eje <span class="math-expression" data-tex="x">\(x\)</span> el límite da 1 y por el eje <span class="math-expression" data-tex="y">\(y\)</span> da 0?</th>
+<td>Como dos trayectorias arrojan resultados distintos (<span class="math-expression" data-tex="1\neq 0">\(1\neq 0\)</span>), <mark class="semantic semantic-concepto" title="Concepto clave">el límite no existe</mark>.</td>
+</tr>
+<tr id="sesion-3-b9-3" data-block="sesion-3-b9-3">
+<th scope="row">¿Qué tres condiciones definen la continuidad en <span class="math-expression" data-tex="(a,b)">\((a,b)\)</span>?</th>
+<td>1) <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f(a,b)">\(f(a,b)\)</span></mark> existe; 2) <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\lim_{(x,y)\to(a,b)}f(x,y)">\(\lim_{(x,y)\to(a,b)}f(x,y)\)</span></mark> existe; 3) <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\lim_{(x,y)\to(a,b)}f(x,y)=f(a,b)">\(\lim_{(x,y)\to(a,b)}f(x,y)=f(a,b)\)</span></mark>. Si falla la segunda, falla automáticamente la tercera.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b10" data-block="sesion-3-b10"><strong>Síntesis:</strong> la continuidad exige existencia del valor, existencia del límite por todos los caminos y coincidencia entre ambos.</p>
+<h4 id="sesion-3-b11" data-block="sesion-3-b11">2. Derivadas parciales, trazas y errores fatales (00:08:51–00:44:43)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b12" data-block="sesion-3-b12"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b12-1" data-block="sesion-3-b12-1">
+<th scope="row">¿Qué hace geométricamente una derivada parcial?</th>
+<td>Corta la superficie <span class="math-expression" data-tex="z=f(x,y)">\(z=f(x,y)\)</span> con un plano vertical (<span class="math-expression" data-tex="y=y_0">\(y=y_0\)</span> o <span class="math-expression" data-tex="x=x_0">\(x=x_0\)</span>), genera una <mark class="semantic semantic-concepto" title="Concepto clave">traza</mark> (curva plana) y mide la pendiente de su recta tangente (00:15:02–00:24:08).</td>
+</tr>
+<tr id="sesion-3-b12-2" data-block="sesion-3-b12-2">
+<th scope="row">¿Cómo se calcula <span class="math-expression" data-tex="\dfrac{\partial f}{\partial x}">\(\dfrac{\partial f}{\partial x}\)</span> y <span class="math-expression" data-tex="\dfrac{\partial f}{\partial y}">\(\dfrac{\partial f}{\partial y}\)</span>?</th>
+<td>Para <span class="math-expression" data-tex="\dfrac{\partial f}{\partial x}">\(\dfrac{\partial f}{\partial x}\)</span>, se trata toda <span class="math-expression" data-tex="y">\(y\)</span> como <mark class="semantic semantic-concepto" title="Concepto clave">constante</mark>; para <span class="math-expression" data-tex="\dfrac{\partial f}{\partial y}">\(\dfrac{\partial f}{\partial y}\)</span>, se trata toda <span class="math-expression" data-tex="x">\(x\)</span> como <mark class="semantic semantic-concepto" title="Concepto clave">constante</mark>, aplicando las reglas habituales de derivación.</td>
+</tr>
+<tr id="sesion-3-b12-3" data-block="sesion-3-b12-3">
+<th scope="row">¿Cómo se deriva <span class="math-expression" data-tex="f(x,y)=5x^3y^2+7y^4">\(f(x,y)=5x^3y^2+7y^4\)</span>?</th>
+<td>Respecto a <span class="math-expression" data-tex="x">\(x\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f_x=5y^2(3x^2)+0=15x^2y^2">\(f_x=5y^2(3x^2)+0=15x^2y^2\)</span></mark>. Respecto a <span class="math-expression" data-tex="y">\(y\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f_y=5x^3(2y)+7(4y^3)=10x^3y+28y^3">\(f_y=5x^3(2y)+7(4y^3)=10x^3y+28y^3\)</span></mark> (00:30:11–00:37:42).</td>
+</tr>
+<tr id="sesion-3-b12-4" data-block="sesion-3-b12-4">
+<th scope="row">¿Qué tres errores fatales hay que evitar?</th>
+<td>1) <mark class="semantic semantic-alerta" title="Advertencia o duda">Confundir constantes sumadas con multiplicadas</mark> (en <span class="math-expression" data-tex="x^2y^3+y^3">\(x^2y^3+y^3\)</span>, <span class="math-expression" data-tex="f_x=2xy^3">\(f_x=2xy^3\)</span>); 2) <mark class="semantic semantic-alerta" title="Advertencia o duda">abusar de la regla del producto</mark> (en <span class="math-expression" data-tex="x^2\sin y">\(x^2\sin y\)</span>, <span class="math-expression" data-tex="f_x=2x\sin y">\(f_x=2x\sin y\)</span>); 3) <mark class="semantic semantic-alerta" title="Advertencia o duda">sustituir el punto antes de derivar</mark> (siempre derivar primero y evaluar después; 00:38:51–00:44:43).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b13" data-block="sesion-3-b13"><strong>Síntesis:</strong> derivar parcialmente aísla el efecto marginal de una variable congelando las demás; el orden obligatorio es derivar simbólicamente y solo después evaluar en el punto.</p>
+<h4 id="sesion-3-b14" data-block="sesion-3-b14">3. Casos y ejercicios de sensibilidad marginal (00:44:43–01:03:08)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b15" data-block="sesion-3-b15"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b15-1" data-block="sesion-3-b15-1">
+<th scope="row">¿Qué modela el caso Lácteos Sabana SAS?</th>
+<td>Utilidad <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="U(x,y)=18x+24y-0{,}5x^2-y^2+0{,}2xy-15">\(U(x,y)=18x+24y-0{,}5x^2-y^2+0{,}2xy-15\)</span></mark> con <span class="math-expression" data-tex="x">\(x\)</span> miles de litros de yogur y <span class="math-expression" data-tex="y">\(y\)</span> miles de kg de queso, en <span class="math-expression" data-tex="(10,8)">\((10,8)\)</span>.</td>
+</tr>
+<tr id="sesion-3-b15-2" data-block="sesion-3-b15-2">
+<th scope="row">¿Qué decisión arrojan las utilidades marginales?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="U_x=18-x+0{,}2y \Rightarrow U_x(10,8)=9{,}6">\(U_x=18-x+0{,}2y \Rightarrow U_x(10,8)=9{,}6\)</span></mark> y <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="U_y=24-2y+0{,}2x \Rightarrow U_y(10,8)=10">\(U_y=24-2y+0{,}2x \Rightarrow U_y(10,8)=10\)</span></mark>. Conviene expandir <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">queso campesino</mark> (<span class="math-expression" data-tex="10">\(10\)</span> vs. <span class="math-expression" data-tex="9{,}6">\(9{,}6\)</span> millones; 00:46:08–00:53:38).</td>
+</tr>
+<tr id="sesion-3-b15-3" data-block="sesion-3-b15-3">
+<th scope="row">¿Cuánto valen las parciales de <span class="math-expression" data-tex="f(x,y)=4x^3y^2-5x^2+7y^3-9">\(f(x,y)=4x^3y^2-5x^2+7y^3-9\)</span> en <span class="math-expression" data-tex="(1,2)">\((1,2)\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f_x=12x^2y^2-10x \Rightarrow f_x(1,2)=38">\(f_x=12x^2y^2-10x \Rightarrow f_x(1,2)=38\)</span></mark>; <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f_y=8x^3y+21y^2 \Rightarrow f_y(1,2)=100">\(f_y=8x^3y+21y^2 \Rightarrow f_y(1,2)=100\)</span></mark> (00:54:01–00:56:25). Una derivada mayor indica mayor sensibilidad, no necesariamente algo deseable (ej. calor en un servidor).</td>
+</tr>
+<tr id="sesion-3-b15-4" data-block="sesion-3-b15-4">
+<th scope="row">¿Qué resulta en la eficiencia térmica <span class="math-expression" data-tex="E(x,y)=50-x^2-2y^2">\(E(x,y)=50-x^2-2y^2\)</span> en <span class="math-expression" data-tex="(2,1,44)">\((2,1,44)\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="E_x=-2x \Rightarrow E_x(2,1)=-4">\(E_x=-2x \Rightarrow E_x(2,1)=-4\)</span></mark> y <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="E_y=-4y \Rightarrow E_y(2,1)=-4">\(E_y=-4y \Rightarrow E_y(2,1)=-4\)</span></mark>: avanzar <span class="math-expression" data-tex="1\text{ m}">\(1\text{ m}\)</span> en cualquier eje <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">reduce la eficiencia en 4 unidades</mark> (01:00:24–01:02:52).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b16" data-block="sesion-3-b16"><strong>Síntesis:</strong> la derivada parcial evaluada en un punto operativo traduce el modelo en sensibilidad marginal concreta y orienta decisiones técnicas o de negocio.</p>
+<h4 id="sesion-3-b17" data-block="sesion-3-b17">4. Diferencial total, orden superior y teorema de Clairaut (01:03:08–01:15:25)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b18" data-block="sesion-3-b18"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b18-1" data-block="sesion-3-b18-1">
+<th scope="row">¿Qué diferencia el incremento total <span class="math-expression" data-tex="\Delta z">\(\Delta z\)</span> del diferencial total <span class="math-expression" data-tex="dz">\(dz\)</span>?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Incremento total</mark>: cambio exacto sobre la superficie, <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\Delta z=f(x+\Delta x,y+\Delta y)-f(x,y)">\(\Delta z=f(x+\Delta x,y+\Delta y)-f(x,y)\)</span></mark>. <mark class="semantic semantic-concepto" title="Concepto clave">Diferencial total</mark>: aproximación lineal por el plano tangente, <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="dz=\dfrac{\partial z}{\partial x}\,dx+\dfrac{\partial z}{\partial y}\,dy">\(dz=\dfrac{\partial z}{\partial x}\,dx+\dfrac{\partial z}{\partial y}\,dy\)</span></mark> (01:04:48–01:06:34).</td>
+</tr>
+<tr id="sesion-3-b18-2" data-block="sesion-3-b18-2">
+<th scope="row">¿Cómo se calcula <span class="math-expression" data-tex="dC">\(dC\)</span> en el caso metalúrgico <span class="math-expression" data-tex="C(x,y)=2x^2+3xy+y^2">\(C(x,y)=2x^2+3xy+y^2\)</span>?</th>
+<td>Con <span class="math-expression" data-tex="C_x=4x+3y">\(C_x=4x+3y\)</span>, <span class="math-expression" data-tex="C_y=3x+2y">\(C_y=3x+2y\)</span> y variaciones <span class="math-expression" data-tex="dx=0{,}1">\(dx=0{,}1\)</span>, <span class="math-expression" data-tex="dy=0{,}2">\(dy=0{,}2\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="dC=(4x+3y)(0{,}1)+(3x+2y)(0{,}2)=x+0{,}7y">\(dC=(4x+3y)(0{,}1)+(3x+2y)(0{,}2)=x+0{,}7y\)</span></mark> (01:07:36–01:10:23).</td>
+</tr>
+<tr id="sesion-3-b18-3" data-block="sesion-3-b18-3">
+<th scope="row">¿Qué garantizan diferenciabilidad y teoremas de error?</th>
+<td>Si las derivadas parciales existen y son continuas, la superficie es suave (sin precipicios) y el diferencial permite estimar variaciones y errores máximos (01:10:29–01:11:28).</td>
+</tr>
+<tr id="sesion-3-b18-4" data-block="sesion-3-b18-4">
+<th scope="row">¿Qué establece el teorema de Clairaut para derivadas de segundo orden?</th>
+<td>Si las derivadas mixtas <span class="math-expression" data-tex="f_{xy}">\(f_{xy}\)</span> y <span class="math-expression" data-tex="f_{yx}">\(f_{yx}\)</span> son continuas, entonces son iguales: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="f_{xy}=f_{yx} \iff \dfrac{\partial^2 f}{\partial y\,\partial x}=\dfrac{\partial^2 f}{\partial x\,\partial y}">\(f_{xy}=f_{yx} \iff \dfrac{\partial^2 f}{\partial y\,\partial x}=\dfrac{\partial^2 f}{\partial x\,\partial y}\)</span></mark> (01:12:57–01:15:06).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b19" data-block="sesion-3-b19"><strong>Síntesis:</strong> el diferencial total combina las derivadas parciales para aproximar cambios simultáneos en varias variables, mientras Clairaut asegura la simetría de las segundas derivadas cruzadas cuando son continuas.</p>
+<h3 id="sesion-3-b20" data-block="sesion-3-b20">Dudas pendientes</h3>
+<ul id="sesion-3-b21" data-block="sesion-3-b21">
+<li id="sesion-3-b21-1" data-block="sesion-3-b21-1"><strong>Segmento previo no grabado:</strong> la caída inicial dejó fuera los avisos de la semana dados antes de 00:00:00 (en sesión 4 se menciona que quedaron en una grabación inicial de 12 minutos).</li>
+<li id="sesion-3-b21-2" data-block="sesion-3-b21-2"><strong>Lapsus orales registrados:</strong> en 01:03:27 se invirtió el punto base metalúrgico a <span class="math-expression" data-tex="(2,4)">\((2,4)\)</span> cuando la diapositiva y el costo de 60 millones corresponden a <mark class="semantic semantic-alerta" title="Advertencia o duda"><span class="math-expression" data-tex="(4,2)">\((4,2)\)</span></mark> (confirmado en 01:11:56); en 00:53:25 se habló de «por kilogramo» cuando la unidad de <span class="math-expression" data-tex="y">\(y\)</span> son miles de kg; en 00:45:58 se leyó «<span class="math-expression" data-tex="+0{,}12xy">\(+0{,}12xy\)</span>» en vez de <span class="math-expression" data-tex="+0{,}2xy">\(+0{,}2xy\)</span>; y en 00:54:19 se omitió el cubo en <span class="math-expression" data-tex="+7y^3">\(+7y^3\)</span>.</li>
+<li id="sesion-3-b21-3" data-block="sesion-3-b21-3"><strong>Contenido solo en pantalla o no desarrollado:</strong> el valor numérico final de <span class="math-expression" data-tex="dC(4,2)">\(dC(4,2)\)</span> (no dictado en 01:11:35–01:12:19), la función completa del ejercicio rápido <span class="math-expression" data-tex="h(x,y)">\(h(x,y)\)</span> (<code>6xy</code>), el ejemplo trascendental, los ejercicios de práctica y la <mark class="semantic semantic-alerta" title="Advertencia o duda">regla de la cadena multivariable</mark> (mencionada en 01:15:45 y en el ítem C del ACA, pero no explicada en clase).</li>
+</ul></div>
+<section class="ask-box" id="sesion-3-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-3"><label class="sr-only" for="ask-sesion-3">Pregunta</label><input id="ask-sesion-3" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-3"></ul></section>
+</article>
+<article class="view session" id="sesion-4" data-view="sesion-4" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 4 · 2026-12-17</p><h1>Vector gradiente, propiedades algebraicas y ortogonalidad</h1><p class="reading-meta">Grabación 01:36:11</p></header>
+
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-4">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-4-b1" data-block="sesion-4-b1">Resumen de la clase</h3>
+<p id="sesion-4-b2" data-block="sesion-4-b2">Se inicia el segundo corte (30 %) con un repaso breve de derivadas parciales, derivación implícita y diferencial total. Luego el profesor desarrolla el <mark class="semantic semantic-concepto" title="Concepto clave">vector gradiente</mark> en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> y <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span>, las propiedades algebraicas del operador Nabla (<span class="math-expression" data-tex="\nabla">\(\nabla\)</span>), la interpretación geométrica de máximo crecimiento, la <mark class="semantic semantic-concepto" title="Concepto clave">ortogonalidad</mark> respecto a curvas y superficies de nivel, y varios ejercicios aplicados y trascendentes.</p>
+<h3 id="sesion-4-b3" data-block="sesion-4-b3">Actividades y avisos</h3>
+<ul id="sesion-4-b4" data-block="sesion-4-b4">
+<li id="sesion-4-b4-1" data-block="sesion-4-b4-1"><strong>Cierre de cortes:</strong> el primer corte cerró el domingo 13 de diciembre; el <mark class="semantic semantic-actividad" title="Actividad o fecha">segundo corte (30 %)</mark> inició el lunes 14 con Quiz 2 y Parcial 2 (00:10:07–00:11:28).</li>
+<li id="sesion-4-b4-2" data-block="sesion-4-b4-2"><strong>Quiz 2:</strong> habilitado del <mark class="semantic semantic-actividad" title="Actividad o fecha">14 al 20 de diciembre de 2026</mark> en el Tema 4 de CUN Digital; <mark class="semantic semantic-actividad" title="Actividad o fecha">10 preguntas</mark>, peso <mark class="semantic semantic-actividad" title="Actividad o fecha">10 %</mark>, centrado en vector gradiente. <mark class="semantic semantic-alerta" title="Advertencia o duda">Sin prórroga</mark> salvo excusa válida (00:10:34–00:11:16, 00:14:39–00:15:13, 01:32:39–01:32:56).</li>
+<li id="sesion-4-b4-3" data-block="sesion-4-b4-3"><strong>Parcial 2:</strong> inicia el <mark class="semantic semantic-actividad" title="Actividad o fecha">lunes 21 de diciembre</mark> (00:11:16–00:11:28; el cierre del 27 de diciembre se confirma en la sesión 5).</li>
+<li id="sesion-4-b4-4" data-block="sesion-4-b4-4"><strong>ACA (28 dic.–3 ene., sin prórroga):</strong> confirmar equipos de <mark class="semantic semantic-actividad" title="Actividad o fecha">3 a 4 personas</mark> cuanto antes; las tres opciones de empresa y los ejemplos de la guía son <mark class="semantic semantic-concepto" title="Concepto clave">solo orientativos</mark>, no ejercicios por resolver, y debe trabajarse un <mark class="semantic semantic-actividad" title="Actividad o fecha">caso real sin datos fabricados con IA</mark> (00:11:34–00:14:56, 01:33:45–01:35:58).</li>
+<li id="sesion-4-b4-5" data-block="sesion-4-b4-5"><strong>Lectura autónoma:</strong> revisar en las diapositivas de CUN Digital la sección de <mark class="semantic semantic-actividad" title="Actividad o fecha">razón de cambio</mark> (derivada direccional) y los ejercicios finales en <span class="math-expression" data-tex="(1,2)">\((1,2)\)</span> y «Cuarto en frío industrial» en <span class="math-expression" data-tex="(2,3,1)">\((2,3,1)\)</span> (01:31:22–01:32:33).</li>
+</ul>
+<h3 id="sesion-4-b5" data-block="sesion-4-b5">Notas Cornell</h3>
+<h4 id="sesion-4-b6" data-block="sesion-4-b6">1. Repaso de sesión 3 y concepto del vector gradiente (00:26:56–00:42:02)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b7" data-block="sesion-4-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b7-1" data-block="sesion-4-b7-1">
+<th scope="row">¿Qué tres herramientas se repasaron antes del gradiente?</th>
+<td>Derivada parcial (en <span class="math-expression" data-tex="3x^2y+5y">\(3x^2y+5y\)</span>, <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\dfrac{\partial f}{\partial x}=6xy">\(\dfrac{\partial f}{\partial x}=6xy\)</span></mark>), derivación implícita (<mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}">\(\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}\)</span></mark> con <span class="math-expression" data-tex="F_y\neq 0">\(F_y\neq 0\)</span>) y diferencial total (<mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="dz=f_x\,dx+f_y\,dy">\(dz=f_x\,dx+f_y\,dy\)</span></mark>; 00:26:56–00:30:16).</td>
+</tr>
+<tr id="sesion-4-b7-2" data-block="sesion-4-b7-2">
+<th scope="row">¿Cómo se define el vector gradiente en <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span> y <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span>?</th>
+<td>En <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla f(x,y)=\left(\dfrac{\partial f}{\partial x},\,\dfrac{\partial f}{\partial y}\right)=f_x\mathbf{i}+f_y\mathbf{j}">\(\nabla f(x,y)=\left(\dfrac{\partial f}{\partial x},\,\dfrac{\partial f}{\partial y}\right)=f_x\mathbf{i}+f_y\mathbf{j}\)</span></mark>. En <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla f(x,y,z)=\left(\dfrac{\partial f}{\partial x},\,\dfrac{\partial f}{\partial y},\,\dfrac{\partial f}{\partial z}\right)=f_x\mathbf{i}+f_y\mathbf{j}+f_z\mathbf{k}">\(\nabla f(x,y,z)=\left(\dfrac{\partial f}{\partial x},\,\dfrac{\partial f}{\partial y},\,\dfrac{\partial f}{\partial z}\right)=f_x\mathbf{i}+f_y\mathbf{j}+f_z\mathbf{k}\)</span></mark> (00:38:29–00:42:02).</td>
+</tr>
+<tr id="sesion-4-b7-3" data-block="sesion-4-b7-3">
+<th scope="row">¿Qué representan <span class="math-expression" data-tex="\mathbf{i},\mathbf{j},\mathbf{k}">\(\mathbf{i},\mathbf{j},\mathbf{k}\)</span>?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Vectores unitarios</mark> (magnitud 1) en las direcciones de los ejes <span class="math-expression" data-tex="x">\(x\)</span>, <span class="math-expression" data-tex="y">\(y\)</span> y <span class="math-expression" data-tex="z">\(z\)</span>.</td>
+</tr>
+<tr id="sesion-4-b7-4" data-block="sesion-4-b7-4">
+<th scope="row">¿Cómo se resuelve el caso Agroexport Caribe?</th>
+<td>Margen <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="M(x,y)=24x+30y-2x^2-3y^2+xy">\(M(x,y)=24x+30y-2x^2-3y^2+xy\)</span></mark> en <span class="math-expression" data-tex="(4,3)">\((4,3)\)</span> (40 y 30 millones; margen 139 millones). Parciales: <span class="math-expression" data-tex="M_x=24-4x+y">\(M_x=24-4x+y\)</span> y <span class="math-expression" data-tex="M_y=30-6y+x">\(M_y=30-6y+x\)</span>. Evaluando: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="\nabla M(4,3)=(11,\,16)">\(\nabla M(4,3)=(11,\,16)\)</span></mark> (00:30:20–00:38:29).</td>
+</tr>
+<tr id="sesion-4-b7-5" data-block="sesion-4-b7-5">
+<th scope="row">¿Qué decisión gerencial da <span class="math-expression" data-tex="\nabla M(4,3)=(11,16)">\(\nabla M(4,3)=(11,16)\)</span>?</th>
+<td>Normalizando respecto a <span class="math-expression" data-tex="x">\(x\)</span>: <span class="math-expression" data-tex="\frac{11}{11}=1">\(\frac{11}{11}=1\)</span> y <span class="math-expression" data-tex="\frac{16}{11}\approx 1{,}45">\(\frac{16}{11}\approx 1{,}45\)</span>. Para crecer más rápido, invertir <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="1{,}45">\(1{,}45\)</span> millones en cadena de frío por cada <span class="math-expression" data-tex="1">\(1\)</span> millón en empaque</mark> (01:12:54–01:14:16).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b8" data-block="sesion-4-b8"><strong>Síntesis:</strong> el gradiente empaqueta todas las derivadas parciales en un solo vector que funciona como brújula de máximo crecimiento al combinar varias variables.</p>
+<h4 id="sesion-4-b9" data-block="sesion-4-b9">2. Propiedades algebraicas del operador Nabla (00:42:02–00:48:12; 00:54:01–01:04:45)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b10" data-block="sesion-4-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b10-1" data-block="sesion-4-b10-1">
+<th scope="row">¿Qué propiedades algebraicas cumple el operador <span class="math-expression" data-tex="\nabla">\(\nabla\)</span>?</th>
+<td>Linealidad: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla(f\pm g)=\nabla f\pm\nabla g">\(\nabla(f\pm g)=\nabla f\pm\nabla g\)</span></mark> y <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla(cf)=c\nabla f">\(\nabla(cf)=c\nabla f\)</span></mark>. Producto: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla(fg)=f\nabla g+g\nabla f">\(\nabla(fg)=f\nabla g+g\nabla f\)</span></mark>. También se menciona la regla del cociente sin desarrollarla (00:42:40–00:43:23).</td>
+</tr>
+<tr id="sesion-4-b10-2" data-block="sesion-4-b10-2">
+<th scope="row">¿Cómo se aplica la propiedad de la suma en <span class="math-expression" data-tex="(3x+2y)+(x^2-y)">\((3x+2y)+(x^2-y)\)</span>?</th>
+<td><span class="math-expression" data-tex="\nabla(3x+2y)=(3,2)">\(\nabla(3x+2y)=(3,2)\)</span> y <span class="math-expression" data-tex="\nabla(x^2-y)=(2x,-1)">\(\nabla(x^2-y)=(2x,-1)\)</span>; sumando componente a componente se obtiene <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(3+2x,\,1)">\((3+2x,\,1)\)</span></mark> (no reducir <span class="math-expression" data-tex="3+2x">\(3+2x\)</span> a <span class="math-expression" data-tex="5x">\(5x\)</span>; 00:43:23–00:48:12).</td>
+</tr>
+<tr id="sesion-4-b10-3" data-block="sesion-4-b10-3">
+<th scope="row">¿Cómo se plantea el ejemplo de regla del producto <span class="math-expression" data-tex="M(x,y)=(y\sin x)(y^2+2x)">\(M(x,y)=(y\sin x)(y^2+2x)\)</span>?</th>
+<td>Con <span class="math-expression" data-tex="\nabla g=(2,2y)">\(\nabla g=(2,2y)\)</span> y <span class="math-expression" data-tex="\nabla f=(y\cos x,\sin x)">\(\nabla f=(y\cos x,\sin x)\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla M=(y\sin x)(2,2y)+(y^2+2x)(y\cos x,\sin x)">\(\nabla M=(y\sin x)(2,2y)+(y^2+2x)(y\cos x,\sin x)\)</span></mark>. El primer término da <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(2y\sin x,\,2y^2\sin x)">\((2y\sin x,\,2y^2\sin x)\)</span></mark> y queda al estudiante distribuir el segundo y sumar (00:54:01–01:04:45).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b11" data-block="sesion-4-b11"><strong>Síntesis:</strong> el operador Nabla hereda las reglas de linealidad y producto de la derivación, devolviendo siempre operaciones entre vectores componente a componente.</p>
+<h4 id="sesion-4-b12" data-block="sesion-4-b12">3. Geometría, ortogonalidad y errores frecuentes (00:48:12–00:54:01; 01:04:45–01:11:37)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b13" data-block="sesion-4-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b13-1" data-block="sesion-4-b13-1">
+<th scope="row">¿Qué significa geométricamente el vector gradiente?</th>
+<td>Como una <mark class="semantic semantic-concepto" title="Concepto clave">brújula topográfica</mark>, apunta en la dirección de <mark class="semantic semantic-concepto" title="Concepto clave">máxima subida</mark> de la superficie; para graficarlo como flecha concreta debe evaluarse en un punto <span class="math-expression" data-tex="(x_0,y_0)">\((x_0,y_0)\)</span> (00:48:35–00:51:58).</td>
+</tr>
+<tr id="sesion-4-b13-2" data-block="sesion-4-b13-2">
+<th scope="row">¿Qué relación tiene <span class="math-expression" data-tex="\nabla f">\(\nabla f\)</span> con curvas y superficies de nivel?</th>
+<td>En <span class="math-expression" data-tex="\mathbb{R}^2">\(\mathbb{R}^2\)</span>, si <span class="math-expression" data-tex="\nabla f(x_0,y_0)\neq(0,0)">\(\nabla f(x_0,y_0)\neq(0,0)\)</span>, es <mark class="semantic semantic-concepto" title="Concepto clave">ortogonal (<span class="math-expression" data-tex="90^\circ">\(90^\circ\)</span>)</mark> a la curva de nivel <span class="math-expression" data-tex="f(x,y)=k">\(f(x,y)=k\)</span> (ej. en <span class="math-expression" data-tex="x^2+y^2=k">\(x^2+y^2=k\)</span>, <span class="math-expression" data-tex="\nabla f=(2x,2y)=2(x,y)">\(\nabla f=(2x,2y)=2(x,y)\)</span> es radial). En <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span>, es <mark class="semantic semantic-concepto" title="Concepto clave">normal</mark> a la superficie de nivel <span class="math-expression" data-tex="f(x,y,z)=k">\(f(x,y,z)=k\)</span> (01:05:20–01:09:23).</td>
+</tr>
+<tr id="sesion-4-b13-3" data-block="sesion-4-b13-3">
+<th scope="row">¿Qué dos errores comunes señala el profesor?</th>
+<td>1) <mark class="semantic semantic-alerta" title="Advertencia o duda">Confundir vector con escalar</mark> sumando <span class="math-expression" data-tex="f_x+f_y">\(f_x+f_y\)</span> en vez de escribir <span class="math-expression" data-tex="(f_x,f_y)">\((f_x,f_y)\)</span>; 2) <mark class="semantic semantic-alerta" title="Advertencia o duda">olvidar evaluar en el punto pedido</mark> (dejar <span class="math-expression" data-tex="(2x,4y)">\((2x,4y)\)</span> en vez de <span class="math-expression" data-tex="(4,4)">\((4,4)\)</span> en <span class="math-expression" data-tex="(2,1)">\((2,1)\)</span>; 01:09:36–01:11:00).</td>
+</tr>
+<tr id="sesion-4-b13-4" data-block="sesion-4-b13-4">
+<th scope="row">¿Cuál es el origen del símbolo <span class="math-expression" data-tex="\nabla">\(\nabla\)</span>?</th>
+<td>Introducido en 1853 por Hamilton y llamado <mark class="semantic semantic-concepto" title="Concepto clave">Nabla</mark> por su parecido con un instrumento musical (01:11:05–01:11:30).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b14" data-block="sesion-4-b14"><strong>Síntesis:</strong> el gradiente es siempre un vector perpendicular a las curvas o superficies de nivel, y debe evaluarse en el punto de análisis para obtener una dirección concreta.</p>
+<h4 id="sesion-4-b15" data-block="sesion-4-b15">4. Ejercicios resueltos en ℝ², tangencia y ℝ³ (01:14:16–01:31:22)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b16" data-block="sesion-4-b16"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b16-1" data-block="sesion-4-b16-1">
+<th scope="row">¿Cuál es <span class="math-expression" data-tex="\nabla f(2,-1)">\(\nabla f(2,-1)\)</span> para <span class="math-expression" data-tex="f(x,y)=3x^2y-4y^3+5x-c">\(f(x,y)=3x^2y-4y^3+5x-c\)</span>?</th>
+<td><span class="math-expression" data-tex="f_x=6xy+5 \Rightarrow f_x(2,-1)=-12+5=-7">\(f_x=6xy+5 \Rightarrow f_x(2,-1)=-12+5=-7\)</span>; <span class="math-expression" data-tex="f_y=3x^2-12y^2 \Rightarrow f_y(2,-1)=12-12=0">\(f_y=3x^2-12y^2 \Rightarrow f_y(2,-1)=12-12=0\)</span>. Resultado: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="\nabla f(2,-1)=(-7,\,0)">\(\nabla f(2,-1)=(-7,\,0)\)</span></mark> (01:14:29–01:16:37).</td>
+</tr>
+<tr id="sesion-4-b16-2" data-block="sesion-4-b16-2">
+<th scope="row">¿Cómo hallar un vector tangente <span class="math-expression" data-tex="\mathbf{v}">\(\mathbf{v}\)</span> a la curva de nivel si <span class="math-expression" data-tex="\nabla f(2,1)=(3,-4)">\(\nabla f(2,1)=(3,-4)\)</span>?</th>
+<td>Usar <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla f\cdot\mathbf{v}=0 \Rightarrow 3v_1-4v_2=0">\(\nabla f\cdot\mathbf{v}=0 \Rightarrow 3v_1-4v_2=0\)</span></mark>. Un vector solución es <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="\mathbf{v}=(4,3)">\(\mathbf{v}=(4,3)\)</span></mark>, pues <span class="math-expression" data-tex="(3)(4)+(-4)(3)=12-12=0">\((3)(4)+(-4)(3)=12-12=0\)</span> (01:16:43–01:23:56).</td>
+</tr>
+<tr id="sesion-4-b16-3" data-block="sesion-4-b16-3">
+<th scope="row">¿Cómo se calcula <span class="math-expression" data-tex="\nabla g(3,0,1)">\(\nabla g(3,0,1)\)</span> para <span class="math-expression" data-tex="g(x,y,z)=xe^{2y}+y\ln(z)-z^2">\(g(x,y,z)=xe^{2y}+y\ln(z)-z^2\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="g_x=e^{2y}\Rightarrow 1">\(g_x=e^{2y}\Rightarrow 1\)</span></mark>; por regla de la cadena <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="g_y=2xe^{2y}+\ln(z)\Rightarrow 6+0=6">\(g_y=2xe^{2y}+\ln(z)\Rightarrow 6+0=6\)</span></mark>; <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="g_z=\dfrac{y}{z}-2z\Rightarrow 0-2=-2">\(g_z=\dfrac{y}{z}-2z\Rightarrow 0-2=-2\)</span></mark>. Resultado: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="\nabla g(3,0,1)=(1,\,6,\,-2)">\(\nabla g(3,0,1)=(1,\,6,\,-2)\)</span></mark> (01:24:08–01:31:22).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b17" data-block="sesion-4-b17"><strong>Síntesis:</strong> el producto punto igual a cero traduce la ortogonalidad en el cálculo de vectores tangentes, y en <span class="math-expression" data-tex="\mathbb{R}^3">\(\mathbb{R}^3\)</span> el gradiente combina derivadas parciales con regla de la cadena para funciones exponenciales y logarítmicas.</p>
+<h3 id="sesion-4-b18" data-block="sesion-4-b18">Dudas pendientes</h3>
+<ul id="sesion-4-b19" data-block="sesion-4-b19">
+<li id="sesion-4-b19-1" data-block="sesion-4-b19-1"><strong>Temas anunciados no desarrollados en vivo:</strong> tasa de cambio con vectores unitarios (derivada direccional) y direcciones óptimas quedaron para lectura autónoma (01:32:22); <mark class="semantic semantic-alerta" title="Advertencia o duda">planos tangentes, rectas normales y regla del cociente</mark> se listaron en la agenda (00:20:20, 00:43:23), pero no se desarrollaron.</li>
+<li id="sesion-4-b19-2" data-block="sesion-4-b19-2"><strong>Ejercicios incompletos o solo en pantalla:</strong> falta terminar la distribución del ejemplo de regla del producto (01:04:11) y revisar en las diapositivas los dos ejercicios finales en <span class="math-expression" data-tex="(1,2)">\((1,2)\)</span> y «Cuarto en frío industrial» en <span class="math-expression" data-tex="(2,3,1)">\((2,3,1)\)</span>.</li>
+<li id="sesion-4-b19-3" data-block="sesion-4-b19-3"><strong>Lapsus orales a tener presentes:</strong> en 00:25:17–00:26:17 se atribuyó <span class="math-expression" data-tex="45^\circ">\(45^\circ\)</span> a <span class="math-expression" data-tex="(5,3)">\((5,3)\)</span> y <span class="math-expression" data-tex="70^\circ">\(70^\circ\)</span> a <span class="math-expression" data-tex="(4,4)">\((4,4)\)</span> (<mark class="semantic semantic-alerta" title="Advertencia o duda"><span class="math-expression" data-tex="(4,4)">\((4,4)\)</span> forma <span class="math-expression" data-tex="45^\circ">\(45^\circ\)</span> y <span class="math-expression" data-tex="(5,3)\approx 31^\circ">\((5,3)\approx 31^\circ\)</span></mark>); en 01:10:18 se omitió «no» al nombrar el error de no evaluar el punto; y en 01:14:35 se leyó «<span class="math-expression" data-tex="+5x^2">\(+5x^2\)</span>» aunque la derivada aplicada fue de <span class="math-expression" data-tex="+5x">\(+5x\)</span>.</li>
+</ul></div>
+<section class="ask-box" id="sesion-4-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-4"><label class="sr-only" for="ask-sesion-4">Pregunta</label><input id="ask-sesion-4" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-4"></ul></section>
+</article>
+<article class="view session" id="sesion-5" data-view="sesion-5" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Resumen de la materia</a><p class="eyebrow">Sesión 5 · 2026-12-24</p><h1>Optimización multivariable, puntos críticos y Hessiano</h1><p class="reading-meta">Grabación 01:28:49</p></header>
+
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-5">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-5-b1" data-block="sesion-5-b1">Resumen de la clase</h3>
+<p id="sesion-5-b2" data-block="sesion-5-b2">Clase asincrónica del 24 de diciembre titulada «La cima de la eficiencia». Repasa el vector gradiente y su magnitud, define <mark class="semantic semantic-concepto" title="Concepto clave">extremos relativos</mark>, puntos críticos estacionarios y singulares, puntos silla y el <mark class="semantic semantic-concepto" title="Concepto clave">teorema de Fermat</mark>. Resuelve y certifica el caso de Logística Magdalena S.A.S. mediante el <mark class="semantic semantic-concepto" title="Concepto clave">criterio del Hessiano</mark> y cierra con el esquema de extremos absolutos en regiones compactas. <mark class="semantic semantic-alerta" title="Advertencia o duda">Multiplicadores de Lagrange se anuncia al inicio pero no se desarrolla en el video</mark>.</p>
+<h3 id="sesion-5-b3" data-block="sesion-5-b3">Actividades y avisos</h3>
+<ul id="sesion-5-b4" data-block="sesion-5-b4">
+<li id="sesion-5-b4-1" data-block="sesion-5-b4-1"><strong>Parcial 2:</strong> habilitado del <mark class="semantic semantic-actividad" title="Actividad o fecha">21 al domingo 27 de diciembre de 2026</mark>; evalúa esta sesión y cierra el segundo corte (60 % acumulado del curso). <mark class="semantic semantic-alerta" title="Advertencia o duda">Sin prórroga sin excusa certificada</mark> (00:01:38–00:02:36, 01:26:47–01:27:06).</li>
+<li id="sesion-5-b4-2" data-block="sesion-5-b4-2"><strong>Entrega del ACA (Semana 6):</strong> plazo crítico del <mark class="semantic semantic-actividad" title="Actividad o fecha">28 de diciembre al 3 de enero</mark>, <mark class="semantic semantic-alerta" title="Advertencia o duda">sin prórroga</mark>, exclusivamente por CUN Digital (Tema 7; no correo ni WhatsApp). Para modalidad normal es la única entrega de semana 6 (00:02:36–00:04:18, 01:27:12–01:28:17).</li>
+<li id="sesion-5-b4-3" data-block="sesion-5-b4-3"><strong>Modalidad 335 (Semana 6):</strong> además del ACA, debe presentar <mark class="semantic semantic-actividad" title="Actividad o fecha">Quiz 3, autoevaluación y coevaluación</mark> en la semana del 28 de diciembre al 3 de enero (00:02:49–00:03:11, 01:27:30–01:27:40).</li>
+<li id="sesion-5-b4-4" data-block="sesion-5-b4-4"><strong>Reprogramación de sesión 6:</strong> <mark class="semantic semantic-alerta" title="Advertencia o duda">no habrá clase el 31 de diciembre</mark>; se reprogramará tentativamente para el <mark class="semantic semantic-actividad" title="Actividad o fecha">29 o 30 de diciembre</mark>, por confirmar vía correo electrónico (01:28:29–01:28:41).</li>
+<li id="sesion-5-b4-5" data-block="sesion-5-b4-5"><strong>Proyección del curso:</strong> los temas de cálculo integral multivariado se cubrirán en las últimas tres clases (00:05:46–00:05:53).</li>
+</ul>
+<h3 id="sesion-5-b5" data-block="sesion-5-b5">Notas Cornell</h3>
+<h4 id="sesion-5-b6" data-block="sesion-5-b6">1. Repaso de gradiente, magnitud y plano tangente (00:12:51–00:18:25)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b7" data-block="sesion-5-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b7-1" data-block="sesion-5-b7-1">
+<th scope="row">¿Cuál es el gradiente de <span class="math-expression" data-tex="f(x,y)=x^2y+3y^2">\(f(x,y)=x^2y+3y^2\)</span> en <span class="math-expression" data-tex="(2,1)">\((2,1)\)</span>?</th>
+<td><span class="math-expression" data-tex="f_x=2xy \Rightarrow f_x(2,1)=4">\(f_x=2xy \Rightarrow f_x(2,1)=4\)</span> y <span class="math-expression" data-tex="f_y=x^2+6y \Rightarrow f_y(2,1)=10">\(f_y=x^2+6y \Rightarrow f_y(2,1)=10\)</span>, dando <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="\nabla f(2,1)=(4,10)">\(\nabla f(2,1)=(4,10)\)</span></mark> (00:13:13–00:15:17).</td>
+</tr>
+<tr id="sesion-5-b7-2" data-block="sesion-5-b7-2">
+<th scope="row">¿Cómo se calcula la razón de cambio máxima?</th>
+<td>Mediante la <mark class="semantic semantic-concepto" title="Concepto clave">magnitud del gradiente</mark>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\lVert\nabla f\rVert=\sqrt{(f_x)^2+(f_y)^2}">\(\lVert\nabla f\rVert=\sqrt{(f_x)^2+(f_y)^2}\)</span></mark>. En <span class="math-expression" data-tex="(2,1)">\((2,1)\)</span>: <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\sqrt{4^2+10^2}=\sqrt{116}\approx 10{,}77">\(\sqrt{4^2+10^2}=\sqrt{116}\approx 10{,}77\)</span></mark> (<mark class="semantic semantic-alerta" title="Advertencia o duda">en 00:16:24 se dijo «10,2» por lapsus aritmético</mark>).</td>
+</tr>
+<tr id="sesion-5-b7-3" data-block="sesion-5-b7-3">
+<th scope="row">¿Qué indica geométricamente <span class="math-expression" data-tex="\nabla f(x_0,y_0)=(0,0)">\(\nabla f(x_0,y_0)=(0,0)\)</span>?</th>
+<td>Que el <mark class="semantic semantic-concepto" title="Concepto clave">plano tangente es horizontal</mark> (pendiente cero en todas las direcciones): candidato a máximo, mínimo o punto silla (00:16:46–00:18:25).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b8" data-block="sesion-5-b8"><strong>Síntesis:</strong> anular el gradiente localiza los puntos donde el plano tangente es horizontal, paso previo necesario para buscar extremos locales.</p>
+<h4 id="sesion-5-b9" data-block="sesion-5-b9">2. Extremos relativos, puntos críticos y teorema de Fermat (00:18:31–00:43:11)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b10" data-block="sesion-5-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b10-1" data-block="sesion-5-b10-1">
+<th scope="row">¿Qué distingue un extremo relativo de un punto silla?</th>
+<td>En un <mark class="semantic semantic-concepto" title="Concepto clave">máximo local</mark>, <span class="math-expression" data-tex="f(x,y)\le f(x_0,y_0)">\(f(x,y)\le f(x_0,y_0)\)</span> en un disco alrededor; en un <mark class="semantic semantic-concepto" title="Concepto clave">mínimo local</mark>, <span class="math-expression" data-tex="f(x,y)\ge f(x_0,y_0)">\(f(x,y)\ge f(x_0,y_0)\)</span>; en un <mark class="semantic semantic-concepto" title="Concepto clave">punto silla</mark>, hay valores mayores y menores en el entorno (ej. <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="z=y^2-x^2">\(z=y^2-x^2\)</span></mark> en <span class="math-expression" data-tex="(0,0)">\((0,0)\)</span>, forma de papa Pringles; 00:24:58–00:32:03, 00:42:35).</td>
+</tr>
+<tr id="sesion-5-b10-2" data-block="sesion-5-b10-2">
+<th scope="row">¿Qué dos tipos de puntos críticos existen?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Estacionario</mark>: <span class="math-expression" data-tex="f_x=0">\(f_x=0\)</span> y <span class="math-expression" data-tex="f_y=0">\(f_y=0\)</span> simultáneamente. <mark class="semantic semantic-concepto" title="Concepto clave">Singular</mark>: al menos una derivada parcial no existe (ej. vértice de un cono; 00:29:37–00:30:26).</td>
+</tr>
+<tr id="sesion-5-b10-3" data-block="sesion-5-b10-3">
+<th scope="row">¿Qué afirma el teorema de Fermat y cuál es su límite?</th>
+<td>Si hay extremo local y existen <span class="math-expression" data-tex="f_x,f_y">\(f_x,f_y\)</span>, entonces <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="\nabla f(x_0,y_0)=(0,0)">\(\nabla f(x_0,y_0)=(0,0)\)</span></mark>. Es <mark class="semantic semantic-concepto" title="Concepto clave">condición necesaria pero no suficiente</mark>, pues un punto silla también cumple <span class="math-expression" data-tex="\nabla f=(0,0)">\(\nabla f=(0,0)\)</span> (00:32:17–00:33:42).</td>
+</tr>
+<tr id="sesion-5-b10-4" data-block="sesion-5-b10-4">
+<th scope="row">¿Qué preserva la transformación <span class="math-expression" data-tex="g(x,y)=af(x,y)+b">\(g(x,y)=af(x,y)+b\)</span> con <span class="math-expression" data-tex="a&gt;0">\(a&gt;0\)</span>?</th>
+<td>Conserva exactamente los mismos puntos críticos y la misma naturaleza de extremos (cambiar escalas monetarias no cambia la decisión óptima; 00:33:42–00:36:35).</td>
+</tr>
+<tr id="sesion-5-b10-5" data-block="sesion-5-b10-5">
+<th scope="row">¿Qué tres errores comunes hay al buscar puntos críticos?</th>
+<td>1) <mark class="semantic semantic-alerta" title="Advertencia o duda">No hacer el producto cartesiano de raíces</mark>; 2) <mark class="semantic semantic-alerta" title="Advertencia o duda">dividir por una incógnita en vez de factorizar</mark> (en <span class="math-expression" data-tex="2xy-2x=0">\(2xy-2x=0\)</span>, escribir <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="2x(y-1)=0 \Rightarrow x=0">\(2x(y-1)=0 \Rightarrow x=0\)</span></mark> o <span class="math-expression" data-tex="y=1">\(y=1\)</span>); 3) asumir que todo punto crítico es extremo sin el Hessiano (00:36:35–00:43:11).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b11" data-block="sesion-5-b11"><strong>Síntesis:</strong> resolver <span class="math-expression" data-tex="\nabla f=(0,0)">\(\nabla f=(0,0)\)</span> entrega los candidatos estacionarios, pero factorizar correctamente, cruzar todas las raíces y revisar singularidades es clave antes de clasificarlos.</p>
+<h4 id="sesion-5-b12" data-block="sesion-5-b12">3. Búsqueda de puntos críticos: Caso Magdalena y ejemplos (00:43:11–01:03:51)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b13" data-block="sesion-5-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b13-1" data-block="sesion-5-b13-1">
+<th scope="row">¿Cómo se halla el punto crítico en Logística Magdalena S.A.S.?</th>
+<td>Para <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="U(x,y)=150+20x+30y-2x^2-3y^2+2xy">\(U(x,y)=150+20x+30y-2x^2-3y^2+2xy\)</span></mark> (<span class="math-expression" data-tex="x,y">\(x,y\)</span> decenas de tractomulas): <span class="math-expression" data-tex="U_x=20-4x+2y=0 \Rightarrow y=2x-10">\(U_x=20-4x+2y=0 \Rightarrow y=2x-10\)</span>; <span class="math-expression" data-tex="U_y=30-6y+2x=0 \Rightarrow x-3y=-15">\(U_y=30-6y+2x=0 \Rightarrow x-3y=-15\)</span>. Sustituyendo: <span class="math-expression" data-tex="-5x=-45\Rightarrow x=9">\(-5x=-45\Rightarrow x=9\)</span>, <span class="math-expression" data-tex="y=8">\(y=8\)</span>. Candidato: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(9,8)">\((9,8)\)</span></mark> (90 y 80 tractomulas, utilidad <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">360 millones</mark>; 00:43:42–00:54:15).</td>
+</tr>
+<tr id="sesion-5-b13-2" data-block="sesion-5-b13-2">
+<th scope="row">¿Qué puntos críticos tiene <span class="math-expression" data-tex="f(x,y)=x^3-3x+y^2-4y+7">\(f(x,y)=x^3-3x+y^2-4y+7\)</span>?</th>
+<td><span class="math-expression" data-tex="f_x=3x^2-3=0\Rightarrow x=\pm 1">\(f_x=3x^2-3=0\Rightarrow x=\pm 1\)</span>; <span class="math-expression" data-tex="f_y=2y-4=0\Rightarrow y=2">\(f_y=2y-4=0\Rightarrow y=2\)</span>. Por producto cartesiano: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(1,2)">\((1,2)\)</span></mark> y <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(-1,2)">\((-1,2)\)</span></mark> (00:55:47–00:58:02).</td>
+</tr>
+<tr id="sesion-5-b13-3" data-block="sesion-5-b13-3">
+<th scope="row">¿Qué puntos críticos tiene <span class="math-expression" data-tex="g(x,y)=x^3+y^3-3xy">\(g(x,y)=x^3+y^3-3xy\)</span>?</th>
+<td><span class="math-expression" data-tex="g_x=3x^2-3y=0\Rightarrow y=x^2">\(g_x=3x^2-3y=0\Rightarrow y=x^2\)</span> y <span class="math-expression" data-tex="g_y=3y^2-3x=0\Rightarrow x=y^2">\(g_y=3y^2-3x=0\Rightarrow x=y^2\)</span>. Entonces <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="x^4-x=x(x^3-1)=0">\(x^4-x=x(x^3-1)=0\)</span></mark> da <span class="math-expression" data-tex="x=0">\(x=0\)</span> o <span class="math-expression" data-tex="x=1">\(x=1\)</span>: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(0,0)">\((0,0)\)</span></mark> y <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(1,1)">\((1,1)\)</span></mark> (00:58:06–01:00:25).</td>
+</tr>
+<tr id="sesion-5-b13-4" data-block="sesion-5-b13-4">
+<th scope="row">¿Qué ilustra el ejemplo de costos con punto singular?</th>
+<td>En <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(3,2)">\((3,2)\)</span></mark> el denominador de <span class="math-expression" data-tex="C_x">\(C_x\)</span> y <span class="math-expression" data-tex="C_y">\(C_y\)</span> se anula (no existen las derivadas): es un <mark class="semantic semantic-concepto" title="Concepto clave">punto crítico singular</mark> (vértice de cono) con costo mínimo de 45 millones. <mark class="semantic semantic-alerta" title="Advertencia o duda">La ecuación de <span class="math-expression" data-tex="C(x,y)">\(C(x,y)\)</span> estaba solo en pantalla</mark> (01:00:25–01:02:08).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b14" data-block="sesion-5-b14"><strong>Síntesis:</strong> los sistemas <span class="math-expression" data-tex="f_x=0,\,f_y=0">\(f_x=0,\,f_y=0\)</span> pueden resolverse de forma lineal, por producto cartesiano o por sustitución y factorización, sin olvidar los puntos donde las derivadas no existen.</p>
+<h4 id="sesion-5-b15" data-block="sesion-5-b15">4. Criterio del Hessiano y clasificación (01:03:55–01:24:55)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b16" data-block="sesion-5-b16"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b16-1" data-block="sesion-5-b16-1">
+<th scope="row">¿Cómo se definen la matriz Hessiana y su discriminante <span class="math-expression" data-tex="D">\(D\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="H=\begin{pmatrix}f_{xx} &amp; f_{xy}\\ f_{yx} &amp; f_{yy}\end{pmatrix}">\(H=\begin{pmatrix}f_{xx} &amp; f_{xy}\\ f_{yx} &amp; f_{yy}\end{pmatrix}\)</span></mark> y <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D(x_0,y_0)=f_{xx}f_{yy}-[f_{xy}]^2">\(D(x_0,y_0)=f_{xx}f_{yy}-[f_{xy}]^2\)</span></mark> (con <span class="math-expression" data-tex="f_{xy}=f_{yx}">\(f_{xy}=f_{yx}\)</span> si son continuas; 01:06:40–01:10:36).</td>
+</tr>
+<tr id="sesion-5-b16-2" data-block="sesion-5-b16-2">
+<th scope="row">¿Cómo clasifica <span class="math-expression" data-tex="D">\(D\)</span> un punto crítico estacionario <span class="math-expression" data-tex="(x_0,y_0)">\((x_0,y_0)\)</span>?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D&gt;0">\(D&gt;0\)</span> y <span class="math-expression" data-tex="f_{xx}&gt;0">\(f_{xx}&gt;0\)</span></mark>: <mark class="semantic semantic-concepto" title="Concepto clave">mínimo local</mark>. <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D&gt;0">\(D&gt;0\)</span> y <span class="math-expression" data-tex="f_{xx}&lt;0">\(f_{xx}&lt;0\)</span></mark>: <mark class="semantic semantic-concepto" title="Concepto clave">máximo local</mark>. <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D&lt;0">\(D&lt;0\)</span></mark>: <mark class="semantic semantic-concepto" title="Concepto clave">punto silla</mark>. <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D=0">\(D=0\)</span></mark>: <mark class="semantic semantic-alerta" title="Advertencia o duda">criterio no concluyente</mark> (01:13:20–01:17:57).</td>
+</tr>
+<tr id="sesion-5-b16-3" data-block="sesion-5-b16-3">
+<th scope="row">¿Cómo se certifica el Caso Magdalena en <span class="math-expression" data-tex="(9,8)">\((9,8)\)</span>?</th>
+<td><span class="math-expression" data-tex="U_{xx}=-4">\(U_{xx}=-4\)</span>, <span class="math-expression" data-tex="U_{yy}=-6">\(U_{yy}=-6\)</span>, <span class="math-expression" data-tex="U_{xy}=2 \Rightarrow">\(U_{xy}=2 \Rightarrow\)</span> <mark class="semantic semantic-formula" title="Fórmula"><span class="math-expression" data-tex="D=(-4)(-6)-2^2=20&gt;0">\(D=(-4)(-6)-2^2=20&gt;0\)</span></mark> y <span class="math-expression" data-tex="U_{xx}=-4&lt;0">\(U_{xx}=-4&lt;0\)</span>: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico"><span class="math-expression" data-tex="(9,8)">\((9,8)\)</span> es máximo local certificado</mark> (360 millones; 01:07:48–01:15:04).</td>
+</tr>
+<tr id="sesion-5-b16-4" data-block="sesion-5-b16-4">
+<th scope="row">¿Cómo se clasifican los otros dos ejemplos previos?</th>
+<td>En <span class="math-expression" data-tex="f(x,y)=x^3-3x+y^2-4y+7">\(f(x,y)=x^3-3x+y^2-4y+7\)</span>: <span class="math-expression" data-tex="(1,2)">\((1,2)\)</span> es <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">mínimo local</mark> y <span class="math-expression" data-tex="(-1,2)">\((-1,2)\)</span> es <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">punto silla</mark>. En <span class="math-expression" data-tex="g(x,y)=x^3+y^3-3xy">\(g(x,y)=x^3+y^3-3xy\)</span>: <span class="math-expression" data-tex="(0,0)">\((0,0)\)</span> tiene <span class="math-expression" data-tex="D=-9&lt;0">\(D=-9&lt;0\)</span> (<mark class="semantic semantic-ejemplo" title="Ejemplo práctico">punto silla</mark>) y <span class="math-expression" data-tex="(1,1)">\((1,1)\)</span> tiene <span class="math-expression" data-tex="D=27&gt;0,\,g_{xx}&gt;0">\(D=27&gt;0,\,g_{xx}&gt;0\)</span> (<mark class="semantic semantic-ejemplo" title="Ejemplo práctico">mínimo local</mark>; 01:22:12–01:24:09).</td>
+</tr>
+<tr id="sesion-5-b16-5" data-block="sesion-5-b16-5">
+<th scope="row">¿Qué errores comunes señala el profesor con el Hessiano?</th>
+<td>1) <mark class="semantic semantic-alerta" title="Advertencia o duda">Olvidar elevar al cuadrado <span class="math-expression" data-tex="f_{xy}">\(f_{xy}\)</span></mark>; 2) confundir el orden de revisión (siempre primero <span class="math-expression" data-tex="D">\(D\)</span>, luego <span class="math-expression" data-tex="f_{xx}">\(f_{xx}\)</span> si <span class="math-expression" data-tex="D&gt;0">\(D&gt;0\)</span>); 3) aplicar <span class="math-expression" data-tex="D">\(D\)</span> en un punto que no es crítico (01:18:01–01:19:43).</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b17" data-block="sesion-5-b17"><strong>Síntesis:</strong> el discriminante Hessiano decide primero si la superficie se curva en el mismo sentido (<span class="math-expression" data-tex="D&gt;0">\(D&gt;0\)</span>) o en sentidos opuestos (<span class="math-expression" data-tex="D&lt;0">\(D&lt;0\)</span>), y luego el signo de <span class="math-expression" data-tex="f_{xx}">\(f_{xx}\)</span> distingue mínimo de máximo.</p>
+<h4 id="sesion-5-b18" data-block="sesion-5-b18">5. Esquema de extremos absolutos en regiones compactas (01:25:02–01:25:48)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b19" data-block="sesion-5-b19"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b19-1" data-block="sesion-5-b19-1">
+<th scope="row">¿Cómo hallar extremos absolutos en un dominio cerrado y acotado?</th>
+<td>1) Hallar puntos críticos en el <mark class="semantic semantic-concepto" title="Concepto clave">interior</mark>; 2) analizar extremos sobre cada <mark class="semantic semantic-concepto" title="Concepto clave">frontera (borde)</mark>; 3) comparar todas las alturas <span class="math-expression" data-tex="f(x,y)">\(f(x,y)\)</span>: la mayor es el máximo absoluto y la menor el mínimo absoluto.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b20" data-block="sesion-5-b20"><strong>Síntesis:</strong> en regiones acotadas el óptimo global puede ubicarse en el borde, por lo que siempre deben compararse los candidatos interiores con las fronteras.</p>
+<h3 id="sesion-5-b21" data-block="sesion-5-b21">Dudas pendientes</h3>
+<ul id="sesion-5-b22" data-block="sesion-5-b22">
+<li id="sesion-5-b22-1" data-block="sesion-5-b22-1"><strong>Multiplicadores de Lagrange no desarrollado:</strong> figuraba en el título, objetivos, bloque 4 y motivación del presupuesto de 800 millones (00:08:26–00:12:41), pero <mark class="semantic semantic-alerta" title="Advertencia o duda">no se explicó ni se resolvió ningún ejercicio</mark> en esta grabación. Consultar si entra en el Parcial 2 y revisar el material oficial del Tema 5.</li>
+<li id="sesion-5-b22-2" data-block="sesion-5-b22-2"><strong>Extremos absolutos y <span class="math-expression" data-tex="D=0">\(D=0\)</span>:</strong> extremos absolutos solo tuvo un esquema verbal sin ejemplos (01:25:02) y para <span class="math-expression" data-tex="D=0">\(D=0\)</span> no se detallaron los métodos alternativos.</li>
+<li id="sesion-5-b22-3" data-block="sesion-5-b22-3"><strong>Lapsus orales corregidos o detectados:</strong> en 00:16:24 se aproximó <span class="math-expression" data-tex="\sqrt{116}">\(\sqrt{116}\)</span> como «10,2» (<mark class="semantic semantic-alerta" title="Advertencia o duda">valor real <span class="math-expression" data-tex="\approx 10{,}77">\(\approx 10{,}77\)</span></mark>); en 01:16:56 se dijo «si el hessiano es menor que cero, verifica la segunda derivada» (<mark class="semantic semantic-alerta" title="Advertencia o duda">debe ser <span class="math-expression" data-tex="D&gt;0">\(D&gt;0\)</span></mark>); en 00:45:40–00:49:35 y 01:09:20 hubo errores temporales de signo en <span class="math-expression" data-tex="+2xy">\(+2xy\)</span> que el propio docente corrigió en pantalla.</li>
+<li id="sesion-5-b22-4" data-block="sesion-5-b22-4"><strong>Ejercicios solo en pantalla:</strong> faltan las fórmulas de las dos prácticas en 01:02:12–01:03:51 (el ejercicio 2 reporta puntos críticos <span class="math-expression" data-tex="(0,0),(2,1),(-2,1)">\((0,0),(2,1),(-2,1)\)</span>) y los dos ejercicios integradores finales (01:24:35–01:24:55).</li>
+</ul></div>
+<section class="ask-box" id="sesion-5-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-5"><label class="sr-only" for="ask-sesion-5">Pregunta</label><input id="ask-sesion-5" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-5"></ul></section>
+</article>
+<article class="view" id="preguntas" data-view="preguntas" hidden><header class="page-head"><h1>Mis preguntas</h1><p class="subtitle">Guarda tus dudas, vuelve al fragmento y prepara tus preguntas para ChatGPT.</p></header><button id="return-reading" hidden>← Volver a la lectura</button><form class="hub-form" id="hub-form"><label class="sr-only" for="topic">Sesión</label><select id="topic" name="topic"></select><input name="text" required placeholder="Escribe tu pregunta…"><button class="primary">Agregar</button></form><div id="hub-list"></div><section id="export-section" hidden><h2>Preguntas para ChatGPT</h2><div class="toolbar"><button class="primary" id="copy">Copiar para el chat</button><button id="download">Descargar Markdown</button><button id="clear">Borrar todas</button></div><pre class="export-preview" id="preview"></pre><p class="status" id="feedback" aria-live="polite"></p></section></article>
+</main></div>
+<div id="selection-pop" class="popover" role="dialog" aria-label="Anotar selección" hidden><div id="selection-actions" class="toolbar"><button data-compose="question">? Preguntar</button><button data-compose="note">! Apunte</button><button id="selection-close">Cerrar</button></div><form id="selection-form" hidden><blockquote id="selection-quote"></blockquote><label class="sr-only" for="selection-text">Anotación</label><textarea id="selection-text" required placeholder="Escribe tu anotación…"></textarea><div class="toolbar"><button class="primary">Guardar</button><button type="button" id="selection-cancel">Cancelar</button></div></form></div>
+<div id="pin-pop" class="popover" role="dialog" aria-label="Detalle de anotación" hidden></div>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!window.katex)return;
+  for(const expression of document.querySelectorAll('[data-tex]')){
+    window.katex.render(expression.dataset.tex,expression,{
+      throwOnError:false,trust:false,output:'htmlAndMathml',
+    });
+  }
+});
+const $=id=>document.getElementById(id);
+const views=[...document.querySelectorAll('[data-view]')];
+const sessions=views.filter(v=>v.classList.contains('session'));
+const titles=new Map([['general','General'],['inicio','Resumen de la materia'],...sessions.map(v=>[v.id,v.querySelector('h1').textContent])]);
+const key="cun-calculo-multivariado-cuaderno-v1";
+let storageOK=true;
+function load(){try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'?data:{};}catch(e){storageOK=false;return {};}}
+const stored=load();
+let items=Array.isArray(stored.items)?stored.items.filter(q=>q&&typeof q.id==='string'&&typeof q.text==='string'&&titles.has(q.topic)):[];
+let done=new Set(Array.isArray(stored.done)?stored.done.filter(x=>sessions.some(s=>s.id===x)):[]);
+let current='inicio', previous=null, pending=null;
+function persist(){try{localStorage.setItem(key,JSON.stringify({items,done:[...done]}));}catch(e){storageOK=false;}$('storage-warning').hidden=storageOK;render();}
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function button(text,fn){const b=node('button',text);b.type='button';b.addEventListener('click',fn);return b;}
+const sessionNavMap=new Map();
+function closeMobileMenu(){$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false');}
+function setSessionExpanded(sessionId,expanded){
+  const entry=sessionNavMap.get(sessionId);
+  if(!entry)return;
+  entry.root.classList.toggle('expanded',expanded);
+  entry.topics.hidden=!expanded;
+  entry.toggle.setAttribute('aria-expanded',String(expanded));
+}
+function buildSessionMenus(){
+  for(const session of sessions){
+    const root=document.querySelector(`[data-nav-session="${session.id}"]`);
+    if(!root)continue;
+    const toggle=root.querySelector('.nav-toggle');
+    const topics=root.querySelector('.nav-topics');
+    const link=root.querySelector('.nav-session-link');
+    const entries=[];
+    if(session.querySelector('details.recording'))entries.push({id:session.id+'-video',title:'Video de la clase',sub:false});
+    for(const heading of session.querySelectorAll('.lesson-content h3, .lesson-content h4')){
+      const title=heading.textContent.replace(/\s+\([\d:–—,;\s]+\)\s*$/,'').trim();
+      entries.push({id:heading.id,title,sub:heading.tagName==='H4'});
+    }
+    entries.push({id:session.id+'-dudas',title:'Mis dudas de esta sesión',sub:false});
+    topics.replaceChildren(...entries.map(entry=>{
+      const a=node('a',entry.title,'topic-link'+(entry.sub?' subtopic':''));
+      a.href='#'+entry.id;
+      a.dataset.topicTarget=entry.id;
+      a.addEventListener('click',()=>{
+        if(location.hash==='#'+entry.id){
+          const target=$(entry.id);
+          if(target)target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});
+          closeMobileMenu();
+        }
+      });
+      return a;
+    }));
+    toggle.addEventListener('click',()=>{
+      setSessionExpanded(session.id,!root.classList.contains('expanded'));
+    });
+    link.addEventListener('click',()=>{
+      setSessionExpanded(session.id,true);
+      if(location.hash==='#'+session.id){
+        window.scrollTo(0,0);
+        closeMobileMenu();
+      }
+    });
+    sessionNavMap.set(session.id,{root,toggle,topics,link});
+  }
+  for(const link of document.querySelectorAll('#course-back,.hub-nav')){
+    link.addEventListener('click',()=>{
+      if(location.hash===link.getAttribute('href')||(!location.hash&&link.dataset.route==='inicio')){
+        closeMobileMenu();
+      }
+    });
+  }
+}
+function syncSessionNavigation(changed){
+  const activeSession=sessions.find(s=>s.id===current);
+  for(const [id,entry] of sessionNavMap){
+    const isActive=Boolean(activeSession&&activeSession.id===id);
+    entry.root.classList.toggle('active',isActive);
+    if(changed){
+      setSessionExpanded(id,isActive);
+    }else if(isActive&&location.hash==='#'+id){
+      setSessionExpanded(id,true);
+    }
+  }
+  refreshTopicNavigation();
+}
+function refreshTopicNavigation(){
+  for(const link of document.querySelectorAll('.nav-topics [data-topic-target]')){
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  }
+  const activeEntry=sessionNavMap.get(current);
+  if(!activeEntry)return;
+  const links=[...activeEntry.topics.querySelectorAll('[data-topic-target]')];
+  if(!links.length)return;
+  let active=links[0];
+  const threshold=matchMedia('(max-width:800px)').matches?100:70;
+  for(const link of links){
+    const target=$(link.dataset.topicTarget);
+    if(target&&target.getBoundingClientRect().top<=threshold)active=link;
+  }
+  active.classList.add('active');
+  active.setAttribute('aria-current','location');
+}
+let topicTick=false;
+window.addEventListener('scroll',()=>{
+  if(topicTick)return;
+  topicTick=true;
+  requestAnimationFrame(()=>{topicTick=false;refreshTopicNavigation();});
+},{passive:true});
+function route(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash);}catch(e){}const target=document.getElementById(hash);const view=target?.closest('[data-view]');const next=view?.id||'inicio';if(next==='preguntas'&&current!=='preguntas')previous={id:current,y:window.scrollY};const changed=next!==current;current=next;views.forEach(v=>v.hidden=v.id!==current);document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('return-reading').hidden=!previous;closePop();closeMobileMenu();if(target&&target!==view){requestAnimationFrame(()=>{target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});refreshTopicNavigation();});}else if(changed||target===view){window.scrollTo(0,0);}syncSessionNavigation(changed);}
+window.addEventListener('hashchange',route);
+$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open));});
+$('return-reading').addEventListener('click',()=>{if(!previous)return;const p=previous;location.hash=p.id;setTimeout(()=>window.scrollTo(0,p.y),40);});
+const videoPanels = sessions.filter(session => session.querySelector('details.recording iframe')).map(session => ({
+  session,
+  recording: session.querySelector('.recording'),
+  slot: session.querySelector('.video-slot'),
+  frame: session.querySelector('iframe'),
+  launch: session.querySelector('.video-launch'),
+  minimize: session.querySelector('[data-video-minimize]'),
+  size: session.querySelector('[data-video-size-control]'),
+  external: session.querySelector('[data-video-external]'),
+  fallback: session.querySelector('[data-video-moment]'),
+  label: session.querySelector('[data-video-label]'),
+  initialLabel: session.querySelector('[data-video-label]').textContent,
+}));
+function refreshVideoPanels(){
+  for(const panel of videoPanels){
+    const {session,recording,slot,launch,minimize}=panel;
+    const active=session.id===current&&!session.hidden;
+    const floating=active&&recording.open&&slot.getBoundingClientRect().bottom<0;
+    recording.classList.toggle('floating',floating);
+    if(!floating)recording.classList.remove('minimized');
+    launch.hidden=!(active&&!recording.open&&recording.getBoundingClientRect().bottom<0);
+    const minimized=recording.classList.contains('minimized');
+    minimize.textContent=minimized?'□':'−';
+    minimize.setAttribute('aria-label',minimized?'Ampliar video':'Minimizar video');
+  }
+}
+let videoTick=false;
+function scheduleVideoRefresh(){
+  if(videoTick)return;
+  videoTick=true;
+  requestAnimationFrame(()=>{videoTick=false;refreshVideoPanels();});
+}
+window.addEventListener('scroll',scheduleVideoRefresh,{passive:true});
+window.addEventListener('resize',scheduleVideoRefresh);
+window.addEventListener('hashchange',scheduleVideoRefresh);
+function changeRecording(panel, open){
+  const {recording,frame}=panel;
+  const before=recording.getBoundingClientRect();
+  const y=window.scrollY;
+  recording.open=open;
+  if(open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  if(!open){frame.removeAttribute('src');recording.classList.remove('floating','minimized');}
+  if(before.bottom<0){
+    const shift=recording.getBoundingClientRect().height-before.height;
+    window.scrollTo(0,y+shift);
+  }
+  scheduleVideoRefresh();
+}
+function videoIdentity(url){
+  return new URL(url).pathname.replace(/\/(?:view|preview)\/?$/,'');
+}
+function clearVideoMoment(panel){
+  panel.label.textContent=panel.initialLabel;
+  panel.fallback.hidden=true;
+  panel.external.href=panel.frame.dataset.src.replace('/preview','/view');
+  panel.external.textContent='Abrir en Google Drive ↗';
+}
+function seekVideo(link){
+  const target=new URL(link.href);
+  const panel=videoPanels.find(p=>videoIdentity(p.frame.dataset.src)===videoIdentity(target));
+  const seconds=target.searchParams.get('t');
+  if(!panel||seconds===null||!/^\d+$/.test(seconds))return false;
+  if(current!==panel.session.id){
+    for(const other of videoPanels){
+      if(other!==panel&&other.recording.open){
+        other.recording.open=false;
+        other.frame.removeAttribute('src');
+        clearVideoMoment(other);
+      }
+    }
+    location.hash=panel.session.id;
+    route();
+  }
+  const preview=new URL(panel.frame.dataset.src);
+  preview.searchParams.set('t',seconds);
+  // Drive is cross-origin; request the moment by reloading its preview URL.
+  // Keep the direct Drive link available if the embed ignores the parameter.
+  panel.frame.src=preview.href;
+  panel.label.textContent=panel.initialLabel+' · '+link.textContent.trim();
+  panel.external.href=target.href;
+  panel.external.textContent='Abrir '+link.textContent.trim()+' en Google Drive ↗';
+  panel.fallback.href=target.href;
+  panel.fallback.hidden=false;
+  panel.recording.classList.remove('minimized');
+  changeRecording(panel,true);
+  return true;
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a.timestamp');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(seekVideo(link))event.preventDefault();
+});
+for(const panel of videoPanels){
+  const {session,recording,frame,launch,minimize}=panel;
+  recording.addEventListener('toggle',()=>{
+    if(recording.open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+    if(!recording.open){frame.removeAttribute('src');recording.classList.remove('floating','minimized');clearVideoMoment(panel);}
+    scheduleVideoRefresh();
+  });
+  launch.addEventListener('click',()=>changeRecording(panel,true));
+  minimize.addEventListener('click',()=>{recording.classList.toggle('minimized');refreshVideoPanels();});
+  panel.size.addEventListener('change',()=>{
+    const size=panel.size.value;
+    for(const other of videoPanels){
+      other.recording.dataset.videoSize=size;
+      other.size.value=size;
+    }
+    recording.classList.remove('minimized');
+    scheduleVideoRefresh();
+  });
+  session.querySelector('[data-video-return]').addEventListener('click',()=>{
+    recording.classList.remove('minimized');recording.scrollIntoView({block:'start',behavior:'smooth'});
+  });
+  session.querySelector('[data-video-close]').addEventListener('click',()=>changeRecording(panel,false));
+}
+for(const session of sessions){const review=session.querySelector('.review-toggle');review.addEventListener('click',()=>{const active=session.classList.toggle('review');review.setAttribute('aria-pressed',String(active));review.textContent=active?'Mostrar respuestas':'Ocultar respuestas';closePop();});session.querySelector('.complete').addEventListener('click',()=>{if(done.has(session.id))done.delete(session.id);else done.add(session.id);persist();});session.querySelector('.print').addEventListener('click',()=>window.print());}
+for(const [id,title] of titles){const option=node('option',title);option.value=id;$('topic').append(option);}
+function add(topic,text,kind='question',quote='',block=''){text=text.trim();if(!text)return;items.push({id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),topic,text,kind,quote,block});persist();}
+function update(id,changes){items=items.map(q=>q.id===id?{...q,...changes}:q);persist();}
+function remove(id){items=items.filter(q=>q.id!==id);closePop();persist();}
+function label(q){return q.kind==='resolved'?'Resuelta':q.kind==='note'?'Apunte':'Pregunta';}
+function edit(q,container){container.replaceChildren();const form=node('form');const input=node('textarea');input.value=q.text;input.required=true;input.setAttribute('aria-label','Editar anotación');const save=node('button','Guardar','primary');save.type='submit';form.append(input,save,button('Cancelar',()=>{closePop();render();}));form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim()){closePop();update(q.id,{text:input.value.trim()});}});container.append(form);input.focus();}
+function item(q){const li=node('li',undefined,'q-item'),main=node('div',undefined,'q-main');main.append(node('small',label(q)));if(q.quote)main.append(node('blockquote',q.quote));main.append(node('p',q.text));if(q.block&&document.getElementById(q.block)){const a=node('a','Ver fragmento ↗');a.href='#'+q.block;main.append(a);}const actions=node('div',undefined,'q-actions');actions.append(button(q.kind==='resolved'?'Reabrir':'Resolver',()=>update(q.id,{kind:q.kind==='resolved'?'question':'resolved'})),button('Editar',()=>edit(q,main)),button('Eliminar',()=>remove(q.id)));li.append(main,actions);return li;}
+function markdown(){const lines=['Tengo estas preguntas y apuntes de '+"Cálculo Multivariado"+':',''];let n=1;for(const [id,title] of titles){const group=items.filter(q=>q.topic===id);if(!group.length)continue;lines.push('### '+title);for(const q of group){const tag=q.kind==='question'?'':'['+label(q)+'] ';const context=q.quote?'Sobre «'+q.quote.replace(/\s+/g,' ')+'»: ':'';lines.push(`${n++}. ${tag}${context}${q.text.replace(/\s+/g,' ')}`);}lines.push('');}return lines.join('\n').trim();}
+function openPin(q,anchor){closePop();const pop=$('pin-pop');pop.replaceChildren();pop.append(node('small',label(q)));if(q.quote)pop.append(node('blockquote',q.quote));pop.append(node('p',q.text));const tools=node('div',undefined,'toolbar');tools.append(button('Resolver',()=>{closePop();update(q.id,{kind:'resolved'});}),button('Pregunta',()=>{closePop();update(q.id,{kind:'question'});}),button('Apunte',()=>{closePop();update(q.id,{kind:'note'});}),button('Editar',()=>edit(q,pop)),button('Eliminar',()=>remove(q.id)),button('Cerrar',closePop));pop.append(tools);place(pop,anchor.getBoundingClientRect());}
+function render(){document.querySelectorAll('.pin').forEach(p=>p.remove());$('question-count').textContent=items.length;for(const list of document.querySelectorAll('[data-questions]'))list.replaceChildren(...items.filter(q=>q.topic===list.dataset.questions).map(item));const hub=$('hub-list');hub.replaceChildren();if(!items.length)hub.append(node('p','Todavía no tienes preguntas. Selecciona un fragmento mientras lees o añade una duda aquí.','subtitle'));for(const [id,title] of titles){const group=items.filter(q=>q.topic===id);if(!group.length)continue;const box=node('section',undefined,'q-group');box.append(node('h3',title));const list=node('ul',undefined,'question-list');list.append(...group.map(item));box.append(list);hub.append(box);}for(const q of items){const block=document.getElementById(q.block);if(!block)continue;const anchor=block.tagName==='TR'?block.lastElementChild:block.tagName==='TABLE'?block.querySelector('td'):block.tagName==='UL'||block.tagName==='OL'?block.querySelector('li'):block;if(!anchor)continue;const pin=button(q.kind==='resolved'?'✓':q.kind==='note'?'!':'?',()=>openPin(q,pin));pin.className='pin';pin.dataset.kind=q.kind;pin.setAttribute('aria-label',label(q)+': '+q.text);anchor.append(pin);}$('export-section').hidden=!items.length;$('preview').textContent=markdown();$('progress-label').textContent=`${done.size} / ${sessions.length}`;$('progress-fill').style.width=`${100*done.size/sessions.length}%`;for(const s of sessions){s.querySelector('.complete').textContent=done.has(s.id)?'✓ Estudiada':'Marcar como estudiada';document.querySelector(`[data-done-mark="${s.id}"]`).textContent=done.has(s.id)?'✓':'';}}
+for(const form of document.querySelectorAll('[data-ask]'))form.addEventListener('submit',e=>{e.preventDefault();add(form.dataset.ask,form.elements.text.value);form.reset();});
+$('hub-form').addEventListener('submit',e=>{e.preventDefault();add(e.target.elements.topic.value,e.target.elements.text.value);e.target.elements.text.value='';});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(markdown());$('feedback').textContent='Copiado. Pega tus preguntas en ChatGPT.';}catch(e){const ta=node('textarea');ta.value=markdown();document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{}ta.remove();$('feedback').textContent=ok?'Copiado.':'Selecciona y copia el texto de la vista previa.';}});
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([markdown()+'\n'],{type:'text/markdown;charset=utf-8'}));const a=node('a');a.href=url;a.download="preguntas-calculo-multivariado.md";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('clear').addEventListener('click',()=>{if(confirm('¿Borrar todas las anotaciones personales?')){items=[];persist();}});
+function place(pop,rect){pop.hidden=false;pop.style.left=Math.max(10,Math.min(rect.left,innerWidth-pop.offsetWidth-10))+'px';pop.style.top=Math.max(10,Math.min(rect.bottom+8,innerHeight-pop.offsetHeight-10))+'px';}
+function closePop(){$('selection-pop').hidden=true;$('pin-pop').hidden=true;$('selection-form').hidden=true;$('selection-actions').hidden=false;pending=null;}
+let timer;
+document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('selection-form').hidden)return;const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){$('selection-pop').hidden=true;return;}const range=sel.getRangeAt(0);const blockOf=n=>(n.nodeType===1?n:n.parentElement)?.closest('[data-block]');const a=blockOf(range.startContainer),b=blockOf(range.endContainer);const view=a?.closest('[data-view]');const quote=sel.toString().trim();if(!quote||!a||a!==b||!view||!titles.has(view.id)||view.classList.contains('review')){$('selection-pop').hidden=true;return;}pending={topic:view.id,block:a.id,quote,kind:'question'};place($('selection-pop'),range.getBoundingClientRect());},150);});
+$('selection-actions').addEventListener('pointerdown',e=>e.preventDefault());
+for(const b of document.querySelectorAll('[data-compose]'))b.addEventListener('click',()=>{if(!pending)return;pending.kind=b.dataset.compose;$('selection-actions').hidden=true;$('selection-form').hidden=false;$('selection-quote').textContent=pending.quote;$('selection-text').value='';$('selection-text').focus();});
+$('selection-form').addEventListener('submit',e=>{e.preventDefault();if(pending&&$('selection-text').value.trim()){add(pending.topic,$('selection-text').value,pending.kind,pending.quote,pending.block);closePop();window.getSelection()?.removeAllRanges();}});
+$('selection-close').addEventListener('click',closePop);$('selection-cancel').addEventListener('click',closePop);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.popover,.pin')&&!$('pin-pop').hidden)$('pin-pop').hidden=true;});
+$('storage-warning').hidden=storageOK;buildSessionMenus();render();route();scheduleVideoRefresh();
+</script>
+</body>
+</html>
