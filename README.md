@@ -1,20 +1,25 @@
-# CUN: Corporiacion Unificada Nacional
+# CUN · Ingeniería de Sistemas
 
-Este repositorio recopila las actividades y los entregables que se realizarán en el CUN.
+Apuntes, actividades y recursos de estudio.
 
-## Materias
+[**Abrir la página de materias**](https://athesto.github.io/CUN/)
 
-- [CATEDRA DE PENSAMIENTO CUNISTA I]
-- [FUNDAMENTOS DE PROGRAMACION](./cursos/fundamentos-de-programacion/README.md)
-- [PROGRAMACIÓN WEB](./cursos/programacion-web/README.md)
-- [INFORMATICA Y CONVERGENCIA TECNOLOGICA]
-- [LOGICA PARA ESCUELA DE INGENIERIAS]
-- [CIRCUITOS BASICOS Y LABORATORIO]
-- [HABILIDADES COMUNICATIVAS]
-- [INTRODUCCION A LOS SISTEMAS INFORMATICOS]
-- [PROYECTO DE VIDA]
+## Cuadernos de clase
 
-## Links
+- [Cálculo 3](https://athesto.github.io/CUN/cursos/calculo-3/index.html)
+- [Estadística Descriptiva](https://athesto.github.io/CUN/cursos/estadistica-descriptiva/index.html)
 
-- [Plan de Estudio](./docs/plan-de-estudio-ing-sistemas-virtual.pdf)
+## Otras materias
+
+- [Desarrollo Web](https://athesto.github.io/CUN/cursos/desarrollo-web/index.html)
+- [Programación Web](https://athesto.github.io/CUN/cursos/programacion-web/index.html)
+- [Enrutamiento](https://athesto.github.io/CUN/cursos/enrutamiento/index.html)
+- [Fundamentos de Programación](./cursos/fundamentos-de-programacion/README.md)
+- [Arquitectura y Mantenimiento](./cursos/arquitectura-y-mantenimiento/Contenido.md)
+- [Programación Orientada a Objetos](./cursos/programacion-orientada-a-objetos/Examenes.md)
+- [Programación Orientada a Objetos II](./cursos/programacion-orientada-a-objetos-2/Examenes.md)
+
+## Recursos
+
+- [Plan de estudio](./docs/plan-de-estudio-ing-sistemas-virtual.pdf)
 - [Horarios](https://app.powerbi.com/view?r=eyJrIjoiOTEzZTA0MTItOGNiZC00ZjAzLWI5NGQtMzdiZWRhYjUwZTQ1IiwidCI6IjUyMDlhOGNhLTc1ZGQtNGVhMy05MDc0LTZjMDAwMzMzMzQ4YiIsImMiOjR9)
