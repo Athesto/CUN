@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estadística Descriptiva · Cuaderno de clase</title>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--bg:#f4f3ee;--ink:#26342f;--muted:#69766d;--accent:#275d4c;--line:#d6ddd2;--wash:#eaf0e7;--focus:#b27b35;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus)}[hidden]{display:none!important}h1,h2,h3,h4{line-height:1.2}h1{font:500 clamp(2.3rem,5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h2{font:500 1.8rem/1.2 Georgia,serif;margin:1.6em 0 .7em}h3{font-size:1.2rem;margin:1.6em 0 .75em}p{margin:.7em 0 1em}.layout{display:grid;grid-template-columns:266px minmax(0,1fr);max-width:1450px;margin:auto;min-height:100vh}.sidebar{position:sticky;top:0;height:100dvh;overflow:auto;padding:34px 22px;border-right:1px solid var(--line)}.brand{font-weight:700;letter-spacing:.08em;font-size:11px;color:var(--accent);text-transform:uppercase}.sidebar-title{font:500 24px/1.15 Georgia,serif;margin:14px 0 26px}.progress{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.track{height:5px;background:#dfe3da;border-radius:5px;margin:8px 0 22px;overflow:hidden}.track span{display:block;background:var(--accent);height:100%;width:0}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:6px;font-size:14px;color:var(--ink);line-height:1.35}.nav a.active{background:var(--wash);color:var(--accent);font-weight:650}.nav-num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.done-mark{margin-left:auto;color:var(--accent)}.hub-nav{display:flex;justify-content:space-between!important;border-top:1px solid var(--line);margin-top:15px;padding-top:18px!important}.badge{background:var(--wash);border-radius:15px;min-width:23px;padding:1px 6px;text-align:center;font-size:12px}.mobile-top{display:none}.content{max-width:1100px;width:100%;min-width:0;padding:46px clamp(22px,5vw,64px) 80px;margin:0 auto}.page-head{padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.subtitle,.reading-meta,.back{color:var(--muted)}.back{display:inline-block;font-size:13px;margin-bottom:15px}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.session-card{display:flex;flex-direction:column;min-height:132px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.session-card:hover{border-color:var(--accent);text-decoration:none}.card-date{font-size:12px;color:var(--muted)}.session-card h3{font:500 22px/1.2 Georgia,serif;margin:10px 0 16px}.card-link{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--accent);margin-top:auto}.table-wrap{overflow-x:auto;margin:16px 0 0}table{border-spacing:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:100%;text-align:left;background:var(--paper);font-size:14px;line-height:1.55}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--wash);color:var(--accent);font-size:12px;letter-spacing:.04em}tbody tr:last-child>*{border-bottom:0}tr{position:relative}.cornell tbody th{width:32%;color:var(--accent);background:#f4f6ee;font-weight:650;border-right:1px solid var(--line)}.cornell td{width:68%}.synthesis{background:var(--wash);border:1px solid var(--line);border-top:0;padding:15px 18px;margin:0 0 24px;border-radius:0 0 6px 6px;font-size:14px}.lesson-content>h3{margin-top:32px;color:var(--accent)}.lesson-content>h3:first-child{margin-top:0}ul,ol{padding-left:1.4em}li{margin:7px 0}code{background:#e9ede5;font-size:.9em;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{padding:8px 12px;border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:5px;font-size:13px;font-weight:650}button:hover{border-color:var(--accent)}button.primary{color:white;background:var(--accent);border-color:var(--accent)}.recording{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden}.recording summary{cursor:pointer;padding:15px 18px;font-weight:650;color:var(--accent)}.recording summary span{float:right;font-size:12px;font-weight:400;color:var(--muted)}.video-frame{aspect-ratio:16/9;background:#182820}.video-frame iframe{width:100%;height:100%;border:0}.source-links{display:flex;gap:16px;padding:12px 18px;font-size:13px;flex-wrap:wrap}.review .cornell td,.review .synthesis{position:relative;color:transparent;user-select:none}.review .cornell td>*,.review .synthesis>*{visibility:hidden}.review .cornell td::after,.review .synthesis::after{content:'Respuesta oculta';color:var(--muted);position:absolute;inset:0;display:grid;place-content:center;background:var(--paper);font-size:12px}.ask-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:36px}.ask-box h2{margin:0 0 14px}.ask-box form,.hub-form{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{background:white;border:1px solid var(--line);border-radius:5px;padding:9px 12px;color:var(--ink);min-width:0;font-size:14px}input[name=text]{flex:1 1 180px}.question-list{list-style:none;padding:0;margin:10px 0 0}.question-list:empty{display:none}.q-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.q-main{min-width:0;overflow-wrap:anywhere}.q-main p{margin:4px 0}.q-main small{color:var(--accent);font-weight:650}.q-main blockquote{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin:5px 0}.q-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.q-actions button{padding:4px 8px;font-size:12px}.q-group{border:1px solid var(--line);border-radius:6px;margin:15px 0;padding:12px 18px;background:var(--paper)}.q-group h3{margin:4px 0}.pin{font-size:11px;border:none;padding:1px 5px;background:#dce9ce;color:var(--accent);margin-left:5px;vertical-align:super}.pin[data-kind=resolved]{background:#d9e8dc}.pin[data-kind=note]{background:#f4e6c7}.ann-hidden .pin{display:none}.ann-dot{text-decoration:underline dotted var(--accent);text-underline-offset:3px}.ann-hidden .ann-dot{text-decoration:none}.popover{position:fixed;z-index:100;width:min(340px,calc(100vw - 24px));padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 7px 25px #273c3228}.popover .toolbar{margin:0}.popover textarea{width:100%;min-height:75px;resize:vertical}.popover blockquote{max-height:95px;overflow:auto;margin:6px 0 10px;color:var(--muted);font-size:13px}.export-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:15px;font-size:13px;border-radius:6px;max-height:300px;overflow:auto}.status{font-size:13px;color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.storage-warning{padding:10px;background:#fff1d7;color:#644c18;font-size:13px}.overview h2{margin-top:35px}
+@media(max-width:800px){.layout{display:block}.sidebar{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}.sidebar.open{display:block}.sidebar-title{display:none}.sidebar .brand{display:none}.mobile-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:650;position:sticky;top:0;z-index:20}.content{padding:25px 18px 60px}.session-grid{grid-template-columns:1fr}.q-item{flex-wrap:wrap}.q-actions{justify-content:flex-start}.cornell th,.cornell td{padding:10px;font-size:13px}.cornell tbody th{width:35%}.data-table{min-width:540px}.recording summary span{float:none;display:block}.video-frame{min-height:180px}}
+@media print{body{background:white}.layout{display:block}.sidebar,.mobile-top,.toolbar,.recording,.ask-box,.popover,.pin,.back{display:none!important}.content{max-width:none;padding:0}.review .cornell td,.review .synthesis{color:var(--ink);user-select:auto}.review .cornell td::after,.review .synthesis::after{display:none}.review .cornell td>*,.review .synthesis>*{visibility:visible}.table-wrap{overflow:visible}tr{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+
+.semantic{background:transparent;font-weight:650;color:inherit;padding:0 .08em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.semantic-concepto{color:#246348;background:#e5f1e7}
+.semantic-formula{color:#24578c;background:#e8f0fa}
+.semantic-actividad{color:#87520d;background:#fff0d4}
+.semantic-alerta{color:#9c3832;background:#f9e8e5}
+.semantic-ejemplo{color:#70459a;background:#f0e8f8}
+.semantic-legend{display:flex;gap:8px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:16px 0 22px;align-items:center}
+.semantic-legend .semantic{padding:2px 6px}
+
+.timestamp{color:var(--accent);font-size:.88em;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#85a596;white-space:nowrap}
+.timestamp:hover{text-decoration-color:var(--accent);color:var(--accent)}
+
+.video-slot{aspect-ratio:16/9;min-width:0;position:relative;background:#182820}
+.video-player{width:100%}
+.player-controls{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:var(--paper);color:var(--accent);font-size:12px;font-weight:650;min-height:38px}
+.player-controls>div{display:flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.player-controls select{font-size:12px;padding:3px 5px;max-width:100px}
+.recording[data-video-size="small"]{--player-width:360px}
+.recording[data-video-size="medium"]{--player-width:560px}
+.recording[data-video-size="large"]{--player-width:800px}
+.recording.floating.minimized .video-player{width:min(380px,calc(100vw - 24px))}
+.player-controls button{padding:3px 8px;font-size:15px;line-height:1.45;min-width:30px}
+.recording.floating .video-player{position:fixed;z-index:40;right:20px;bottom:20px;width:min(var(--player-width,560px),calc(100vw - 40px),calc((100dvh - 110px) * 16 / 9));border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 25px #273c3240;overflow:hidden;background:var(--paper)}
+.recording.floating .player-controls{display:flex}
+.recording.floating.minimized .video-frame{height:0;min-height:0;aspect-ratio:auto;overflow:hidden}
+.video-launch{position:fixed;z-index:40;right:20px;bottom:20px;background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:0 4px 14px #273c3233;padding:10px 16px}
+@media(max-width:800px){.recording.floating .video-player{right:12px;bottom:12px;width:min(var(--player-width,560px),calc(100vw - 24px),calc((100dvh - 150px) * 16 / 9))}.video-launch{right:12px;bottom:12px}.video-slot,.video-frame{min-height:0}}
+@media print{.video-launch,.video-player{display:none!important}}
+
+.video-time-fallback{display:none;padding:5px 10px;background:var(--paper);font-size:12px;text-align:right;border-top:1px solid var(--line);color:var(--accent)}
+.recording.floating .video-time-fallback:not([hidden]){display:block}
+
+.nav-group{display:grid;gap:3px;min-width:0}
+.nav-heading{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:12px 9px 5px}
+.session-nav-title{font-size:15px;font-weight:650;line-height:1.3;color:var(--ink);padding:2px 9px 9px}
+.nav a.topic-link{font-size:13px;padding:8px 10px;border-left:2px solid transparent;border-radius:0 5px 5px 0}
+.nav a.topic-link.subtopic{padding-left:20px;color:var(--muted)}
+.nav a.topic-link.active{border-left-color:var(--accent);color:var(--accent)}
+.session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:24px}
+@media(max-width:800px){.session .lesson-content [id],.session .recording,.session .ask-box{scroll-margin-top:72px}}
+</style>
+</head>
+<body>
+<div class="mobile-top"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Índice</button><span>Estadística Descriptiva</span><a href="#preguntas">Dudas</a></div>
+<div class="layout"><aside class="sidebar" id="sidebar"><div class="brand">CUN · Cuaderno de clase</div><div class="sidebar-title">Estadística<br>Descriptiva</div><div class="progress"><span>Progreso de estudio</span><span id="progress-label">0 / 5</span></div><div class="track"><span id="progress-fill"></span></div><nav class="nav" aria-label="Navegación del cuaderno">
+<a href="#inicio" data-route="inicio" id="course-back">Resumen de la materia</a>
+<div id="course-nav" class="nav-group"><div class="nav-heading">Sesiones del curso</div><a href="#sesion-1" data-route="sesion-1"><span class="nav-num">01</span><span>Presentación del curso y fundamentos</span><span class="done-mark" data-done-mark="sesion-1"></span></a>
+<a href="#sesion-2" data-route="sesion-2"><span class="nav-num">02</span><span>Variables y tablas de frecuencias sin agrupar</span><span class="done-mark" data-done-mark="sesion-2"></span></a>
+<a href="#sesion-3" data-route="sesion-3"><span class="nav-num">03</span><span>Tablas agrupadas y gráficos</span><span class="done-mark" data-done-mark="sesion-3"></span></a>
+<a href="#sesion-4" data-route="sesion-4"><span class="nav-num">04</span><span>Gráficos y medidas de tendencia central</span><span class="done-mark" data-done-mark="sesion-4"></span></a>
+<a href="#sesion-5" data-route="sesion-5"><span class="nav-num">05</span><span>Medidas de posición: cuartiles, deciles y percentiles</span><span class="done-mark" data-done-mark="sesion-5"></span></a></div>
+<div id="session-nav" class="nav-group" hidden><div class="nav-heading" id="session-nav-label"></div><div class="session-nav-title" id="session-nav-title"></div><div id="session-topics" class="nav-group"></div></div>
+<a class="hub-nav" href="#preguntas" data-route="preguntas">Mis preguntas <span class="badge" id="question-count">0</span></a></nav></aside>
+<main class="content"><p class="storage-warning" id="storage-warning" hidden>El navegador no permite guardar anotaciones. Exporta tus preguntas antes de cerrar.</p><article class="view overview" id="inicio" data-view="inicio"><header class="page-head"><p class="eyebrow">CUN · Escuela de Ingeniería</p><h1>Estadística Descriptiva</h1><p class="subtitle">Notas de clase, actividades y repaso de las cinco sesiones.</p></header><div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div><div class="session-grid"><a class="session-card" href="#sesion-1"><span class="card-date">Sesión 1 · Fecha por confirmar</span><h3>Presentación del curso y fundamentos</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-2"><span class="card-date">Sesión 2 · Fecha por confirmar</span><h3>Variables y tablas de frecuencias sin agrupar</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-3"><span class="card-date">Sesión 3 · 2026-12-10</span><h3>Tablas agrupadas y gráficos</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-4"><span class="card-date">Sesión 4 · 2026-12-17</span><h3>Gráficos y medidas de tendencia central</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a>
+<a class="session-card" href="#sesion-5"><span class="card-date">Sesión 5 · 2026-12-24</span><h3>Medidas de posición: cuartiles, deciles y percentiles</h3><span class="card-link">Ver apuntes <span aria-hidden="true">↗</span></span></a></div><h3 id="inicio-b1" data-block="inicio-b1">Calendario de actividades y evaluaciones</h3>
+<div class="table-wrap"><table class="data-table" id="inicio-b2" data-block="inicio-b2"><thead><tr>
+<th scope="col">Actividad</th>
+<th scope="col">Fecha o periodo anunciado</th>
+<th scope="col">Peso</th>
+<th scope="col">Evidencia</th>
+</tr></thead><tbody>
+<tr id="inicio-b2-1" data-block="inicio-b2-1">
+<td>Quiz 1</td>
+<td>Semana 2; ampliación durante semana 3</td>
+<td>10 %</td>
+<td>S1 <a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=600" target="_blank" rel="noopener noreferrer" title="Ir a 00:10:00 en el video">00:10:00</a>; S3 <a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=423" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:03 en el video">00:07:03</a></td>
+</tr>
+<tr id="inicio-b2-2" data-block="inicio-b2-2">
+<td>Parcial 1</td>
+<td>Semana 3; <mark class="semantic semantic-alerta" title="Advertencia o duda">cierre exacto pendiente</mark></td>
+<td>20 %</td>
+<td>S3 <a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=405" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:45 en el video">00:06:45</a></td>
+</tr>
+<tr id="inicio-b2-3" data-block="inicio-b2-3">
+<td>Quiz 2</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">14–20 dic. 2026</mark></td>
+<td>Pendiente de confirmar</td>
+<td>S4 <a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=349" target="_blank" rel="noopener noreferrer" title="Ir a 00:05:49 en el video">00:05:49</a></td>
+</tr>
+<tr id="inicio-b2-4" data-block="inicio-b2-4">
+<td>Parcial 2</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">21–27 dic. 2026</mark></td>
+<td>Pendiente de confirmar</td>
+<td>S5 <a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=409" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:49 en el video">00:06:49</a></td>
+</tr>
+<tr id="inicio-b2-5" data-block="inicio-b2-5">
+<td>ACA final</td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">28 dic. 2026–3 ene. 2027</mark></td>
+<td><mark class="semantic semantic-actividad" title="Actividad o fecha">34 %</mark></td>
+<td>S5 <a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=459" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:39 en el video">00:07:39</a></td>
+</tr>
+<tr id="inicio-b2-6" data-block="inicio-b2-6">
+<td>Quiz/evaluación y autoevaluación final</td>
+<td>Consultar calendario de la ficha</td>
+<td>Pendiente de confirmar</td>
+<td>S1 <a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=624" target="_blank" rel="noopener noreferrer" title="Ir a 00:10:24 en el video">00:10:24</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=640" target="_blank" rel="noopener noreferrer" title="Ir a 00:10:40 en el video">00:10:40</a></td>
+</tr>
+</tbody></table></div>
+<p id="inicio-b3" data-block="inicio-b3">Restricciones anunciadas: evaluación docente 1 para quiz 1 y parcial 1; evaluación docente 2 para quiz 2. La evaluación docente 3 también se menciona como parte de las actividades. Consultar las fechas y horas de cierre de la ficha 26P05 en C Digital. Los plazos anteriores corresponden a lo anunciado en las grabaciones, sin verificación de prórrogas posteriores.</p>
+<h3 id="inicio-b4" data-block="inicio-b4">ACA — lista de trabajo</h3>
+<ul id="inicio-b5" data-block="inicio-b5">
+<li id="inicio-b5-1" data-block="inicio-b5-1">Conformar equipo de 2 a 4 miembros de la misma ficha 26P05.</li>
+<li id="inicio-b5-2" data-block="inicio-b5-2">Recolectar <mark class="semantic semantic-actividad" title="Actividad o fecha">al menos 50 observaciones propias</mark>.</li>
+<li id="inicio-b5-3" data-block="inicio-b5-3">Trabajar con <mark class="semantic semantic-actividad" title="Actividad o fecha">dos variables cualitativas y tres cuantitativas</mark>.</li>
+<li id="inicio-b5-4" data-block="inicio-b5-4">Adjuntar base de datos y método de recolección o formulario accesible.</li>
+<li id="inicio-b5-5" data-block="inicio-b5-5">Aplicar el análisis estadístico desarrollado en el curso.</li>
+<li id="inicio-b5-6" data-block="inicio-b5-6">Auditar tablas y cálculos con IA y anexar la evidencia de la revisión.</li>
+<li id="inicio-b5-7" data-block="inicio-b5-7">Redactar <mark class="semantic semantic-actividad" title="Actividad o fecha">cuatro conclusiones o recomendaciones</mark>, <mark class="semantic semantic-actividad" title="Actividad o fecha">dos a mano como mínimo</mark>, firmadas por los integrantes y anexadas como fotografía o escaneo.</li>
+<li id="inicio-b5-8" data-block="inicio-b5-8">Preparar PDF con normas APA y comprobar la rúbrica oficial.</li>
+<li id="inicio-b5-9" data-block="inicio-b5-9">Entregar según el calendario de la ficha, del 28 de diciembre al 3 de enero según el aviso de la sesión 5.</li>
+</ul>
+<p id="inicio-b6" data-block="inicio-b6">La entrega individual tiene <mark class="semantic semantic-alerta" title="Advertencia o duda">nota máxima de 4</mark> según la profesora. Los equipos de cinco o más tienen una <mark class="semantic semantic-alerta" title="Advertencia o duda">penalización anunciada de tres puntos</mark> que conviene confirmar en la rúbrica. Se mantiene la instrucción de equipos dentro de cada ficha tras el cambio de profesor (S3, <a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=5385" target="_blank" rel="noopener noreferrer" title="Ir a 01:29:45 en el video">01:29:45</a>). El reporte detallado del ACA está en <a href="#sesion-1">sesión 1</a>.</p>
+<h3 id="inicio-b7" data-block="inicio-b7">Mapa de estudio</h3>
+<ol id="inicio-b8" data-block="inicio-b8">
+<li id="inicio-b8-1" data-block="inicio-b8-1">Fundamentos: población, muestra, variables y escalas.</li>
+<li id="inicio-b8-2" data-block="inicio-b8-2">Organización: frecuencias absolutas, relativas, porcentuales y acumuladas.</li>
+<li id="inicio-b8-3" data-block="inicio-b8-3">Distribución: intervalos, rango, Sturges, amplitud y marca de clase.</li>
+<li id="inicio-b8-4" data-block="inicio-b8-4">Visualización: histogramas, barras, circular, polígono, ojiva y pictogramas.</li>
+<li id="inicio-b8-5" data-block="inicio-b8-5">Tendencia central: media, mediana y moda con datos individuales y tablas.</li>
+<li id="inicio-b8-6" data-block="inicio-b8-6">Posición: cuartiles, deciles, percentiles e interpolación.</li>
+</ol>
+<p id="inicio-b9" data-block="inicio-b9">Las notas conservan las citas temporales y señalan contradicciones o datos que no pueden recuperarse del audio. Las presentaciones y PDF de <code>descargas/</code> se reservan para una posterior fase de enriquecimiento.</p></article>
+<article class="view session" id="sesion-1" data-view="sesion-1" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 1 · Fecha por confirmar</p><h1>Presentación del curso y fundamentos</h1><p class="reading-meta">Grabación 01:42:59</p></header>
+<details class="recording" id="sesion-1-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
+<div class="video-slot"><div class="video-player">
+  <div class="player-controls"><span data-video-label>Video · Sesión 1</span><div>
+    <select data-video-size-control aria-label="Tamaño del video">
+      <option value="small">Compacto</option><option value="medium" selected>Mediano</option><option value="large">Grande</option>
+    </select>
+    <button type="button" data-video-minimize aria-label="Minimizar video">−</button>
+    <button type="button" data-video-return aria-label="Volver a la posición original del video">↑</button>
+    <button type="button" data-video-close aria-label="Cerrar video">×</button>
+  </div></div>
+  <a class="video-time-fallback" data-video-moment target="_blank" rel="noopener noreferrer" hidden> ↗ Abrir este momento en Drive</a>
+  <div class="video-frame"><iframe title="Grabación de la sesión 1" data-src="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div></div>
+<div class="source-links"><a data-video-external href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view" target="_blank" rel="noopener noreferrer">Abrir en Google Drive ↗</a></div></details>
+<button class="video-launch" type="button" hidden>▶ Ver video</button>
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-1">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-1-b1" data-block="sesion-1-b1">Resumen de la clase</h3>
+<p id="sesion-1-b2" data-block="sesion-1-b2">La profesora Marian Elena Hernández Chamorro presenta el curso, la plataforma, la evaluación y el ACA final. Después introduce el propósito de la estadística, las variables, las escalas de medición y ejemplos de aplicación en ingeniería.</p>
+<h3 id="sesion-1-b3" data-block="sesion-1-b3">Actividades y avisos</h3>
+<ul id="sesion-1-b4" data-block="sesion-1-b4">
+<li id="sesion-1-b4-1" data-block="sesion-1-b4-1">Horario habitual: <mark class="semantic semantic-actividad" title="Actividad o fecha">jueves de 8 a 9:30 de la noche</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=464" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:44 en el video">00:07:44</a>).</li>
+<li id="sesion-1-b4-2" data-block="sesion-1-b4-2">Consultar C Digital, las reglas de participación, el acuerdo pedagógico, las normas APA y los recursos de lectura y video (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=708" target="_blank" rel="noopener noreferrer" title="Ir a 00:11:48 en el video">00:11:48</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1068" target="_blank" rel="noopener noreferrer" title="Ir a 00:17:48 en el video">00:17:48</a>).</li>
+<li id="sesion-1-b4-3" data-block="sesion-1-b4-3"><mark class="semantic semantic-actividad" title="Actividad o fecha">Primer corte: 30 %</mark>. Se menciona quiz de 10 % y una actividad de 20 %; la identificación verbal de esta segunda actividad es confusa (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=592" target="_blank" rel="noopener noreferrer" title="Ir a 00:09:52 en el video">00:09:52</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=616" target="_blank" rel="noopener noreferrer" title="Ir a 00:10:16 en el video">00:10:16</a>). La sesión 3 confirma que el parcial 1 vale 20 %.</li>
+<li id="sesion-1-b4-4" data-block="sesion-1-b4-4">Evaluación docente 1 como requisito para quiz 1 y parcial 1; evaluación docente 2 para quiz 2 (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=948" target="_blank" rel="noopener noreferrer" title="Ir a 00:15:48 en el video">00:15:48</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1068" target="_blank" rel="noopener noreferrer" title="Ir a 00:17:48 en el video">00:17:48</a>). Revisar las restricciones vigentes en la plataforma. También se menciona evaluación docente 3 (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1068" target="_blank" rel="noopener noreferrer" title="Ir a 00:17:48 en el video">00:17:48</a>).</li>
+<li id="sesion-1-b4-5" data-block="sesion-1-b4-5">ACA final: consultar la guía y la rúbrica en C Digital (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1124" target="_blank" rel="noopener noreferrer" title="Ir a 00:18:44 en el video">00:18:44</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1660" target="_blank" rel="noopener noreferrer" title="Ir a 00:27:40 en el video">00:27:40</a>). El grupo 26P05 debe respetar su calendario particular de actividades finales.</li>
+</ul>
+<h4 id="sesion-1-b5" data-block="sesion-1-b5">ACA final — instrucciones de la profesora (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1164" target="_blank" rel="noopener noreferrer" title="Ir a 00:19:24 en el video">00:19:24</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1660" target="_blank" rel="noopener noreferrer" title="Ir a 00:27:40 en el video">00:27:40</a>; <a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=5776" target="_blank" rel="noopener noreferrer" title="Ir a 01:36:16 en el video">01:36:16</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=6040" target="_blank" rel="noopener noreferrer" title="Ir a 01:40:40 en el video">01:40:40</a>)</h4>
+<ul id="sesion-1-b6" data-block="sesion-1-b6">
+<li id="sesion-1-b6-1" data-block="sesion-1-b6-1">Recoger datos propios mediante encuesta, formulario o datos del entorno laboral, con una muestra de <mark class="semantic semantic-actividad" title="Actividad o fecha">al menos 50 observaciones</mark>.</li>
+<li id="sesion-1-b6-2" data-block="sesion-1-b6-2">Incluir <mark class="semantic semantic-actividad" title="Actividad o fecha">dos variables cualitativas y tres cuantitativas</mark>.</li>
+<li id="sesion-1-b6-3" data-block="sesion-1-b6-3">Adjuntar la base de datos y evidencia de su obtención, por ejemplo el formulario o su enlace accesible. Si el método está documentado, la profesora indica que pueden omitirse las fotografías de la recolección.</li>
+<li id="sesion-1-b6-4" data-block="sesion-1-b6-4">Aplicar las herramientas estadísticas vistas en clase.</li>
+<li id="sesion-1-b6-5" data-block="sesion-1-b6-5">Auditar los cálculos y tablas con IA y anexar evidencia de la revisión.</li>
+<li id="sesion-1-b6-6" data-block="sesion-1-b6-6">Elaborar <mark class="semantic semantic-actividad" title="Actividad o fecha">cuatro conclusiones o recomendaciones</mark> del equipo, con al menos <mark class="semantic semantic-actividad" title="Actividad o fecha">dos manuscritas</mark>, firmadas por los integrantes y anexadas como foto o escaneo. Se acepta reunir las firmas escaneadas de integrantes remotos.</li>
+<li id="sesion-1-b6-7" data-block="sesion-1-b6-7">Presentar el trabajo en <mark class="semantic semantic-actividad" title="Actividad o fecha">PDF con normas APA</mark> y seguir la rúbrica.</li>
+<li id="sesion-1-b6-8" data-block="sesion-1-b6-8">Formar <mark class="semantic semantic-actividad" title="Actividad o fecha">equipos de 2 a 4 estudiantes</mark> de la misma ficha (nota máxima posible 5). <mark class="semantic semantic-alerta" title="Advertencia o duda">Individual: máximo 4</mark>. Para equipos de 5 o más se menciona una penalización de tres puntos; verificar el criterio en la rúbrica.</li>
+</ul>
+<h3 id="sesion-1-b7" data-block="sesion-1-b7">Notas Cornell</h3>
+<h4 id="sesion-1-b8" data-block="sesion-1-b8">1. Estadística aplicada a ingeniería (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=1896" target="_blank" rel="noopener noreferrer" title="Ir a 00:31:36 en el video">00:31:36</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=2500" target="_blank" rel="noopener noreferrer" title="Ir a 00:41:40 en el video">00:41:40</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b9" data-block="sesion-1-b9"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b9-1" data-block="sesion-1-b9-1">
+<th scope="row">¿Qué permite la estadística descriptiva?</th>
+<td>Recopilar, ordenar, analizar e interpretar datos para resolver problemas, optimizar procesos y controlar calidad.</td>
+</tr>
+<tr id="sesion-1-b9-2" data-block="sesion-1-b9-2">
+<th scope="row">¿Qué es la población?</th>
+<td>El <mark class="semantic semantic-concepto" title="Concepto clave">conjunto completo de elementos</mark> que comparten la característica de interés (N).</td>
+</tr>
+<tr id="sesion-1-b9-3" data-block="sesion-1-b9-3">
+<th scope="row">¿Qué es una muestra?</th>
+<td>Un <mark class="semantic semantic-concepto" title="Concepto clave">subconjunto de la población</mark> (n) que permite estudiar el fenómeno con menos recursos.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b10" data-block="sesion-1-b10"><strong>Síntesis:</strong> la definición del universo y del subconjunto observado delimita el alcance de un estudio.</p>
+<h4 id="sesion-1-b11" data-block="sesion-1-b11">2. Variables y tipos de datos (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=2500" target="_blank" rel="noopener noreferrer" title="Ir a 00:41:40 en el video">00:41:40</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=3720" target="_blank" rel="noopener noreferrer" title="Ir a 01:02:00 en el video">01:02:00</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b12" data-block="sesion-1-b12"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b12-1" data-block="sesion-1-b12-1">
+<th scope="row">¿Qué identifica una variable?</th>
+<td>La <mark class="semantic semantic-concepto" title="Concepto clave">propiedad que se puede observar, medir o clasificar</mark>. El dato es su observación concreta.</td>
+</tr>
+<tr id="sesion-1-b12-2" data-block="sesion-1-b12-2">
+<th scope="row">¿Cómo distingues nominal y ordinal?</th>
+<td>Las <mark class="semantic semantic-concepto" title="Concepto clave">categorías nominales</mark> carecen de orden; las <mark class="semantic semantic-concepto" title="Concepto clave">ordinales tienen una jerarquía</mark>.</td>
+</tr>
+<tr id="sesion-1-b12-3" data-block="sesion-1-b12-3">
+<th scope="row">¿Cómo distingues discreta y continua?</th>
+<td>El <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">número de piezas defectuosas</mark> surge de un conteo; una <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">longitud surge de una medición</mark>.</td>
+</tr>
+<tr id="sesion-1-b12-4" data-block="sesion-1-b12-4">
+<th scope="row">¿Qué diferencia los datos agrupados de los no agrupados?</th>
+<td>Los no agrupados conservan observaciones individuales. Los agrupados condensan valores en clases o intervalos.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b13" data-block="sesion-1-b13"><strong>Síntesis:</strong> la naturaleza de la variable orienta el modo de organizar y estudiar sus observaciones.</p>
+<h4 id="sesion-1-b14" data-block="sesion-1-b14">3. Escalas de medición (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=3820" target="_blank" rel="noopener noreferrer" title="Ir a 01:03:40 en el video">01:03:40</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=4672" target="_blank" rel="noopener noreferrer" title="Ir a 01:17:52 en el video">01:17:52</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b15" data-block="sesion-1-b15"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b15-1" data-block="sesion-1-b15-1">
+<th scope="row">¿Para qué sirve la escala nominal?</th>
+<td>Clasifica categorías, como tipos de material.</td>
+</tr>
+<tr id="sesion-1-b15-2" data-block="sesion-1-b15-2">
+<th scope="row">¿Qué añade la escala ordinal?</th>
+<td>Un orden jerárquico, como malo, regular, bueno y excelente.</td>
+</tr>
+<tr id="sesion-1-b15-3" data-block="sesion-1-b15-3">
+<th scope="row">¿Qué caracteriza el intervalo?</th>
+<td>Diferencias comparables y un cero que no implica ausencia de la magnitud, como Celsius.</td>
+</tr>
+<tr id="sesion-1-b15-4" data-block="sesion-1-b15-4">
+<th scope="row">¿Qué caracteriza la razón?</th>
+<td>Un <mark class="semantic semantic-concepto" title="Concepto clave">cero absoluto</mark> y posibilidad de interpretar cocientes, como conteos o longitudes.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b16" data-block="sesion-1-b16"><strong>Síntesis:</strong> la escala ayuda a determinar qué operaciones e interpretaciones son apropiadas. La explicación oral sobre la razón como escala que engloba a las demás <mark class="semantic semantic-alerta" title="Advertencia o duda">requiere aclaración antes de generalizarla</mark>.</p>
+<h4 id="sesion-1-b17" data-block="sesion-1-b17">4. Aplicación e interpretación (<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=4672" target="_blank" rel="noopener noreferrer" title="Ir a 01:17:52 en el video">01:17:52</a>–<a class="timestamp" href="https://drive.google.com/file/d/1FEr_j-_6sG1aL4BJbRrfgh6WkJTKl_pL/view?t=5768" target="_blank" rel="noopener noreferrer" title="Ir a 01:36:08 en el video">01:36:08</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-1-b18" data-block="sesion-1-b18"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-1-b18-1" data-block="sesion-1-b18-1">
+<th scope="row">¿Qué puede observar un técnico de fibra óptica?</th>
+<td><mark class="semantic semantic-ejemplo" title="Ejemplo práctico">Tipo de falla, número de quejas y nodo asociado</mark>; los datos permiten identificar patrones del servicio.</td>
+</tr>
+<tr id="sesion-1-b18-2" data-block="sesion-1-b18-2">
+<th scope="row">¿Qué distingue parámetro y estadístico?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Un parámetro describe la población</mark>; <mark class="semantic semantic-concepto" title="Concepto clave">un estadístico se calcula con una muestra</mark>.</td>
+</tr>
+<tr id="sesion-1-b18-3" data-block="sesion-1-b18-3">
+<th scope="row">¿Cómo se relacionan descriptiva e inferencial?</th>
+<td>Describir tiempos mediante un promedio es distinto de proyectar resultados con incertidumbre hacia un conjunto más amplio.</td>
+</tr>
+<tr id="sesion-1-b18-4" data-block="sesion-1-b18-4">
+<th scope="row">¿Qué escala corresponde al sistema operativo?</th>
+<td>Nominal; las categorías carecen de jerarquía. La satisfacción ordenada es ordinal.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-1-b19" data-block="sesion-1-b19"><strong>Síntesis:</strong> clasificar correctamente las observaciones permite elegir cómo resumirlas y evita conclusiones que excedan los datos estudiados.</p>
+<h3 id="sesion-1-b20" data-block="sesion-1-b20">Dudas pendientes</h3>
+<ul id="sesion-1-b21" data-block="sesion-1-b21">
+<li id="sesion-1-b21-1" data-block="sesion-1-b21-1">Confirmar las fechas exactas de los primeros cortes y la fecha de esta clase.</li>
+<li id="sesion-1-b21-2" data-block="sesion-1-b21-2">Confirmar el criterio de penalización de equipos de cinco o más en la rúbrica.</li>
+<li id="sesion-1-b21-3" data-block="sesion-1-b21-3">Verificar cómo se aplican las escalas a cada variable del ACA.</li>
+</ul></div>
+<section class="ask-box" id="sesion-1-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-1"><label class="sr-only" for="ask-sesion-1">Pregunta</label><input id="ask-sesion-1" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-1"></ul></section>
+</article>
+<article class="view session" id="sesion-2" data-view="sesion-2" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 2 · Fecha por confirmar</p><h1>Variables y tablas de frecuencias sin agrupar</h1><p class="reading-meta">Grabación 01:32:54</p></header>
+<details class="recording" id="sesion-2-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
+<div class="video-slot"><div class="video-player">
+  <div class="player-controls"><span data-video-label>Video · Sesión 2</span><div>
+    <select data-video-size-control aria-label="Tamaño del video">
+      <option value="small">Compacto</option><option value="medium" selected>Mediano</option><option value="large">Grande</option>
+    </select>
+    <button type="button" data-video-minimize aria-label="Minimizar video">−</button>
+    <button type="button" data-video-return aria-label="Volver a la posición original del video">↑</button>
+    <button type="button" data-video-close aria-label="Cerrar video">×</button>
+  </div></div>
+  <a class="video-time-fallback" data-video-moment target="_blank" rel="noopener noreferrer" hidden> ↗ Abrir este momento en Drive</a>
+  <div class="video-frame"><iframe title="Grabación de la sesión 2" data-src="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div></div>
+<div class="source-links"><a data-video-external href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view" target="_blank" rel="noopener noreferrer">Abrir en Google Drive ↗</a></div></details>
+<button class="video-launch" type="button" hidden>▶ Ver video</button>
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-2">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-2-b1" data-block="sesion-2-b1">Resumen de la clase</h3>
+<p id="sesion-2-b2" data-block="sesion-2-b2">Se repasan los elementos de un estudio estadístico y los tipos de variable. La profesora explica cómo resumir datos mediante frecuencias y demuestra el cálculo de una tabla en Excel utilizando 25 jornadas de ventas.</p>
+<h3 id="sesion-2-b3" data-block="sesion-2-b3">Actividades y avisos</h3>
+<ul id="sesion-2-b4" data-block="sesion-2-b4">
+<li id="sesion-2-b4-1" data-block="sesion-2-b4-1">La profesora anuncia que <mark class="semantic semantic-actividad" title="Actividad o fecha">subirá el Excel de la demostración</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=4247" target="_blank" rel="noopener noreferrer" title="Ir a 01:10:47 en el video">01:10:47</a>).</li>
+<li id="sesion-2-b4-2" data-block="sesion-2-b4-2">Próxima clase: datos agrupados y representación visual, <mark class="semantic semantic-actividad" title="Actividad o fecha">jueves de 8 a 9:30</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=5481" target="_blank" rel="noopener noreferrer" title="Ir a 01:31:21 en el video">01:31:21</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=5574" target="_blank" rel="noopener noreferrer" title="Ir a 01:32:54 en el video">01:32:54</a>). No se confirma una fecha absoluta de entrega.</li>
+</ul>
+<h3 id="sesion-2-b5" data-block="sesion-2-b5">Notas Cornell</h3>
+<h4 id="sesion-2-b6" data-block="sesion-2-b6">1. Fundamentos y muestreo (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=120" target="_blank" rel="noopener noreferrer" title="Ir a 00:02 en el video">00:02</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=1440" target="_blank" rel="noopener noreferrer" title="Ir a 00:24 en el video">00:24</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b7" data-block="sesion-2-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b7-1" data-block="sesion-2-b7-1">
+<th scope="row">¿Qué aporta la estadística descriptiva?</th>
+<td>Transforma datos dispersos en información organizada para interpretar procesos y tomar decisiones.</td>
+</tr>
+<tr id="sesion-2-b7-2" data-block="sesion-2-b7-2">
+<th scope="row">¿Población o muestra?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Población N</mark>: conjunto completo; <mark class="semantic semantic-concepto" title="Concepto clave">muestra n</mark>: subconjunto observado, como <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">50 tornillos de una producción</mark>.</td>
+</tr>
+<tr id="sesion-2-b7-3" data-block="sesion-2-b7-3">
+<th scope="row">¿Variable o dato?</th>
+<td>La temperatura es una variable; <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">95,5 °C</mark> es una <mark class="semantic semantic-concepto" title="Concepto clave">observación específica</mark>.</td>
+</tr>
+<tr id="sesion-2-b7-4" data-block="sesion-2-b7-4">
+<th scope="row">¿Cómo evaluar la representatividad?</th>
+<td>Elegir un método de selección definido. Se menciona 95 % de confianza, pero <mark class="semantic semantic-alerta" title="Advertencia o duda">no se calcula el tamaño necesario</mark>.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b8" data-block="sesion-2-b8"><strong>Síntesis:</strong> determinar qué se estudia, qué se observa y cómo se selecciona la muestra es el punto de partida del análisis.</p>
+<h4 id="sesion-2-b9" data-block="sesion-2-b9">2. Tipos de variables y organización (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=1500" target="_blank" rel="noopener noreferrer" title="Ir a 00:25 en el video">00:25</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=2700" target="_blank" rel="noopener noreferrer" title="Ir a 00:45 en el video">00:45</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b10" data-block="sesion-2-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b10-1" data-block="sesion-2-b10-1">
+<th scope="row">¿Nominal u ordinal?</th>
+<td>Material o color son nominales; niveles de seguridad ordenados son ordinales.</td>
+</tr>
+<tr id="sesion-2-b10-2" data-block="sesion-2-b10-2">
+<th scope="row">¿Discreta o continua?</th>
+<td>Los defectos se cuentan; longitudes y temperaturas se miden.</td>
+</tr>
+<tr id="sesion-2-b10-3" data-block="sesion-2-b10-3">
+<th scope="row">¿Qué diferencia un dato agrupado de uno no agrupado?</th>
+<td>Conservar valores individuales frente a resumirlos por intervalos. La docente usa 30 observaciones como orientación de clase.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b11" data-block="sesion-2-b11"><strong>Síntesis:</strong> la naturaleza de las observaciones y su volumen orientan la organización de la información.</p>
+<h4 id="sesion-2-b12" data-block="sesion-2-b12">3. Frecuencias y controles (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=2700" target="_blank" rel="noopener noreferrer" title="Ir a 00:45 en el video">00:45</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=3420" target="_blank" rel="noopener noreferrer" title="Ir a 00:57 en el video">00:57</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b13" data-block="sesion-2-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b13-1" data-block="sesion-2-b13-1">
+<th scope="row">¿Qué mide fᵢ?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Frecuencia absoluta</mark>: número de veces que aparece el valor o categoría.</td>
+</tr>
+<tr id="sesion-2-b13-2" data-block="sesion-2-b13-2">
+<th scope="row">¿Qué mide hᵢ?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Frecuencia relativa</mark>: <mark class="semantic semantic-formula" title="Fórmula">fᵢ/n</mark>, donde n es el total de observaciones.</td>
+</tr>
+<tr id="sesion-2-b13-3" data-block="sesion-2-b13-3">
+<th scope="row">¿Cómo convertir una proporción a porcentaje?</th>
+<td>Multiplicar hᵢ por <mark class="semantic semantic-formula" title="Fórmula">100.</mark></td>
+</tr>
+<tr id="sesion-2-b13-4" data-block="sesion-2-b13-4">
+<th scope="row">¿Cómo se acumulan las frecuencias?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">Fᵢ = Fᵢ₋₁ + fᵢ</mark>; <mark class="semantic semantic-formula" title="Fórmula">Hᵢ = Hᵢ₋₁ + hᵢ</mark>.</td>
+</tr>
+<tr id="sesion-2-b13-5" data-block="sesion-2-b13-5">
+<th scope="row">¿Cómo validar la tabla?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">Suma de fᵢ = n</mark>; de hᵢ = 1; de porcentajes = 100 %. Los acumulados finales deben ser n y 1. Puede haber pequeños redondeos.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b14" data-block="sesion-2-b14"><strong>Síntesis:</strong> los conteos, proporciones y sumas progresivas muestran la participación de cada valor en el conjunto.</p>
+<h4 id="sesion-2-b15" data-block="sesion-2-b15">4. Demostración en Excel (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=3420" target="_blank" rel="noopener noreferrer" title="Ir a 00:57 en el video">00:57</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=5520" target="_blank" rel="noopener noreferrer" title="Ir a 01:32 en el video">01:32</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-2-b16" data-block="sesion-2-b16"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-2-b16-1" data-block="sesion-2-b16-1">
+<th scope="row">¿Qué ejemplo se planteó primero?</th>
+<td>20 motores, clasificados como buenos o defectuosos. Se sustituye por otro ejemplo con más valores.</td>
+</tr>
+<tr id="sesion-2-b16-2" data-block="sesion-2-b16-2">
+<th scope="row">¿Qué ejemplo se desarrolla después?</th>
+<td><mark class="semantic semantic-ejemplo" title="Ejemplo práctico">25 jornadas laborales</mark> de una cadena de tiendas, registrando unidades vendidas.</td>
+</tr>
+<tr id="sesion-2-b16-3" data-block="sesion-2-b16-3">
+<th scope="row">¿Cómo se empieza una tabla?</th>
+<td>Ordenar datos y listar cada valor distinto una vez.</td>
+</tr>
+<tr id="sesion-2-b16-4" data-block="sesion-2-b16-4">
+<th scope="row">¿Cómo se cuenta un valor?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula"><code>=CONTAR.SI($A$17:$Y$17;E22)</code></mark>; fijar el rango y dejar cambiar el criterio.</td>
+</tr>
+<tr id="sesion-2-b16-5" data-block="sesion-2-b16-5">
+<th scope="row">¿Qué significa una aparición de 11 en 25 jornadas?</th>
+<td>f = 1; <mark class="semantic semantic-formula" title="Fórmula">h = 1/25 = 0,04</mark>; <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">porcentaje = 4 %</mark>.</td>
+</tr>
+<tr id="sesion-2-b16-6" data-block="sesion-2-b16-6">
+<th scope="row">¿Cómo completar la tabla?</th>
+<td>Sumar conteos, dividir por el total fijo, aplicar formato porcentual y sumar progresivamente las frecuencias.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-2-b17" data-block="sesion-2-b17"><strong>Síntesis:</strong> Excel facilita repetir operaciones, pero se debe revisar que las referencias y los totales sean correctos.</p>
+<h3 id="sesion-2-b18" data-block="sesion-2-b18">Dudas pendientes</h3>
+<ul id="sesion-2-b19" data-block="sesion-2-b19">
+<li id="sesion-2-b19-1" data-block="sesion-2-b19-1">Diferenciar nivel de confianza y tamaño de muestra; la clase no da el método.</li>
+<li id="sesion-2-b19-2" data-block="sesion-2-b19-2">La discusión sobre decimales y el límite de 30 puede inducir generalizaciones incorrectas. Verificar con el material oficial posteriormente.</li>
+<li id="sesion-2-b19-3" data-block="sesion-2-b19-3">En el ejemplo de motores se menciona escala de razón pese a que el estado del motor se identifica como nominal (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=3558" target="_blank" rel="noopener noreferrer" title="Ir a 00:59:18 en el video">00:59:18</a>–<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=3667" target="_blank" rel="noopener noreferrer" title="Ir a 01:01:07 en el video">01:01:07</a>).</li>
+<li id="sesion-2-b19-4" data-block="sesion-2-b19-4">La explicación oral de qué celda fijar al calcular hᵢ <mark class="semantic semantic-alerta" title="Advertencia o duda">es contradictoria</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1siDKVZf3I5ZB4VAeYYzCdcJkJMtV9GqM/view?t=4741" target="_blank" rel="noopener noreferrer" title="Ir a 01:19:01 en el video">01:19:01</a>). En el procedimiento mostrado se divide por el total constante 25.</li>
+<li id="sesion-2-b19-5" data-block="sesion-2-b19-5">La lista íntegra de las 25 jornadas no queda recuperable con precisión desde la transcripción; no se reconstruye la tabla completa.</li>
+</ul></div>
+<section class="ask-box" id="sesion-2-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-2"><label class="sr-only" for="ask-sesion-2">Pregunta</label><input id="ask-sesion-2" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-2"></ul></section>
+</article>
+<article class="view session" id="sesion-3" data-view="sesion-3" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 3 · 2026-12-10</p><h1>Tablas agrupadas y gráficos</h1><p class="reading-meta">Grabación 01:30:16</p></header>
+<details class="recording" id="sesion-3-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
+<div class="video-slot"><div class="video-player">
+  <div class="player-controls"><span data-video-label>Video · Sesión 3</span><div>
+    <select data-video-size-control aria-label="Tamaño del video">
+      <option value="small">Compacto</option><option value="medium" selected>Mediano</option><option value="large">Grande</option>
+    </select>
+    <button type="button" data-video-minimize aria-label="Minimizar video">−</button>
+    <button type="button" data-video-return aria-label="Volver a la posición original del video">↑</button>
+    <button type="button" data-video-close aria-label="Cerrar video">×</button>
+  </div></div>
+  <a class="video-time-fallback" data-video-moment target="_blank" rel="noopener noreferrer" hidden> ↗ Abrir este momento en Drive</a>
+  <div class="video-frame"><iframe title="Grabación de la sesión 3" data-src="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div></div>
+<div class="source-links"><a data-video-external href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view" target="_blank" rel="noopener noreferrer">Abrir en Google Drive ↗</a></div></details>
+<button class="video-launch" type="button" hidden>▶ Ver video</button>
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-3">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-3-b1" data-block="sesion-3-b1">Resumen de la clase</h3>
+<p id="sesion-3-b2" data-block="sesion-3-b2">El profesor que reemplaza a Marian mantiene las directrices del curso. Repasa las frecuencias, enseña intervalos y la regla de Sturges, practica su uso en Excel e introduce histogramas y diagramas circulares.</p>
+<h3 id="sesion-3-b3" data-block="sesion-3-b3">Actividades y avisos</h3>
+<ul id="sesion-3-b4" data-block="sesion-3-b4">
+<li id="sesion-3-b4-1" data-block="sesion-3-b4-1"><mark class="semantic semantic-actividad" title="Actividad o fecha">Parcial 1 de la semana 3: 20 %</mark>. Realizarlo durante esa semana; también se amplió la oportunidad de presentar el <mark class="semantic semantic-actividad" title="Actividad o fecha">quiz 1 pendiente</mark> (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=405" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:45 en el video">00:06:45</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=439" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:19 en el video">00:07:19</a>). No se escucha una fecha de cierre exacta.</li>
+<li id="sesion-3-b4-2" data-block="sesion-3-b4-2">El <mark class="semantic semantic-actividad" title="Actividad o fecha">ACA está en la semana 6</mark>; se mantienen los mismos equipos y condiciones definidos por la profesora (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=445" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:25 en el video">00:07:25</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=479" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:59 en el video">00:07:59</a>; <a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=5385" target="_blank" rel="noopener noreferrer" title="Ir a 01:29:45 en el video">01:29:45</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=5416" target="_blank" rel="noopener noreferrer" title="Ir a 01:30:16 en el video">01:30:16</a>).</li>
+<li id="sesion-3-b4-3" data-block="sesion-3-b4-3">Se mantiene el horario y cambia el enlace de acceso a las clases; se conservarán las grabaciones en la plataforma (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=379" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:19 en el video">00:06:19</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=397" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:37 en el video">00:06:37</a>).</li>
+</ul>
+<h3 id="sesion-3-b5" data-block="sesion-3-b5">Notas Cornell</h3>
+<h4 id="sesion-3-b6" data-block="sesion-3-b6">1. Repaso de frecuencias (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=480" target="_blank" rel="noopener noreferrer" title="Ir a 00:08 en el video">00:08</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=1320" target="_blank" rel="noopener noreferrer" title="Ir a 00:22 en el video">00:22</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b7" data-block="sesion-3-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b7-1" data-block="sesion-3-b7-1">
+<th scope="row">¿Qué diferencia una tabla agrupada?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Emplea intervalos</mark>; su frecuencia indica cuántas observaciones pertenecen a cada clase, sin conocer necesariamente los valores originales.</td>
+</tr>
+<tr id="sesion-3-b7-2" data-block="sesion-3-b7-2">
+<th scope="row">¿Qué significa [0, 50)?</th>
+<td>Incluye 0 y excluye 50. Evita contabilizar el mismo límite en dos clases.</td>
+</tr>
+<tr id="sesion-3-b7-3" data-block="sesion-3-b7-3">
+<th scope="row">¿Cómo se obtienen hᵢ y Hᵢ?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">hᵢ = fᵢ/n</mark>; Hᵢ es la suma progresiva de las proporciones.</td>
+</tr>
+<tr id="sesion-3-b7-4" data-block="sesion-3-b7-4">
+<th scope="row">¿Qué significa una frecuencia de 10 en un intervalo de gasto?</th>
+<td>Diez familias tienen un gasto dentro del intervalo, sin conocer el gasto exacto de cada familia.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b8" data-block="sesion-3-b8"><strong>Síntesis:</strong> los intervalos condensan los datos y permiten analizar la distribución, aunque se pierda el detalle individual.</p>
+<h4 id="sesion-3-b9" data-block="sesion-3-b9">2. Construcción de intervalos (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=1320" target="_blank" rel="noopener noreferrer" title="Ir a 00:22 en el video">00:22</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=2160" target="_blank" rel="noopener noreferrer" title="Ir a 00:36 en el video">00:36</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b10" data-block="sesion-3-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b10-1" data-block="sesion-3-b10-1">
+<th scope="row">¿Cuántos intervalos construir?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Regla de Sturges</mark>: <mark class="semantic semantic-formula" title="Fórmula">k = 1 + 3,32 log₁₀(n)</mark>. En la práctica se elige una cantidad entera.</td>
+</tr>
+<tr id="sesion-3-b10-2" data-block="sesion-3-b10-2">
+<th scope="row">¿Qué es el rango?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">R = máximo − mínimo</mark>.</td>
+</tr>
+<tr id="sesion-3-b10-3" data-block="sesion-3-b10-3">
+<th scope="row">¿Cómo obtener la amplitud?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">A = R/k</mark>.</td>
+</tr>
+<tr id="sesion-3-b10-4" data-block="sesion-3-b10-4">
+<th scope="row">¿Cómo formar los límites?</th>
+<td>Partir del mínimo y sumar la amplitud sucesivamente, cuidando la inclusión del máximo.</td>
+</tr>
+<tr id="sesion-3-b10-5" data-block="sesion-3-b10-5">
+<th scope="row">¿Qué ejemplo se calcula?</th>
+<td>Rango 32,5 y cinco intervalos: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">amplitud 32,5/5 = 6,5</mark>.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b11" data-block="sesion-3-b11"><strong>Síntesis:</strong> el rango y el número de clases determinan la amplitud; los intervalos deben abarcar todas las observaciones sin duplicarlas.</p>
+<h4 id="sesion-3-b12" data-block="sesion-3-b12">3. Práctica en Excel (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=2220" target="_blank" rel="noopener noreferrer" title="Ir a 00:37 en el video">00:37</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=3960" target="_blank" rel="noopener noreferrer" title="Ir a 01:06 en el video">01:06</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b13" data-block="sesion-3-b13"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b13-1" data-block="sesion-3-b13-1">
+<th scope="row">¿Qué datos se practican?</th>
+<td>Tiempo empleado por operarios para ensamblar una unidad de producto.</td>
+</tr>
+<tr id="sesion-3-b13-2" data-block="sesion-3-b13-2">
+<th scope="row">¿Qué aporta separar límites en dos celdas?</th>
+<td>Permite sumar, calcular marcas de clase y copiar fórmulas.</td>
+</tr>
+<tr id="sesion-3-b13-3" data-block="sesion-3-b13-3">
+<th scope="row">¿Cómo contar un intervalo?</th>
+<td>Comprobar qué registros están dentro de sus límites, respetando el <mark class="semantic semantic-alerta" title="Advertencia o duda">extremo excluido</mark>. El profesor muestra conteos y selección de datos ordenados.</td>
+</tr>
+<tr id="sesion-3-b13-4" data-block="sesion-3-b13-4">
+<th scope="row">¿Cómo comprobar las frecuencias?</th>
+<td>La suma debe coincidir con el número de observaciones (<mark class="semantic semantic-ejemplo" title="Ejemplo práctico">36 en uno de los ejercicios</mark>).</td>
+</tr>
+<tr id="sesion-3-b13-5" data-block="sesion-3-b13-5">
+<th scope="row">¿Por qué fijar el denominador?</th>
+<td>Al copiar la fórmula, el total debe seguir siendo el mismo. Ejemplo: <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">5/36 ≈ 0,14</mark>.</td>
+</tr>
+<tr id="sesion-3-b13-6" data-block="sesion-3-b13-6">
+<th scope="row">¿Qué precaución tomar al introducir decimales?</th>
+<td>Excel puede <mark class="semantic semantic-alerta" title="Advertencia o duda">interpretar punto y coma decimal de otra manera</mark>, según su configuración.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b14" data-block="sesion-3-b14"><strong>Síntesis:</strong> Excel ayuda con cálculos y conteos, pero el estudiante debe construir intervalos correctos y verificar sus totales.</p>
+<h4 id="sesion-3-b15" data-block="sesion-3-b15">4. Representación gráfica (<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=3960" target="_blank" rel="noopener noreferrer" title="Ir a 01:06 en el video">01:06</a>–<a class="timestamp" href="https://drive.google.com/file/d/19F0nlXSJEmA1tPvMb6t-sGS8UJMglDAl/view?t=5340" target="_blank" rel="noopener noreferrer" title="Ir a 01:29 en el video">01:29</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-3-b16" data-block="sesion-3-b16"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-3-b16-1" data-block="sesion-3-b16-1">
+<th scope="row">¿Qué gráfica se propone para intervalos?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Histograma</mark>, con <mark class="semantic semantic-concepto" title="Concepto clave">barras contiguas</mark>.</td>
+</tr>
+<tr id="sesion-3-b16-2" data-block="sesion-3-b16-2">
+<th scope="row">¿Qué diferencia un histograma de las barras?</th>
+<td>En el histograma las clases representan intervalos y las barras se tocan.</td>
+</tr>
+<tr id="sesion-3-b16-3" data-block="sesion-3-b16-3">
+<th scope="row">¿Cómo adaptar el gráfico de columnas en Excel?</th>
+<td>Ajustar el ancho del espacio entre barras a cero, comprobar los intervalos y etiquetas.</td>
+</tr>
+<tr id="sesion-3-b16-4" data-block="sesion-3-b16-4">
+<th scope="row">¿Qué es la <mark class="semantic semantic-concepto" title="Concepto clave">marca de clase</mark>?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Punto medio del intervalo</mark>: <mark class="semantic semantic-formula" title="Fórmula">(límite inferior + límite superior)/2</mark>.</td>
+</tr>
+<tr id="sesion-3-b16-5" data-block="sesion-3-b16-5">
+<th scope="row">¿Qué representa un diagrama circular?</th>
+<td>Participaciones del total por categoría; usar porcentajes.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-3-b17" data-block="sesion-3-b17"><strong>Síntesis:</strong> la elección del gráfico depende de la forma de los datos y de la información que se quiere mostrar, incluso si Excel permite otras opciones.</p>
+<h3 id="sesion-3-b18" data-block="sesion-3-b18">Dudas pendientes</h3>
+<ul id="sesion-3-b19" data-block="sesion-3-b19">
+<li id="sesion-3-b19-1" data-block="sesion-3-b19-1">Verificar en los documentos oficiales las convenciones de redondeo de Sturges y del último intervalo.</li>
+<li id="sesion-3-b19-2" data-block="sesion-3-b19-2">El audio no conserva todas las listas y tablas mostradas; no se completan frecuencias que no se pueden verificar.</li>
+<li id="sesion-3-b19-3" data-block="sesion-3-b19-3">El profesor deja otros gráficos para continuar en la sesión siguiente.</li>
+</ul></div>
+<section class="ask-box" id="sesion-3-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-3"><label class="sr-only" for="ask-sesion-3">Pregunta</label><input id="ask-sesion-3" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-3"></ul></section>
+</article>
+<article class="view session" id="sesion-4" data-view="sesion-4" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 4 · 2026-12-17</p><h1>Gráficos y medidas de tendencia central</h1><p class="reading-meta">Grabación 01:31:56</p></header>
+<details class="recording" id="sesion-4-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
+<div class="video-slot"><div class="video-player">
+  <div class="player-controls"><span data-video-label>Video · Sesión 4</span><div>
+    <select data-video-size-control aria-label="Tamaño del video">
+      <option value="small">Compacto</option><option value="medium" selected>Mediano</option><option value="large">Grande</option>
+    </select>
+    <button type="button" data-video-minimize aria-label="Minimizar video">−</button>
+    <button type="button" data-video-return aria-label="Volver a la posición original del video">↑</button>
+    <button type="button" data-video-close aria-label="Cerrar video">×</button>
+  </div></div>
+  <a class="video-time-fallback" data-video-moment target="_blank" rel="noopener noreferrer" hidden> ↗ Abrir este momento en Drive</a>
+  <div class="video-frame"><iframe title="Grabación de la sesión 4" data-src="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div></div>
+<div class="source-links"><a data-video-external href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view" target="_blank" rel="noopener noreferrer">Abrir en Google Drive ↗</a></div></details>
+<button class="video-launch" type="button" hidden>▶ Ver video</button>
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-4">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-4-b1" data-block="sesion-4-b1">Resumen de la clase</h3>
+<p id="sesion-4-b2" data-block="sesion-4-b2">Se termina el repaso de gráficos y se enseñan media, mediana y moda. El profesor muestra cómo calcularlas con listas, tablas de valores y tablas de intervalos, además de las restricciones de las variables cualitativas y el uso de Excel.</p>
+<h3 id="sesion-4-b3" data-block="sesion-4-b3">Actividades y avisos</h3>
+<ul id="sesion-4-b4" data-block="sesion-4-b4">
+<li id="sesion-4-b4-1" data-block="sesion-4-b4-1"><mark class="semantic semantic-actividad" title="Actividad o fecha">Quiz 2: 14 al 20 de diciembre de 2026</mark>. Tema: gráficas (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=349" target="_blank" rel="noopener noreferrer" title="Ir a 00:05:49 en el video">00:05:49</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=373" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:13 en el video">00:06:13</a>).</li>
+<li id="sesion-4-b4-2" data-block="sesion-4-b4-2">Organizar la agenda para el <mark class="semantic semantic-actividad" title="Actividad o fecha">parcial 2 durante Navidad</mark> y la entrega del ACA durante fin de año (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=373" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:13 en el video">00:06:13</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=438" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:18 en el video">00:07:18</a>). La sesión 5 precisa los plazos.</li>
+</ul>
+<h3 id="sesion-4-b5" data-block="sesion-4-b5">Notas Cornell</h3>
+<h4 id="sesion-4-b6" data-block="sesion-4-b6">1. Gráficos estadísticos (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=480" target="_blank" rel="noopener noreferrer" title="Ir a 00:08 en el video">00:08</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=1920" target="_blank" rel="noopener noreferrer" title="Ir a 00:32 en el video">00:32</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b7" data-block="sesion-4-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b7-1" data-block="sesion-4-b7-1">
+<th scope="row">¿Qué gráfico elegir para intervalos?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Histograma</mark>: barras contiguas; puede representar frecuencias.</td>
+</tr>
+<tr id="sesion-4-b7-2" data-block="sesion-4-b7-2">
+<th scope="row">¿Qué gráfico elegir para categorías?</th>
+<td>Barras separadas o circular; el circular expresa participaciones porcentuales.</td>
+</tr>
+<tr id="sesion-4-b7-3" data-block="sesion-4-b7-3">
+<th scope="row">¿Qué representa el polígono de frecuencias?</th>
+<td>Une puntos correspondientes a las frecuencias, utilizando marcas de clase cuando hay intervalos.</td>
+</tr>
+<tr id="sesion-4-b7-4" data-block="sesion-4-b7-4">
+<th scope="row">¿Qué representa una ojiva?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Frecuencias acumuladas</mark>; debe ser no decreciente.</td>
+</tr>
+<tr id="sesion-4-b7-5" data-block="sesion-4-b7-5">
+<th scope="row">¿Qué es un pictograma?</th>
+<td><mark class="semantic semantic-concepto" title="Concepto clave">Representación de cantidades mediante figuras</mark>.</td>
+</tr>
+<tr id="sesion-4-b7-6" data-block="sesion-4-b7-6">
+<th scope="row">¿Cómo crear un polígono sobre el histograma en Excel?</th>
+<td>El profesor duplica la serie y utiliza un gráfico combinado de columnas y línea.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b8" data-block="sesion-4-b8"><strong>Síntesis:</strong> los gráficos de frecuencia y los acumulados describen aspectos complementarios de la distribución. Comprobar etiquetas y tipo de gráfico.</p>
+<h4 id="sesion-4-b9" data-block="sesion-4-b9">2. Media aritmética (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=1920" target="_blank" rel="noopener noreferrer" title="Ir a 00:32 en el video">00:32</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=3240" target="_blank" rel="noopener noreferrer" title="Ir a 00:54 en el video">00:54</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b10" data-block="sesion-4-b10"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b10-1" data-block="sesion-4-b10-1">
+<th scope="row">¿Cómo calcular la media de una lista?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">x̄ = Σxᵢ/n</mark>. En Excel: PROMEDIO sobre los datos.</td>
+</tr>
+<tr id="sesion-4-b10-2" data-block="sesion-4-b10-2">
+<th scope="row">¿Qué cambia con una tabla no agrupada?</th>
+<td>x̄ = <mark class="semantic semantic-formula" title="Fórmula">Σ(xᵢfᵢ)/n</mark>; se multiplica cada valor por su frecuencia.</td>
+</tr>
+<tr id="sesion-4-b10-3" data-block="sesion-4-b10-3">
+<th scope="row">¿Qué cambia con intervalos?</th>
+<td>Se sustituye cada valor por la <mark class="semantic semantic-concepto" title="Concepto clave">marca de clase</mark> <mark class="semantic semantic-formula" title="Fórmula">mᵢ = (Lᵢ + Uᵢ)/2</mark> y se calcula <mark class="semantic semantic-formula" title="Fórmula">Σ(mᵢfᵢ)/n</mark>.</td>
+</tr>
+<tr id="sesion-4-b10-4" data-block="sesion-4-b10-4">
+<th scope="row">¿Por qué la media agrupada es aproximada?</th>
+<td>La marca representa a todas las observaciones de su clase; no se conocen necesariamente sus valores individuales.</td>
+</tr>
+<tr id="sesion-4-b10-5" data-block="sesion-4-b10-5">
+<th scope="row">¿Se calcula la media del color favorito?</th>
+<td>No; una <mark class="semantic semantic-alerta" title="Advertencia o duda">categoría cualitativa no tiene un promedio numérico interpretable</mark>.</td>
+</tr>
+</tbody></table></div>
+<p id="sesion-4-b11" data-block="sesion-4-b11"><strong>Ejemplo:</strong> el <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">intervalo 75–125 tiene marca de clase 100</mark>; el siguiente, <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">125–175, tiene marca 150</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=2400" target="_blank" rel="noopener noreferrer" title="Ir a 00:40 en el video">00:40</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=2520" target="_blank" rel="noopener noreferrer" title="Ir a 00:42 en el video">00:42</a>).</p>
+<p class="synthesis" id="sesion-4-b12" data-block="sesion-4-b12"><strong>Síntesis:</strong> la media resume magnitudes numéricas; las frecuencias permiten ponderarlas y los intervalos requieren una aproximación por puntos medios.</p>
+<h4 id="sesion-4-b13" data-block="sesion-4-b13">3. Mediana (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=3240" target="_blank" rel="noopener noreferrer" title="Ir a 00:54 en el video">00:54</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=4500" target="_blank" rel="noopener noreferrer" title="Ir a 01:15 en el video">01:15</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b14" data-block="sesion-4-b14"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b14-1" data-block="sesion-4-b14-1">
+<th scope="row">¿Cómo hallar la mediana de una lista?</th>
+<td>Ordenar los datos. Si n es impar, usar el valor central; si es par, promediar los dos centrales. Excel usa MEDIANA.</td>
+</tr>
+<tr id="sesion-4-b14-2" data-block="sesion-4-b14-2">
+<th scope="row">¿Cómo encontrarla con frecuencias?</th>
+<td>Usar frecuencias acumuladas para ubicar la posición central.</td>
+</tr>
+<tr id="sesion-4-b14-3" data-block="sesion-4-b14-3">
+<th scope="row">¿Cómo calcularla en intervalos?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">Me = L + ((n/2 − Fprev)/f) × A</mark>. L es el límite inferior de la <mark class="semantic semantic-concepto" title="Concepto clave">clase mediana</mark>, Fprev el acumulado anterior, f su frecuencia y A su amplitud.</td>
+</tr>
+<tr id="sesion-4-b14-4" data-block="sesion-4-b14-4">
+<th scope="row">¿Es la posición de la mediana su valor?</th>
+<td>No. La posición permite localizar la observación o clase; el resultado se expresa en unidades de la variable.</td>
+</tr>
+<tr id="sesion-4-b14-5" data-block="sesion-4-b14-5">
+<th scope="row">¿Qué pasa con datos cualitativos?</th>
+<td>La mediana requiere orden: puede interpretarse con categorías ordinales, pero <mark class="semantic semantic-alerta" title="Advertencia o duda">no con nominales sin orden</mark>.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b15" data-block="sesion-4-b15"><strong>Síntesis:</strong> la mediana localiza el centro ordenado y la frecuencia acumulada permite encontrarlo sin desplegar todas las observaciones.</p>
+<h4 id="sesion-4-b16" data-block="sesion-4-b16">4. Moda (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=4500" target="_blank" rel="noopener noreferrer" title="Ir a 01:15 en el video">01:15</a>–<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=5520" target="_blank" rel="noopener noreferrer" title="Ir a 01:32 en el video">01:32</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-4-b17" data-block="sesion-4-b17"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-4-b17-1" data-block="sesion-4-b17-1">
+<th scope="row">¿Qué es la moda?</th>
+<td>El <mark class="semantic semantic-concepto" title="Concepto clave">valor o categoría más frecuente</mark>. Puede haber varias modas.</td>
+</tr>
+<tr id="sesion-4-b17-2" data-block="sesion-4-b17-2">
+<th scope="row">¿Cómo encontrarla en una tabla sin intervalos?</th>
+<td>Buscar el valor cuya frecuencia absoluta sea máxima.</td>
+</tr>
+<tr id="sesion-4-b17-3" data-block="sesion-4-b17-3">
+<th scope="row">¿Cómo estimarla con intervalos?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">Mo = L + (d₁/(d₁+d₂)) × A</mark>; <mark class="semantic semantic-formula" title="Fórmula">d₁ = fmodal − fanterior</mark> y <mark class="semantic semantic-formula" title="Fórmula">d₂ = fmodal − fsiguiente</mark>.</td>
+</tr>
+<tr id="sesion-4-b17-4" data-block="sesion-4-b17-4">
+<th scope="row">¿Se puede hallar la moda de colores?</th>
+<td>Sí; contar las categorías y escoger la más frecuente, aunque la función numérica de Excel no acepte el texto.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-4-b18" data-block="sesion-4-b18"><strong>Síntesis:</strong> la moda describe la concentración más frecuente y puede aplicarse tanto a categorías como a números.</p>
+<h3 id="sesion-4-b19" data-block="sesion-4-b19">Dudas pendientes</h3>
+<ul id="sesion-4-b20" data-block="sesion-4-b20">
+<li id="sesion-4-b20-1" data-block="sesion-4-b20-1">Comprobar los resultados finales de los ejercicios con la hoja de Excel. En el cierre se escucha 75,83 y se lo ubica entre 60 y 70, <mark class="semantic semantic-alerta" title="Advertencia o duda">lo que es contradictorio</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=5468" target="_blank" rel="noopener noreferrer" title="Ir a 01:31:08 en el video">01:31:08</a>). Evitar presentarlo como resultado verificado.</li>
+<li id="sesion-4-b20-2" data-block="sesion-4-b20-2">La conversación incluye una consulta sobre autocompletar descripciones desde una base de datos en Excel, que queda sin resolver (<a class="timestamp" href="https://drive.google.com/file/d/1e01cnaP0hTNNFe0EllUMOxdFZH7axulz/view?t=2966" target="_blank" rel="noopener noreferrer" title="Ir a 00:49:26 en el video">00:49:26</a>).</li>
+</ul></div>
+<section class="ask-box" id="sesion-4-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-4"><label class="sr-only" for="ask-sesion-4">Pregunta</label><input id="ask-sesion-4" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-4"></ul></section>
+</article>
+<article class="view session" id="sesion-5" data-view="sesion-5" hidden>
+<header class="page-head"><a class="back" href="#inicio">← Todas las sesiones</a><p class="eyebrow">Sesión 5 · 2026-12-24</p><h1>Medidas de posición: cuartiles, deciles y percentiles</h1><p class="reading-meta">Grabación 01:27:03</p></header>
+<details class="recording" id="sesion-5-video" data-video-size="medium"><summary>Video de la clase <span>Ver grabación</span></summary>
+<div class="video-slot"><div class="video-player">
+  <div class="player-controls"><span data-video-label>Video · Sesión 5</span><div>
+    <select data-video-size-control aria-label="Tamaño del video">
+      <option value="small">Compacto</option><option value="medium" selected>Mediano</option><option value="large">Grande</option>
+    </select>
+    <button type="button" data-video-minimize aria-label="Minimizar video">−</button>
+    <button type="button" data-video-return aria-label="Volver a la posición original del video">↑</button>
+    <button type="button" data-video-close aria-label="Cerrar video">×</button>
+  </div></div>
+  <a class="video-time-fallback" data-video-moment target="_blank" rel="noopener noreferrer" hidden> ↗ Abrir este momento en Drive</a>
+  <div class="video-frame"><iframe title="Grabación de la sesión 5" data-src="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div></div>
+<div class="source-links"><a data-video-external href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view" target="_blank" rel="noopener noreferrer">Abrir en Google Drive ↗</a></div></details>
+<button class="video-launch" type="button" hidden>▶ Ver video</button>
+<div class="toolbar"><button class="primary review-toggle" aria-pressed="false">Ocultar respuestas</button><button class="complete" data-complete="sesion-5">Marcar como estudiada</button><button class="print">Imprimir</button></div>
+<div class="semantic-legend" aria-label="Leyenda de resaltado"><span>Resaltado:</span><mark class="semantic semantic-concepto">Concepto</mark><mark class="semantic semantic-formula">Fórmula</mark><mark class="semantic semantic-actividad">Actividad / fecha</mark><mark class="semantic semantic-alerta">Advertencia</mark><mark class="semantic semantic-ejemplo">Ejemplo</mark></div>
+<div class="lesson-content"><h3 id="sesion-5-b1" data-block="sesion-5-b1">Resumen de la clase</h3>
+<p id="sesion-5-b2" data-block="sesion-5-b2">Clase pregrabada del 24 de diciembre. Se practican las medidas de tendencia central y después las <mark class="semantic semantic-concepto" title="Concepto clave">medidas de posición</mark>, con cálculo manual por posiciones, <mark class="semantic semantic-concepto" title="Concepto clave">interpolación</mark> y funciones de Excel.</p>
+<h3 id="sesion-5-b3" data-block="sesion-5-b3">Actividades y avisos</h3>
+<ul id="sesion-5-b4" data-block="sesion-5-b4">
+<li id="sesion-5-b4-1" data-block="sesion-5-b4-1"><mark class="semantic semantic-actividad" title="Actividad o fecha">Parcial 2: del 21 al 27 de diciembre de 2026</mark>; incluye el tema visto la semana anterior (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=409" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:49 en el video">00:06:49</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=448" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:28 en el video">00:07:28</a>).</li>
+<li id="sesion-5-b4-2" data-block="sesion-5-b4-2">ACA: del <mark class="semantic semantic-actividad" title="Actividad o fecha">28 de diciembre de 2026 al 3 de enero de 2027</mark>, vale <mark class="semantic semantic-actividad" title="Actividad o fecha">34 %</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=459" target="_blank" rel="noopener noreferrer" title="Ir a 00:07:39 en el video">00:07:39</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=499" target="_blank" rel="noopener noreferrer" title="Ir a 00:08:19 en el video">00:08:19</a>). Revisar el cierre exacto de la ficha en C Digital.</li>
+<li id="sesion-5-b4-3" data-block="sesion-5-b4-3">La clase del 24 de diciembre es pregrabada y queda disponible para consultar durante la semana (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=345" target="_blank" rel="noopener noreferrer" title="Ir a 00:05:45 en el video">00:05:45</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=389" target="_blank" rel="noopener noreferrer" title="Ir a 00:06:29 en el video">00:06:29</a>).</li>
+</ul>
+<h3 id="sesion-5-b5" data-block="sesion-5-b5">Notas Cornell</h3>
+<h4 id="sesion-5-b6" data-block="sesion-5-b6">1. Repaso de tendencia central (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=540" target="_blank" rel="noopener noreferrer" title="Ir a 00:09 en el video">00:09</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=2160" target="_blank" rel="noopener noreferrer" title="Ir a 00:36 en el video">00:36</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b7" data-block="sesion-5-b7"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b7-1" data-block="sesion-5-b7-1">
+<th scope="row">¿Cómo hallar media, mediana y moda con datos individuales?</th>
+<td>Usar PROMEDIO, MEDIANA y la función de moda en Excel para datos numéricos.</td>
+</tr>
+<tr id="sesion-5-b7-2" data-block="sesion-5-b7-2">
+<th scope="row">¿Qué cambia si hay una tabla de frecuencias?</th>
+<td>Media ponderada, búsqueda de posiciones mediante acumulados y valor de mayor frecuencia para la moda.</td>
+</tr>
+<tr id="sesion-5-b7-3" data-block="sesion-5-b7-3">
+<th scope="row">¿Qué cambia si hay intervalos?</th>
+<td>Para media se usa marca de clase; para mediana y moda las fórmulas de interpolación de la clase correspondiente.</td>
+</tr>
+<tr id="sesion-5-b7-4" data-block="sesion-5-b7-4">
+<th scope="row">¿Qué se puede calcular en variables cualitativas?</th>
+<td>Moda para categorías; mediana cuando existen categorías ordenadas. Media numérica no interpretable.</td>
+</tr>
+</tbody></table></div>
+<p id="sesion-5-b8" data-block="sesion-5-b8"><strong>Ejemplos:</strong> ventas de 30 observaciones, con <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">promedio reportado 50,73</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=715" target="_blank" rel="noopener noreferrer" title="Ir a 00:11:55 en el video">00:11:55</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=892" target="_blank" rel="noopener noreferrer" title="Ir a 00:14:52 en el video">00:14:52</a>); <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">color blanco como moda</mark>, seis apariciones (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=1264" target="_blank" rel="noopener noreferrer" title="Ir a 00:21:04 en el video">00:21:04</a>). Los datos completos no se pueden reproducir a partir del audio.</p>
+<p class="synthesis" id="sesion-5-b9" data-block="sesion-5-b9"><strong>Síntesis:</strong> elegir el procedimiento según se disponga de lista, tabla o intervalos, y según la naturaleza de la variable.</p>
+<h4 id="sesion-5-b10" data-block="sesion-5-b10">2. Posición relativa de los datos (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=2160" target="_blank" rel="noopener noreferrer" title="Ir a 00:36 en el video">00:36</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=2640" target="_blank" rel="noopener noreferrer" title="Ir a 00:44 en el video">00:44</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b11" data-block="sesion-5-b11"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b11-1" data-block="sesion-5-b11-1">
+<th scope="row">¿Para qué sirven las medidas de posición?</th>
+<td>Ubicar un valor en relación con el conjunto ordenado.</td>
+</tr>
+<tr id="sesion-5-b11-2" data-block="sesion-5-b11-2">
+<th scope="row">¿Qué son los cuartiles?</th>
+<td>Dividen la distribución en cuatro partes; <mark class="semantic semantic-concepto" title="Concepto clave">Q1 corresponde al 25 %</mark>, <mark class="semantic semantic-concepto" title="Concepto clave">Q2 al 50 %</mark> y <mark class="semantic semantic-concepto" title="Concepto clave">Q3 al 75 %</mark>.</td>
+</tr>
+<tr id="sesion-5-b11-3" data-block="sesion-5-b11-3">
+<th scope="row">¿Qué son los deciles?</th>
+<td>Dividen en diez partes; Dk corresponde al 10k %.</td>
+</tr>
+<tr id="sesion-5-b11-4" data-block="sesion-5-b11-4">
+<th scope="row">¿Qué son los percentiles?</th>
+<td>Dividen en cien partes; Pk corresponde al k %.</td>
+</tr>
+<tr id="sesion-5-b11-5" data-block="sesion-5-b11-5">
+<th scope="row">¿Qué equivalencias son útiles?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">Q1 = P25</mark>; <mark class="semantic semantic-formula" title="Fórmula">Q2 = D5 = P50</mark>; <mark class="semantic semantic-formula" title="Fórmula">Q3 = P75</mark>.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b12" data-block="sesion-5-b12"><strong>Síntesis:</strong> cuartiles, deciles y percentiles expresan posiciones relativas con distintas divisiones del mismo conjunto ordenado.</p>
+<h4 id="sesion-5-b13" data-block="sesion-5-b13">3. Cálculo manual e interpolación (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=2520" target="_blank" rel="noopener noreferrer" title="Ir a 00:42 en el video">00:42</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=4080" target="_blank" rel="noopener noreferrer" title="Ir a 01:08 en el video">01:08</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b14" data-block="sesion-5-b14"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b14-1" data-block="sesion-5-b14-1">
+<th scope="row">¿Cuál es el primer paso?</th>
+<td>Ordenar los datos de menor a mayor.</td>
+</tr>
+<tr id="sesion-5-b14-2" data-block="sesion-5-b14-2">
+<th scope="row">¿Cómo se calcula la posición con el método de la clase?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">p = k(n+1)/a</mark>, donde a = 4, 10 o 100 y k es el cuartil, decil o percentil solicitado.</td>
+</tr>
+<tr id="sesion-5-b14-3" data-block="sesion-5-b14-3">
+<th scope="row">¿Qué pasa si p es entero?</th>
+<td>Seleccionar el dato de esa posición.</td>
+</tr>
+<tr id="sesion-5-b14-4" data-block="sesion-5-b14-4">
+<th scope="row">¿Qué pasa si p tiene decimales?</th>
+<td>Interpolar entre las posiciones vecinas: <mark class="semantic semantic-formula" title="Fórmula">xinf + d(xsup − xinf)</mark>, con d la parte decimal de p.</td>
+</tr>
+<tr id="sesion-5-b14-5" data-block="sesion-5-b14-5">
+<th scope="row">¿Puede una posición ser el valor buscado?</th>
+<td>No; se usa para localizar o interpolar el valor de la variable.</td>
+</tr>
+<tr id="sesion-5-b14-6" data-block="sesion-5-b14-6">
+<th scope="row">¿Qué pasa si no existen ambas posiciones necesarias?</th>
+<td>El método exclusivo <mark class="semantic semantic-alerta" title="Advertencia o duda">puede no dar resultado para extremos</mark> cuando hay pocos datos.</td>
+</tr>
+</tbody></table></div>
+<p id="sesion-5-b15" data-block="sesion-5-b15"><strong>Ejemplo:</strong> con n = 7, Q3 tiene posición <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">3(7+1)/4 = 6</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=2878" target="_blank" rel="noopener noreferrer" title="Ir a 00:47:58 en el video">00:47:58</a>). En otro conjunto, Q3 se interpola entre 21 y 28 con parte decimal 0,5, <mark class="semantic semantic-ejemplo" title="Ejemplo práctico">dando 24,5</mark> (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=3537" target="_blank" rel="noopener noreferrer" title="Ir a 00:58:57 en el video">00:58:57</a>). Son ejemplos distintos.</p>
+<p class="synthesis" id="sesion-5-b16" data-block="sesion-5-b16"><strong>Síntesis:</strong> la posición determina el lugar dentro de la muestra; la interpolación permite estimar valores entre dos observaciones existentes.</p>
+<h4 id="sesion-5-b17" data-block="sesion-5-b17">4. Automatización en Excel (<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=4080" target="_blank" rel="noopener noreferrer" title="Ir a 01:08 en el video">01:08</a>–<a class="timestamp" href="https://drive.google.com/file/d/1i_hdWASr2X5-pjyqjyQ4uAjM7bEw29KQ/view?t=5160" target="_blank" rel="noopener noreferrer" title="Ir a 01:26 en el video">01:26</a>)</h4>
+<div class="table-wrap"><table class="cornell" id="sesion-5-b18" data-block="sesion-5-b18"><thead><tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Apuntes</th>
+</tr></thead><tbody>
+<tr id="sesion-5-b18-1" data-block="sesion-5-b18-1">
+<th scope="row">¿Qué variante enseña el profesor?</th>
+<td>Funciones exclusivas de cuartil y percentil, coherentes con el método n+1 usado en clase.</td>
+</tr>
+<tr id="sesion-5-b18-2" data-block="sesion-5-b18-2">
+<th scope="row">¿Cómo obtener Q1?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">CUARTIL.EXC(rango;1)</mark>, con el separador según configuración regional.</td>
+</tr>
+<tr id="sesion-5-b18-3" data-block="sesion-5-b18-3">
+<th scope="row">¿Cómo obtener el decil 4?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">PERCENTIL.EXC(rango;0,4)</mark>. El argumento es una proporción, no el número 4.</td>
+</tr>
+<tr id="sesion-5-b18-4" data-block="sesion-5-b18-4">
+<th scope="row">¿Cómo obtener el percentil 63?</th>
+<td><mark class="semantic semantic-formula" title="Fórmula">PERCENTIL.EXC(rango;0,63)</mark>.</td>
+</tr>
+<tr id="sesion-5-b18-5" data-block="sesion-5-b18-5">
+<th scope="row">¿Por qué puede aparecer un error?</th>
+<td>La posición excluyente solicitada <mark class="semantic semantic-alerta" title="Advertencia o duda">puede quedar fuera del rango disponible</mark> en muestras pequeñas. También revisar separadores decimales y de argumentos.</td>
+</tr>
+<tr id="sesion-5-b18-6" data-block="sesion-5-b18-6">
+<th scope="row">¿Por qué fijar el rango?</th>
+<td>Permite repetir la fórmula para diferentes percentiles sin desplazar los datos.</td>
+</tr>
+</tbody></table></div>
+<p class="synthesis" id="sesion-5-b19" data-block="sesion-5-b19"><strong>Síntesis:</strong> Excel automatiza las posiciones y la interpolación, pero el método elegido y el tamaño de los datos determinan qué resultados puede devolver.</p>
+<h3 id="sesion-5-b20" data-block="sesion-5-b20">Dudas pendientes</h3>
+<ul id="sesion-5-b21" data-block="sesion-5-b21">
+<li id="sesion-5-b21-1" data-block="sesion-5-b21-1">La clase utiliza la <mark class="semantic semantic-concepto" title="Concepto clave">variante exclusiva</mark>; el material oficial servirá después para verificar otras convenciones de percentiles.</li>
+<li id="sesion-5-b21-2" data-block="sesion-5-b21-2"><mark class="semantic semantic-alerta" title="Advertencia o duda">No se reproducen las listas de ejercicios</mark> que solo aparecen en pantalla.</li>
+</ul></div>
+<section class="ask-box" id="sesion-5-dudas"><h2>Mis dudas de esta sesión</h2><form data-ask="sesion-5"><label class="sr-only" for="ask-sesion-5">Pregunta</label><input id="ask-sesion-5" name="text" placeholder="Escribe una pregunta sobre esta clase…" required><button class="primary">Guardar duda</button></form><ul class="question-list" data-questions="sesion-5"></ul></section>
+</article>
+<article class="view" id="preguntas" data-view="preguntas" hidden><header class="page-head"><h1>Mis preguntas</h1><p class="subtitle">Guarda tus dudas, vuelve al fragmento y prepara tus preguntas para ChatGPT.</p></header><button id="return-reading" hidden>← Volver a la lectura</button><form class="hub-form" id="hub-form"><label class="sr-only" for="topic">Sesión</label><select id="topic" name="topic"></select><input name="text" required placeholder="Escribe tu pregunta…"><button class="primary">Agregar</button></form><div id="hub-list"></div><section id="export-section" hidden><h2>Preguntas para ChatGPT</h2><div class="toolbar"><button class="primary" id="copy">Copiar para el chat</button><button id="download">Descargar Markdown</button><button id="clear">Borrar todas</button></div><pre class="export-preview" id="preview"></pre><p class="status" id="feedback" aria-live="polite"></p></section></article>
+</main></div>
+<div id="selection-pop" class="popover" role="dialog" aria-label="Anotar selección" hidden><div id="selection-actions" class="toolbar"><button data-compose="question">? Preguntar</button><button data-compose="note">! Apunte</button><button id="selection-close">Cerrar</button></div><form id="selection-form" hidden><blockquote id="selection-quote"></blockquote><label class="sr-only" for="selection-text">Anotación</label><textarea id="selection-text" required placeholder="Escribe tu anotación…"></textarea><div class="toolbar"><button class="primary">Guardar</button><button type="button" id="selection-cancel">Cancelar</button></div></form></div>
+<div id="pin-pop" class="popover" role="dialog" aria-label="Detalle de anotación" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const views=[...document.querySelectorAll('[data-view]')];
+const sessions=views.filter(v=>v.classList.contains('session'));
+const titles=new Map([['general','General'],['inicio','Resumen de la materia'],...sessions.map(v=>[v.id,v.querySelector('h1').textContent])]);
+const key='cun-estadistica-cuaderno-v1';
+let storageOK=true;
+function load(){try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'?data:{};}catch(e){storageOK=false;return {};}}
+const stored=load();
+let items=Array.isArray(stored.items)?stored.items.filter(q=>q&&typeof q.id==='string'&&typeof q.text==='string'&&titles.has(q.topic)):[];
+let done=new Set(Array.isArray(stored.done)?stored.done.filter(x=>sessions.some(s=>s.id===x)):[]);
+let current='inicio', previous=null, pending=null;
+function persist(){try{localStorage.setItem(key,JSON.stringify({items,done:[...done]}));}catch(e){storageOK=false;}$('storage-warning').hidden=storageOK;render();}
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function button(text,fn){const b=node('button',text);b.type='button';b.addEventListener('click',fn);return b;}
+let topicOwner=null;
+function syncSessionNavigation(){
+  const session=sessions.find(s=>s.id===current);
+  $('course-nav').hidden=Boolean(session);
+  $('session-nav').hidden=!session;
+  $('course-back').textContent=session?'← Todas las sesiones':'Resumen de la materia';
+  $('menu').textContent=session?'☰ Temas de la sesión':'☰ Índice';
+  if(!session)return;
+  if(topicOwner!==session.id){
+    topicOwner=session.id;
+    $('session-nav-label').textContent=`Sesión ${session.id.split('-')[1]} · Temas de la sesión`;
+    $('session-nav-title').textContent=session.querySelector('h1').textContent;
+    const entries=[{id:session.id+'-video',title:'Video de la clase',sub:false}];
+    for(const heading of session.querySelectorAll('.lesson-content h3, .lesson-content h4')){
+      const title=heading.textContent.replace(/\s+\([\d:–—,;\s]+\)\s*$/,'').trim();
+      entries.push({id:heading.id,title,sub:heading.tagName==='H4'});
+    }
+    entries.push({id:session.id+'-dudas',title:'Mis dudas de esta sesión',sub:false});
+    $('session-topics').replaceChildren(...entries.map(entry=>{
+      const link=node('a',entry.title,'topic-link'+(entry.sub?' subtopic':''));
+      link.href='#'+entry.id;
+      link.dataset.topicTarget=entry.id;
+      return link;
+    }));
+  }
+  refreshTopicNavigation();
+}
+function refreshTopicNavigation(){
+  if(!sessions.some(s=>s.id===current))return;
+  const links=[...$('session-topics').querySelectorAll('[data-topic-target]')];
+  if(!links.length)return;
+  let active=links[0];
+  const threshold=matchMedia('(max-width:800px)').matches?100:70;
+  for(const link of links){
+    const target=$(link.dataset.topicTarget);
+    if(target&&target.getBoundingClientRect().top<=threshold)active=link;
+  }
+  for(const link of links){
+    link.classList.toggle('active',link===active);
+    if(link===active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+let topicTick=false;
+window.addEventListener('scroll',()=>{
+  if(topicTick)return;
+  topicTick=true;
+  requestAnimationFrame(()=>{topicTick=false;refreshTopicNavigation();});
+},{passive:true});
+function route(){let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash);}catch(e){}const target=document.getElementById(hash);const view=target?.closest('[data-view]');const next=view?.id||'inicio';if(next==='preguntas'&&current!=='preguntas')previous={id:current,y:window.scrollY};const changed=next!==current;current=next;views.forEach(v=>v.hidden=v.id!==current);document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});$('return-reading').hidden=!previous;closePop();$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false');if(target&&target!==view){requestAnimationFrame(()=>{target.scrollIntoView({block:target.matches('h3,h4,.recording,.ask-box')?'start':'center'});refreshTopicNavigation();});}else if(changed){window.scrollTo(0,0);}syncSessionNavigation();}
+window.addEventListener('hashchange',route);
+$('menu').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open));});
+$('return-reading').addEventListener('click',()=>{if(!previous)return;const p=previous;location.hash=p.id;setTimeout(()=>window.scrollTo(0,p.y),40);});
+const videoPanels = sessions.map(session => ({
+  session,
+  recording: session.querySelector('.recording'),
+  slot: session.querySelector('.video-slot'),
+  frame: session.querySelector('iframe'),
+  launch: session.querySelector('.video-launch'),
+  minimize: session.querySelector('[data-video-minimize]'),
+  size: session.querySelector('[data-video-size-control]'),
+  external: session.querySelector('[data-video-external]'),
+  fallback: session.querySelector('[data-video-moment]'),
+  label: session.querySelector('[data-video-label]'),
+  initialLabel: session.querySelector('[data-video-label]').textContent,
+}));
+function refreshVideoPanels(){
+  for(const panel of videoPanels){
+    const {session,recording,slot,launch,minimize}=panel;
+    const active=session.id===current&&!session.hidden;
+    const floating=active&&recording.open&&slot.getBoundingClientRect().bottom<0;
+    recording.classList.toggle('floating',floating);
+    if(!floating)recording.classList.remove('minimized');
+    launch.hidden=!(active&&!recording.open&&recording.getBoundingClientRect().bottom<0);
+    const minimized=recording.classList.contains('minimized');
+    minimize.textContent=minimized?'□':'−';
+    minimize.setAttribute('aria-label',minimized?'Ampliar video':'Minimizar video');
+  }
+}
+let videoTick=false;
+function scheduleVideoRefresh(){
+  if(videoTick)return;
+  videoTick=true;
+  requestAnimationFrame(()=>{videoTick=false;refreshVideoPanels();});
+}
+window.addEventListener('scroll',scheduleVideoRefresh,{passive:true});
+window.addEventListener('resize',scheduleVideoRefresh);
+window.addEventListener('hashchange',scheduleVideoRefresh);
+function changeRecording(panel, open){
+  const {recording,frame}=panel;
+  const before=recording.getBoundingClientRect();
+  const y=window.scrollY;
+  recording.open=open;
+  if(open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  if(!open){frame.removeAttribute('src');recording.classList.remove('floating','minimized');}
+  if(before.bottom<0){
+    const shift=recording.getBoundingClientRect().height-before.height;
+    window.scrollTo(0,y+shift);
+  }
+  scheduleVideoRefresh();
+}
+function videoIdentity(url){
+  return new URL(url).pathname.replace(/\/(?:view|preview)\/?$/,'');
+}
+function clearVideoMoment(panel){
+  panel.label.textContent=panel.initialLabel;
+  panel.fallback.hidden=true;
+  panel.external.href=panel.frame.dataset.src.replace('/preview','/view');
+  panel.external.textContent='Abrir en Google Drive ↗';
+}
+function seekVideo(link){
+  const target=new URL(link.href);
+  const panel=videoPanels.find(p=>videoIdentity(p.frame.dataset.src)===videoIdentity(target));
+  const seconds=target.searchParams.get('t');
+  if(!panel||seconds===null||!/^\d+$/.test(seconds))return false;
+  if(current!==panel.session.id){
+    for(const other of videoPanels){
+      if(other!==panel&&other.recording.open){
+        other.recording.open=false;
+        other.frame.removeAttribute('src');
+        clearVideoMoment(other);
+      }
+    }
+    location.hash=panel.session.id;
+    route();
+  }
+  const preview=new URL(panel.frame.dataset.src);
+  preview.searchParams.set('t',seconds);
+  // Drive is cross-origin; request the moment by reloading its preview URL.
+  // Keep the direct Drive link available if the embed ignores the parameter.
+  panel.frame.src=preview.href;
+  panel.label.textContent=panel.initialLabel+' · '+link.textContent.trim();
+  panel.external.href=target.href;
+  panel.external.textContent='Abrir '+link.textContent.trim()+' en Google Drive ↗';
+  panel.fallback.href=target.href;
+  panel.fallback.hidden=false;
+  panel.recording.classList.remove('minimized');
+  changeRecording(panel,true);
+  return true;
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a.timestamp');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(seekVideo(link))event.preventDefault();
+});
+for(const panel of videoPanels){
+  const {session,recording,frame,launch,minimize}=panel;
+  recording.addEventListener('toggle',()=>{
+    if(recording.open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+    if(!recording.open){frame.removeAttribute('src');recording.classList.remove('floating','minimized');clearVideoMoment(panel);}
+    scheduleVideoRefresh();
+  });
+  launch.addEventListener('click',()=>changeRecording(panel,true));
+  minimize.addEventListener('click',()=>{recording.classList.toggle('minimized');refreshVideoPanels();});
+  panel.size.addEventListener('change',()=>{
+    const size=panel.size.value;
+    for(const other of videoPanels){
+      other.recording.dataset.videoSize=size;
+      other.size.value=size;
+    }
+    recording.classList.remove('minimized');
+    scheduleVideoRefresh();
+  });
+  session.querySelector('[data-video-return]').addEventListener('click',()=>{
+    recording.classList.remove('minimized');recording.scrollIntoView({block:'start',behavior:'smooth'});
+  });
+  session.querySelector('[data-video-close]').addEventListener('click',()=>changeRecording(panel,false));
+}
+for(const session of sessions){const review=session.querySelector('.review-toggle');review.addEventListener('click',()=>{const active=session.classList.toggle('review');review.setAttribute('aria-pressed',String(active));review.textContent=active?'Mostrar respuestas':'Ocultar respuestas';closePop();});session.querySelector('.complete').addEventListener('click',()=>{if(done.has(session.id))done.delete(session.id);else done.add(session.id);persist();});session.querySelector('.print').addEventListener('click',()=>window.print());}
+for(const [id,title] of titles){const option=node('option',title);option.value=id;$('topic').append(option);}
+function add(topic,text,kind='question',quote='',block=''){text=text.trim();if(!text)return;items.push({id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),topic,text,kind,quote,block});persist();}
+function update(id,changes){items=items.map(q=>q.id===id?{...q,...changes}:q);persist();}
+function remove(id){items=items.filter(q=>q.id!==id);closePop();persist();}
+function label(q){return q.kind==='resolved'?'Resuelta':q.kind==='note'?'Apunte':'Pregunta';}
+function edit(q,container){container.replaceChildren();const form=node('form');const input=node('textarea');input.value=q.text;input.required=true;input.setAttribute('aria-label','Editar anotación');const save=node('button','Guardar','primary');save.type='submit';form.append(input,save,button('Cancelar',()=>{closePop();render();}));form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim()){closePop();update(q.id,{text:input.value.trim()});}});container.append(form);input.focus();}
+function item(q){const li=node('li',undefined,'q-item'),main=node('div',undefined,'q-main');main.append(node('small',label(q)));if(q.quote)main.append(node('blockquote',q.quote));main.append(node('p',q.text));if(q.block&&document.getElementById(q.block)){const a=node('a','Ver fragmento ↗');a.href='#'+q.block;main.append(a);}const actions=node('div',undefined,'q-actions');actions.append(button(q.kind==='resolved'?'Reabrir':'Resolver',()=>update(q.id,{kind:q.kind==='resolved'?'question':'resolved'})),button('Editar',()=>edit(q,main)),button('Eliminar',()=>remove(q.id)));li.append(main,actions);return li;}
+function markdown(){const lines=['Tengo estas preguntas y apuntes de Estadística Descriptiva:',''];let n=1;for(const [id,title] of titles){const group=items.filter(q=>q.topic===id);if(!group.length)continue;lines.push('### '+title);for(const q of group){const tag=q.kind==='question'?'':'['+label(q)+'] ';const context=q.quote?'Sobre «'+q.quote.replace(/\s+/g,' ')+'»: ':'';lines.push(`${n++}. ${tag}${context}${q.text.replace(/\s+/g,' ')}`);}lines.push('');}return lines.join('\n').trim();}
+function openPin(q,anchor){closePop();const pop=$('pin-pop');pop.replaceChildren();pop.append(node('small',label(q)));if(q.quote)pop.append(node('blockquote',q.quote));pop.append(node('p',q.text));const tools=node('div',undefined,'toolbar');tools.append(button('Resolver',()=>{closePop();update(q.id,{kind:'resolved'});}),button('Pregunta',()=>{closePop();update(q.id,{kind:'question'});}),button('Apunte',()=>{closePop();update(q.id,{kind:'note'});}),button('Editar',()=>edit(q,pop)),button('Eliminar',()=>remove(q.id)),button('Cerrar',closePop));pop.append(tools);place(pop,anchor.getBoundingClientRect());}
+function render(){document.querySelectorAll('.pin').forEach(p=>p.remove());$('question-count').textContent=items.length;for(const list of document.querySelectorAll('[data-questions]'))list.replaceChildren(...items.filter(q=>q.topic===list.dataset.questions).map(item));const hub=$('hub-list');hub.replaceChildren();if(!items.length)hub.append(node('p','Todavía no tienes preguntas. Selecciona un fragmento mientras lees o añade una duda aquí.','subtitle'));for(const [id,title] of titles){const group=items.filter(q=>q.topic===id);if(!group.length)continue;const box=node('section',undefined,'q-group');box.append(node('h3',title));const list=node('ul',undefined,'question-list');list.append(...group.map(item));box.append(list);hub.append(box);}for(const q of items){const block=document.getElementById(q.block);if(!block)continue;const anchor=block.tagName==='TR'?block.lastElementChild:block.tagName==='TABLE'?block.querySelector('td'):block.tagName==='UL'||block.tagName==='OL'?block.querySelector('li'):block;if(!anchor)continue;const pin=button(q.kind==='resolved'?'✓':q.kind==='note'?'!':'?',()=>openPin(q,pin));pin.className='pin';pin.dataset.kind=q.kind;pin.setAttribute('aria-label',label(q)+': '+q.text);anchor.append(pin);}$('export-section').hidden=!items.length;$('preview').textContent=markdown();$('progress-label').textContent=`${done.size} / ${sessions.length}`;$('progress-fill').style.width=`${100*done.size/sessions.length}%`;for(const s of sessions){s.querySelector('.complete').textContent=done.has(s.id)?'✓ Estudiada':'Marcar como estudiada';document.querySelector(`[data-done-mark="${s.id}"]`).textContent=done.has(s.id)?'✓':'';}}
+for(const form of document.querySelectorAll('[data-ask]'))form.addEventListener('submit',e=>{e.preventDefault();add(form.dataset.ask,form.elements.text.value);form.reset();});
+$('hub-form').addEventListener('submit',e=>{e.preventDefault();add(e.target.elements.topic.value,e.target.elements.text.value);e.target.elements.text.value='';});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(markdown());$('feedback').textContent='Copiado. Pega tus preguntas en ChatGPT.';}catch(e){const ta=node('textarea');ta.value=markdown();document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch{}ta.remove();$('feedback').textContent=ok?'Copiado.':'Selecciona y copia el texto de la vista previa.';}});
+$('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([markdown()+'\n'],{type:'text/markdown;charset=utf-8'}));const a=node('a');a.href=url;a.download='preguntas-estadistica.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('clear').addEventListener('click',()=>{if(confirm('¿Borrar todas las anotaciones personales?')){items=[];persist();}});
+function place(pop,rect){pop.hidden=false;pop.style.left=Math.max(10,Math.min(rect.left,innerWidth-pop.offsetWidth-10))+'px';pop.style.top=Math.max(10,Math.min(rect.bottom+8,innerHeight-pop.offsetHeight-10))+'px';}
+function closePop(){$('selection-pop').hidden=true;$('pin-pop').hidden=true;$('selection-form').hidden=true;$('selection-actions').hidden=false;pending=null;}
+let timer;
+document.addEventListener('selectionchange',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('selection-form').hidden)return;const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){$('selection-pop').hidden=true;return;}const range=sel.getRangeAt(0);const blockOf=n=>(n.nodeType===1?n:n.parentElement)?.closest('[data-block]');const a=blockOf(range.startContainer),b=blockOf(range.endContainer);const view=a?.closest('[data-view]');const quote=sel.toString().trim();if(!quote||!a||a!==b||!view||!titles.has(view.id)||view.classList.contains('review')){$('selection-pop').hidden=true;return;}pending={topic:view.id,block:a.id,quote,kind:'question'};place($('selection-pop'),range.getBoundingClientRect());},150);});
+$('selection-actions').addEventListener('pointerdown',e=>e.preventDefault());
+for(const b of document.querySelectorAll('[data-compose]'))b.addEventListener('click',()=>{if(!pending)return;pending.kind=b.dataset.compose;$('selection-actions').hidden=true;$('selection-form').hidden=false;$('selection-quote').textContent=pending.quote;$('selection-text').value='';$('selection-text').focus();});
+$('selection-form').addEventListener('submit',e=>{e.preventDefault();if(pending&&$('selection-text').value.trim()){add(pending.topic,$('selection-text').value,pending.kind,pending.quote,pending.block);closePop();window.getSelection()?.removeAllRanges();}});
+$('selection-close').addEventListener('click',closePop);$('selection-cancel').addEventListener('click',closePop);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.popover,.pin')&&!$('pin-pop').hidden)$('pin-pop').hidden=true;});
+$('storage-warning').hidden=storageOK;render();route();scheduleVideoRefresh();
+</script>
+</body>
+</html>
