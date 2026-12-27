@@ -8,10 +8,13 @@ Apuntes, actividades y recursos de estudio.
 
 - [Cálculo 3](https://athesto.github.io/CUN/cursos/calculo-3/index.html)
 - [Estadística Descriptiva](https://athesto.github.io/CUN/cursos/estadistica-descriptiva/index.html)
+- [Diseño de Software](https://athesto.github.io/CUN/cursos/diseno-de-software/index.html)
+- [Desarrollo Web](https://athesto.github.io/CUN/cursos/desarrollo-web/cuaderno.html)
+- [Cine y Literatura](https://athesto.github.io/CUN/cursos/cine-y-literatura/index.html)
 
 ## Otras materias
 
-- [Desarrollo Web](https://athesto.github.io/CUN/cursos/desarrollo-web/index.html)
+- [Desarrollo Web (tutorial)](https://athesto.github.io/CUN/cursos/desarrollo-web/index.html)
 - [Programación Web](https://athesto.github.io/CUN/cursos/programacion-web/index.html)
 - [Enrutamiento](https://athesto.github.io/CUN/cursos/enrutamiento/index.html)
 - [Fundamentos de Programación](./cursos/fundamentos-de-programacion/README.md)
