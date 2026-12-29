@@ -1,17 +1,18 @@
 .DS_Store
+*.swp
+*.swo
 .env
 .env.local
-app/.env
-app/.env.local
 
 # Python
 app/backend/.venv/
 app/backend/venv/
-**/__pycache__/
+app/backend/cursos.db
+__pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Node / Frontend
+# Vue
 app/frontend/node_modules/
 app/frontend/dist/
 app/frontend/.vite/

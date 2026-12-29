@@ -3,14 +3,14 @@
 .DS_Store
 docker-compose*.yml
 scripts/
-!scripts/local.sh
 .env
 .env.*
-!.env.example
 
 # Python
 backend/.venv
 backend/venv
+backend/cursos.db
+backend/tests
 backend/**/__pycache__
 backend/.pytest_cache
 .pytest_cache
