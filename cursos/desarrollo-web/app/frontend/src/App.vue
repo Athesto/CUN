@@ -1,74 +1,37 @@
 <script setup>
 import { onMounted, ref } from "vue";
-import { RouterLink, RouterView } from "vue-router";
-import { getHealth } from "./services/api";
+import { fetchJson } from "./api";
 
-const health = ref(null);
-const loading = ref(true);
+const status = ref("Conectando...");
+const online = ref(false);
 
 onMounted(async () => {
-  try {
-    const res = await getHealth();
-    if (res.ok) {
-      health.value = res.data;
-    }
-  } catch {
-    health.value = null;
-  } finally {
-    loading.value = false;
-  }
+  const result = await fetchJson("/api/health");
+  online.value = result.ok && result.data.status === "ok";
+  status.value = online.value ? "API activa · " + result.data.environment : "Sin conexión";
 });
 </script>
 
 <template>
-  <div class="shell">
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <RouterLink class="brand" to="/">
-          <span class="brand-mark" aria-hidden="true">CUN</span>
-          <div>
-            <strong>Cursos y Tutorías</strong>
-            <span class="brand-sub">Vue 3 + FastAPI + uv</span>
-          </div>
-        </RouterLink>
+  <header>
+    <div class="container header">
+      <RouterLink class="brand" to="/">CUN · Cursos y Tutorías</RouterLink>
 
-        <nav class="main-nav" aria-label="Vistas del sistema">
-          <RouterLink to="/">Inicio</RouterLink>
-          <RouterLink to="/cursos">Cursos</RouterLink>
-          <RouterLink to="/cursos/nuevo">Nuevo Curso</RouterLink>
-          <RouterLink to="/tutorias">Tutorías</RouterLink>
-        </nav>
+      <nav aria-label="Vistas del sistema">
+        <RouterLink to="/">Inicio</RouterLink>
+        <RouterLink to="/cursos">Cursos</RouterLink>
+        <RouterLink to="/cursos/nuevo">Nuevo curso</RouterLink>
+        <RouterLink to="/tutorias">Tutorías</RouterLink>
+      </nav>
 
-        <div class="topbar-meta">
-          <span
-            class="status-pill"
-            :class="health?.status === 'ok' ? 'status-ok' : 'status-warn'"
-          >
-            <span class="status-dot" aria-hidden="true" />
-            {{
-              health?.status === "ok"
-                ? `API activa · ${health.environment}`
-                : loading
-                  ? "Conectando..."
-                  : "Sin conexión"
-            }}
-          </span>
-          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">
-            Swagger /docs
-          </a>
-        </div>
-      </div>
-    </header>
+      <span class="status" :class="{ online }">{{ status }}</span>
+      <a href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+    </div>
+  </header>
 
-    <main class="container main-content">
-      <RouterView />
-    </main>
+  <main class="container">
+    <RouterView :key="$route.fullPath" />
+  </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <span>ACA Desarrollo Web · CUN · Sistema de Gestión de Cursos y Tutorías</span>
-        <span>Vue 3 + FastAPI + uv · Contenedor Docker :8000</span>
-      </div>
-    </footer>
-  </div>
+  <footer class="container">ACA Desarrollo Web · Vue 3 + FastAPI + uv</footer>
 </template>
