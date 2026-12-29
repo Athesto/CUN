@@ -1462,7 +1462,7 @@
     │   └── tests/                  # test_health.py, test_crud.py y conftest.py
     └── frontend/
         ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
-        └── src/                    # Plano: App.vue, router.js, api.js y vistas Vue`,
+        └── src/                    # App.vue, router.js, api.js y views/`,
             highlights: [
               {
                 title: "Separación GitHub Pages vs app/",
@@ -1618,10 +1618,10 @@ if (static / "index.html").is_file():
               "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
             file: "app/frontend/src/router.js",
             code: `import { createRouter, createWebHistory } from "vue-router";
-import HomeView from "./HomeView.vue";
-import CursosView from "./CursosView.vue";
-import CursoFormView from "./CursoFormView.vue";
-import TutoriasView from "./TutoriasView.vue";
+import HomeView from "./views/HomeView.vue";
+import CursosView from "./views/CursosView.vue";
+import CursoFormView from "./views/CursoFormView.vue";
+import TutoriasView from "./views/TutoriasView.vue";
 
 export default createRouter({
   history: createWebHistory(),

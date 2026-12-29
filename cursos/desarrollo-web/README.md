@@ -20,11 +20,12 @@ app/
 │   ├── models.py               # Modelos SQLAlchemy y esquemas Pydantic
 │   └── tests/                  # PyTest: health, CRUD y SPA
 └── frontend/
-    └── src/                    # Plano: main.js, router.js, api.js, App.vue y vistas
-        ├── HomeView.vue        # Inicio y pruebas de la API
-        ├── CursosView.vue      # Listado, búsqueda y eliminación de cursos sin tutorías
-        ├── CursoFormView.vue   # Crear y editar curso
-        └── TutoriasView.vue    # CRUD de tutorías por curso
+    └── src/                    # main.js, router.js, api.js, App.vue y views/
+        └── views/
+            ├── HomeView.vue        # Inicio y pruebas de la API
+            ├── CursosView.vue      # Listado, búsqueda y eliminación de cursos sin tutorías
+            ├── CursoFormView.vue   # Crear y editar curso
+            └── TutoriasView.vue    # CRUD de tutorías por curso
 ```
 
 ## Ejecutar con Docker Compose
@@ -95,6 +96,14 @@ El modo `dev` sirve Vue en http://localhost:5173 y FastAPI en http://localhost:8
 
 ## Calidad y pruebas
 
+Para cargar cursos y tutorías de ejemplo en la base local de desarrollo, ejecuta
+`./run.sh seed`. El comando crea las tablas necesarias y no duplica los ejemplos al
+repetirlo. Usa `DATABASE_URL` si está definida y, en caso contrario, SQLite local.
+El seed rechaza `APP_ENV=production` y `APP_ENV=prod`.
+
+Para cargar los ejemplos en el PostgreSQL de Compose, inicia los servicios y ejecuta
+`docker compose -f app/docker-compose.yml exec web .venv/bin/python seed.py`.
+
 ```bash
 ./run.sh build   # Compila Vue con Vite
 ./run.sh test    # Ejecuta PyTest
@@ -114,6 +123,6 @@ Otros comandos: `./run.sh start`, `./run.sh docker-start`, `./run.sh docker-stop
 | 3 | [database.py](app/backend/database.py) | Motor, sesión y conexión a PostgreSQL/SQLite |
 | 4 | [api.js](app/frontend/src/api.js) | Peticiones HTTP con fetch y manejo de errores |
 | 5 | [router.js](app/frontend/src/router.js) | Rutas de las cuatro vistas de Vue |
-| 6 | [CursosView.vue](app/frontend/src/CursosView.vue) y [TutoriasView.vue](app/frontend/src/TutoriasView.vue) | Listado, filtros y CRUD desde la interfaz |
+| 6 | [CursosView.vue](app/frontend/src/views/CursosView.vue) y [TutoriasView.vue](app/frontend/src/views/TutoriasView.vue) | Listado, filtros y CRUD desde la interfaz |
 | 7 | [test_crud.py](app/backend/tests/test_crud.py) | Pruebas de CRUD, validaciones y relaciones |
 | 8 | [Dockerfile](app/Dockerfile), [Compose](app/docker-compose.yml) y [render.yaml](app/render.yaml) | Compilación, PostgreSQL y despliegue |

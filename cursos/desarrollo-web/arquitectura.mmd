@@ -1,0 +1,57 @@
+flowchart LR
+    Navegador["Navegador"] -->|"Abre la aplicación"| Index["frontend/index.html<br/>Contiene #app"]
+    Index -->|"Carga el módulo"| MainJS["main.js<br/>Inicializa Vue"]
+
+    subgraph Aplicacion["App.vue"]
+        direction TB
+        Cabecera["Cabecera y navegación"]
+        RouterView["RouterView<br/>Muestra la vista seleccionada"]
+        Cabecera ~~~ RouterView
+    end
+
+    MainJS -->|"Monta App.vue en #app"| Cabecera
+    MainJS -->|"Instala el enrutador"| Router["router.js<br/>Define las rutas"]
+    Cabecera -->|"Navegación por URL"| Router
+    Router -->|"Selecciona un componente"| RouterView
+
+    subgraph Vistas["src/views · se muestra una vista a la vez"]
+        direction TB
+        Home["HomeView.vue<br/>Inicio"]
+        Cursos["CursosView.vue<br/>Listado de cursos"]
+        Form["CursoFormView.vue<br/>Crear y editar curso"]
+        Tutorias["TutoriasView.vue<br/>Gestionar tutorías"]
+        Home ~~~ Cursos ~~~ Form ~~~ Tutorias
+    end
+
+    RouterView -->|"/"| Home
+    RouterView -->|"/cursos"| Cursos
+    RouterView -->|"/cursos/nuevo o /cursos/:id/editar"| Form
+    RouterView -->|"/tutorias"| Tutorias
+
+    Home -->|"Consulta"| API["api.js<br/>Peticiones HTTP"]
+    Cursos -->|"Consulta y elimina"| API
+    Form -->|"Crea y actualiza"| API
+    Tutorias -->|"Gestiona tutorías"| API
+
+    API <-->|"HTTP / JSON: petición y respuesta"| MainPY["main.py · FastAPI<br/>Rutas y CRUD"]
+    MainPY -->|"Usa modelos y validaciones"| Models["models.py<br/>SQLAlchemy y Pydantic"]
+    MainPY <-->|"Consultas y resultados"| Database["database.py<br/>Conexión y sesiones"]
+    Models -.->|"Usa la base declarativa"| Database
+    Database <-->|"Desarrollo sin DATABASE_URL"| SQLite[("SQLite local")]
+    Database <-->|"DATABASE_URL"| Postgres[("PostgreSQL<br/>Docker o Render")]
+
+    subgraph Apoyo["Archivos auxiliares"]
+        direction TB
+        CSS["style.css<br/>Estilos de la interfaz"]
+        Tests["tests/<br/>Pruebas con PyTest"]
+        Run["run.sh<br/>Comandos locales"]
+        Compose["docker-compose.yml<br/>App y PostgreSQL local"]
+        Dockerfile["Dockerfile<br/>Compila Vue y ejecuta FastAPI"]
+        Render["render.yaml<br/>Servicio web y PostgreSQL"]
+        Run -->|"Inicia con Docker"| Compose
+        Compose -->|"Construye la app"| Dockerfile
+        Render -->|"Construye la app"| Dockerfile
+    end
+
+    MainJS -.->|"Importa estilos"| CSS
+    Tests -.->|"Comprueban la API"| MainPY
