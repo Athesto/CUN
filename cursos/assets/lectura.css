@@ -1,0 +1,52 @@
+.view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+}
+.view-switch a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.view-switch a:hover { background: var(--paper); }
+.view-switch a[aria-current="page"] { background: var(--accent); color: white; }
+.flat-table {
+  margin: 16px 0 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.flat-row { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.flat-row:last-child { border-bottom: 0; }
+.flat-row > * + * { margin-top: .65em; }
+.flat-question { color: var(--accent); font-size: 1.05rem; font-weight: 650; }
+.flat-answer { line-height: 1.7; }
+.timestamp [data-time]::before { content: attr(data-time); }
+.review .flat-answer { color: transparent; position: relative; user-select: none; }
+.review .flat-answer > * { visibility: hidden; }
+.review .flat-answer::after {
+  content: 'Respuesta oculta';
+  color: var(--muted);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: var(--paper);
+  font-size: 12px;
+}
+@media print {
+  .view-switch { display: none; }
+  .review .flat-answer { color: var(--ink); user-select: auto; }
+  .review .flat-answer > * { visibility: visible; }
+  .review .flat-answer::after { display: none; }
+  .flat-row { break-inside: avoid; }
+}
