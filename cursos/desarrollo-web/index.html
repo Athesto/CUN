@@ -371,11 +371,9 @@
           <a href="./arquitectura.html">Arquitectura</a>
           <a
             class="primary-link"
-            href="https://cun-desarrollo-web-production.up.railway.app/"
-            target="_blank"
-            rel="noreferrer"
+            href="#prueba-local"
           >
-            Demo en Railway ↗
+            Ejecutar la app
           </a>
         </nav>
       </div>
@@ -390,19 +388,18 @@
           práctica de la <strong>Actividad de Conocimiento Aplicado (ACA)</strong>: un
           <em>Sistema de Gestión de Cursos y Tutorías (CUN)</em> desarrollado con
           <strong>Vue 3</strong>, <strong>Python (FastAPI + uv)</strong>,
-          <strong>PostgreSQL/SQLite</strong>, pruebas automatizadas y despliegue en contenedores
-          Docker multi-cloud.
+          <strong>PostgreSQL</strong>, pruebas automatizadas y despliegue en Render desde GitHub.
         </p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#modulos">Explorar los módulos de estudio</a>
           <a class="btn" href="./arquitectura.html">Ver arquitectura y código →</a>
           <a
             class="btn"
-            href="https://cun-desarrollo-web-production.up.railway.app/docs"
+            href="http://localhost:8000/docs"
             target="_blank"
             rel="noreferrer"
           >
-            Swagger API (/docs) ↗
+            Swagger local (/docs) ↗
           </a>
         </div>
       </section>
@@ -430,16 +427,14 @@
             <h3>Proyecto ACA: Cursos y Tutorías</h3>
             <p>
               Aplicación Full-Stack con <strong>Vue 3 + Vite</strong> en Frontend,
-              <strong>FastAPI + uv + SQLAlchemy</strong> en Backend, CRUD sobre entidades
-              relacionadas y suite de pruebas QA.
+              <strong>FastAPI + SQLAlchemy + uv</strong> en Backend, con CRUD completo de cursos y
+              tutorías sobre PostgreSQL.
             </p>
             <div class="card-footer">
               <a
-                href="https://cun-desarrollo-web-production.up.railway.app/"
-                target="_blank"
-                rel="noreferrer"
+                href="#prueba-local"
               >
-                Abrir despliegue en vivo ↗
+                Ejecutar el proyecto
               </a>
             </div>
           </article>
@@ -505,8 +500,8 @@
                 diseño responsivo y validación de formularios en cliente.
               </p>
               <ul>
-                <li><strong>4 vistas funcionales:</strong> Dashboard, Catálogo de Cursos, Formulario Crear/Editar y Detalle con Tutorías.</li>
-                <li><strong>Capa de servicios:</strong> Consumo centralizado en <code>app/frontend/src/services/api.js</code>.</li>
+                <li><strong>4 vistas:</strong> Inicio, Cursos, Formulario de curso y Tutorías con CRUD funcional.</li>
+                <li><strong>Capa de servicios:</strong> Consumo centralizado en <code>app/frontend/src/api.js</code> y rutas en <code>app/frontend/src/router.js</code>.</li>
                 <li><strong>Proxy local:</strong> Vite redirige <code>/api</code> hacia FastAPI sin problemas de CORS.</li>
               </ul>
             </div>
@@ -524,7 +519,7 @@
                 Pydantic y persistencia relacional con SQLAlchemy.
               </p>
               <ul>
-                <li><strong>Doble entorno de BD:</strong> SQLite en desarrollo local y PostgreSQL en la nube vía <code>DATABASE_URL</code>.</li>
+                <li><strong>Base de datos:</strong> PostgreSQL 16 en Compose y Render mediante <code>DATABASE_URL</code>; SQLite temporal en pruebas.</li>
                 <li><strong>Documentación automática:</strong> Interfaz Swagger interactiva disponible en <code>/docs</code>.</li>
                 <li><strong>SPA Serving:</strong> FastAPI sirve el build de Vue en <code>/</code> y reserva <code>/api/*</code> para JSON.</li>
               </ul>
@@ -543,7 +538,7 @@
               </p>
               <ul>
                 <li><strong>PyTest + HTTPX:</strong> Ejecución en memoria con <code>TestClient</code> mediante <code>./run.sh test</code>.</li>
-                <li><strong>Smoke Test integrado:</strong> <code>app/scripts/check.py</code> valida build Vue + API + <code>/local.sh</code>.</li>
+                <li><strong>Validación integrada:</strong> <code>./run.sh check</code> compila Vue y ejecuta las pruebas de API y frontend con PyTest.</li>
                 <li><strong>Colección de API:</strong> Archivo <code>.json</code> exportable para Postman / Thunder Client con ≥ 6 peticiones.</li>
               </ul>
             </div>
@@ -557,12 +552,11 @@
             <div class="module-body">
               <p>
                 Empaquetado reproducible en una imagen <strong>Docker multi-stage</strong> y
-                despliegue comparativo en 4 plataformas: Railway, Render, AWS ECS (Fargate) y
-                Oracle Cloud VM.
+                despliegue en Render desde GitHub. La comparativa con Railway, AWS ECS y Oracle Cloud VM queda como material de estudio.
               </p>
               <ul>
                 <li>Orquestador <code>./run.sh</code> y módulos en <code>app/scripts/</code>.</li>
-                <li>Lanzamiento en cualquier equipo con un solo comando <code>curl</code>.</li>
+                <li>Despliegue desde GitHub en Render y ejecución local con Docker Compose.</li>
                 <li>Detalle completo en <a href="./arquitectura.html">arquitectura.html</a>.</li>
               </ul>
             </div>
@@ -570,24 +564,23 @@
         </div>
       </section>
 
-      <section class="block">
+      <section id="prueba-local" class="block">
         <div class="section-head">
           <div>
             <p class="eyebrow">Prueba Rápida Local</p>
-            <h2>Ejecuta la app en tu PC en 1 línea</h2>
+            <h2>Ejecuta la app en tu PC</h2>
           </div>
         </div>
         <div class="code-box">
           <div class="code-head">
-            <span>1 contenedor rápido o stack completo (App + PostgreSQL) sin clonar el repo</span>
+            <span>Docker Compose desde el repositorio</span>
             <button class="copy-btn" type="button" id="copy-curl">Copiar</button>
           </div>
-          <pre><code id="curl-cmd"># Prueba rápida (solo la app):
-docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
-
-# Stack completo con PostgreSQL (estilo Coolify / Oracle VM):
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d</code></pre>
+          <pre><code id="curl-cmd">git clone https://github.com/Athesto/CUN.git
+cd CUN/cursos/desarrollo-web/app
+docker compose up --build</code></pre>
         </div>
+        <p>Abre <a href="http://localhost:8000/">la app</a> y <a href="http://localhost:8000/docs">Swagger</a>. Para detenerla, ejecuta <code>docker compose down</code>.</p>
       </section>
 
       <section id="rubrica" class="block">
@@ -601,7 +594,7 @@ curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compos
           <thead>
             <tr>
               <th>Criterio</th>
-              <th>Evidencia en este proyecto</th>
+              <th>Evidencia esperada en el proyecto</th>
               <th>Peso</th>
             </tr>
           </thead>
@@ -613,7 +606,7 @@ curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compos
             </tr>
             <tr>
               <td>Desarrollo Backend y Persistencia</td>
-              <td>FastAPI + SQLAlchemy, CRUD sobre Cursos y Tutorías + SQLite/PostgreSQL</td>
+              <td>FastAPI + SQLAlchemy, CRUD sobre Cursos y Tutorías + PostgreSQL</td>
               <td>20%</td>
             </tr>
             <tr>

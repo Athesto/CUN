@@ -1061,11 +1061,9 @@
             <span class="q-badge" id="topbar-q-count">0</span>
           </a>
           <a
-            href="https://cun-desarrollo-web-production.up.railway.app/"
-            target="_blank"
-            rel="noreferrer"
+            href="./index.html#prueba-local"
           >
-            Demo ↗
+            Ejecutar la app
           </a>
         </nav>
       </div>
@@ -1168,16 +1166,14 @@
         <p class="eyebrow">Despliegue Multi-Cloud</p>
         <h2>Una sola imagen Docker en 4 infraestructuras</h2>
         <p class="sub">
-          Mismo artefacto <code>linux/amd64</code>, cuatro modelos operativos distintos: dos PaaS
-          gestionados, contenedores serverless en AWS y máquina virtual auto-gestionada en Oracle
-          Cloud.
+          El ejercicio usa Render desde GitHub y Docker Compose en local. La comparación de cuatro modelos de infraestructura forma parte del material académico.
         </p>
 
         <div class="cloud-grid">
           <article class="cloud-card">
             <div class="cloud-top">
               <h3>1. Railway</h3>
-              <span class="badge badge-live">Desplegado</span>
+              <span class="badge badge-plan">Referencia</span>
             </div>
             <p>
               PaaS orientado a contenedores con <strong>App Sleeping</strong> (duerme tras 5–10 min
@@ -1186,26 +1182,16 @@
             <ul class="cloud-meta">
               <li><strong>Puerto:</strong> <code>8000</code> (Public Networking)</li>
               <li><strong>Healthcheck:</strong> <code>/api/health</code></li>
-              <li>
-                <strong>URL:</strong>
-                <a
-                  href="https://cun-desarrollo-web-production.up.railway.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  railway.app ↗
-                </a>
-              </li>
             </ul>
           </article>
 
           <article class="cloud-card">
             <div class="cloud-top">
               <h3>2. Render</h3>
-              <span class="badge badge-plan">Fase 6</span>
+              <span class="badge badge-plan">Proyecto ACA</span>
             </div>
             <p>
-              PaaS con Web Service Docker (desde GitHub o <em>Existing Image</em>). Inyecta
+              PaaS con Web Service Docker construido desde GitHub. Inyecta
               <code>PORT</code> dinámicamente (usualmente <code>10000</code>).
             </p>
             <ul class="cloud-meta">
@@ -1238,7 +1224,7 @@
             </div>
             <p>
               Equivalente a servidor local/VPS permanente: corre el stack con
-              <code>docker-compose.prod.yml</code> vía <code>curl</code> sin clonar el repo.
+              <code>docker-compose.yml</code> desde el repositorio clonado.
             </p>
             <ul class="cloud-meta">
               <li><strong>Sin cold start:</strong> Contenedor 24/7 en tu VM</li>
@@ -1264,7 +1250,7 @@
               <tr>
                 <td><strong>Railway</strong></td>
                 <td>PaaS Serverless</td>
-                <td>Docker Hub / GitHub</td>
+                <td>GitHub (Dockerfile)</td>
                 <td><code>8000</code></td>
                 <td>PostgreSQL servicio aparte</td>
                 <td>Sí (5–10 min)</td>
@@ -1272,7 +1258,7 @@
               <tr>
                 <td><strong>Render</strong></td>
                 <td>PaaS</td>
-                <td>Existing Image / GitHub</td>
+                <td>GitHub (Dockerfile)</td>
                 <td><code>$PORT</code> (10000)</td>
                 <td>Postgres 30d o externo</td>
                 <td>Sí (15 min)</td>
@@ -1280,7 +1266,7 @@
               <tr>
                 <td><strong>AWS ECS Fargate</strong></td>
                 <td>CaaS Serverless</td>
-                <td>Docker Hub / ECR</td>
+                <td>Amazon ECR</td>
                 <td><code>8000</code></td>
                 <td>RDS / externo</td>
                 <td>No (cobra por segundo activo)</td>
@@ -1288,9 +1274,9 @@
               <tr>
                 <td><strong>Oracle Cloud VM</strong></td>
                 <td>IaaS / Self-hosted</td>
-                <td><code>docker-compose.prod.yml</code></td>
+                <td><code>docker-compose.yml</code></td>
                 <td><code>8000</code> (+ proxy 443)</td>
-                <td>Contenedor Postgres + volumen</td>
+                <td>PostgreSQL con volumen</td>
                 <td>No (24/7)</td>
               </tr>
             </tbody>
@@ -1453,7 +1439,7 @@
             summary:
               "El directorio desarrollo-web/ separa limpiamente los 3 productos: las páginas estáticas de GitHub Pages en la raíz (index.html y arquitectura.html), los informes en aca/ y la aplicación desplegable autocontenida en app/ (backend/, frontend/, Docker y scripts).",
             why:
-              "Aislar todo el código desplegable en app/ mantiene la raíz limpia para GitHub Pages, simplifica el contexto de Docker (.dockerignore) y permite usar app/ directamente como Root Directory en Render o Railway sin disparar deploys al editar documentación.",
+              "Aislar todo el código desplegable en app/ mantiene la raíz limpia para GitHub Pages, simplifica el contexto de Docker (.dockerignore) y permite usar app/ directamente como Root Directory en Render sin disparar deploys al editar documentación.",
             file: "desarrollo-web/",
             code: `desarrollo-web/
 ├── index.html                      # [Producto 1] Tutorial de la clase (GitHub Pages)
@@ -1463,18 +1449,20 @@
 │   └── Formato_ACA_Desarrollo_Web.pdf  # Documentos e informes del ACA
 └── app/                            # [Producto 2] Aplicación desplegable (Root Directory cloud)
     ├── Dockerfile                  # Multi-stage: Node 20 (Vue) -> Python 3.12 + uv (FastAPI)
-    ├── docker-compose.yml          # Desarrollo local (build: . + PostgreSQL 16)
-    ├── docker-compose.prod.yml     # Usuario final / Oracle VM / Coolify (image: remota + Postgres)
-    ├── scripts/                    # setup.sh, dev.sh, docker.sh, local.sh, check.py
+    ├── docker-compose.yml          # Ejecución local (app + PostgreSQL 16)
+    ├── render.yaml                 # Blueprint de Render
+    ├── scripts/                    # setup.sh, dev.sh
     ├── backend/
     │   ├── .python-version         # Fija Python 3.12 (paridad 1:1 con Docker)
     │   ├── pyproject.toml          # Dependencias y grupos dev gestionados por uv
     │   ├── uv.lock                 # Lockfile reproducible
-    │   ├── app/main.py             # API REST + Swagger + servidor SPA
-    │   └── tests/test_health.py    # Pruebas PyTest ASGI
+    │   ├── database.py             # Motor, sesión y conexión SQLAlchemy
+    │   ├── models.py               # Modelos SQLAlchemy + esquemas Pydantic
+    │   ├── main.py                 # API REST + CRUD + Swagger + servidor SPA
+    │   └── tests/                  # test_health.py, test_crud.py y conftest.py
     └── frontend/
         ├── vite.config.js          # Plugin Vue 3 + proxy local /api -> :8000
-        └── src/                    # App.vue, router/, services/api.js, views/`,
+        └── src/                    # Plano: App.vue, router.js, api.js y vistas Vue`,
             highlights: [
               {
                 title: "Separación GitHub Pages vs app/",
@@ -1486,7 +1474,7 @@
               },
               {
                 title: "Paridad local y nube",
-                detail: "Mismo Python 3.12, mismo Vue build y misma variable DATABASE_URL.",
+                detail: "Mismo Dockerfile, Python 3.12, build de Vue y PostgreSQL 16.",
               },
             ],
           },
@@ -1500,15 +1488,17 @@
             summary:
               "En lugar de pip y requirements.txt manuales, el backend usa uv con pyproject.toml, .python-version (3.12) y uv.lock para instalaciones deterministas en milisegundos.",
             why:
-              "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --frozen --no-dev solo lo necesario para producción.",
+              "Separar dependencies (producción) de [dependency-groups] dev (pytest, httpx) permite que Docker instale con uv sync --locked --no-dev solo lo necesario para producción.",
             file: "app/backend/pyproject.toml",
             code: `[project]
 name = "aca-desarrollo-web-backend"
-version = "0.2.0"
+version = "0.3.0"
 description = "Backend FastAPI para el Sistema de Gestión de Cursos y Tutorías (CUN)."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.6,<0.116.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "sqlalchemy>=2.0,<3.0",
     "uvicorn[standard]>=0.34.0,<0.35.0",
 ]
 
@@ -1528,7 +1518,7 @@ testpaths = ["tests"]`,
               },
               {
                 title: "Build de Docker ultrarrápido",
-                detail: "uv sync --frozen --no-dev instala todo el entorno en ~1.6 segundos.",
+                detail: "uv sync --locked --no-dev instala las dependencias de producción desde el lockfile.",
               },
               {
                 title: "Configuración PyTest integrada",
@@ -1540,45 +1530,78 @@ testpaths = ["tests"]`,
             id: "fastapi",
             num: "03",
             short: "FastAPI",
-            sub: "app/backend/app/main.py",
+            sub: "backend/main.py",
             tag: "Backend · API REST",
-            title: "Endpoints REST, /local.sh y fallback SPA en FastAPI",
+            title: "CRUD de cursos y tutorías, validaciones y fallback SPA en FastAPI",
             summary:
-              "FastAPI expone /api/health, /api/hello, documentación automática en /docs y el script /local.sh, mientras sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
+              "FastAPI expone /api/health y el CRUD completo de /api/cursos y /api/tutorias con SQLAlchemy, validación Pydantic en models.py y documentación automática en /docs. También sirve el build estático de Vue 3 en / y cualquier ruta del router del cliente.",
             why:
-              "Registrar las rutas /api/* antes del catch-all /{full_path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
-            file: "app/backend/app/main.py",
-            code: `@app.get("/api/health", tags=["Sistema"])
-def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "aca-desarrollo-web", "environment": APP_ENV}
+              "Separar main.py, database.py y models.py mantiene el backend legible. Registrar las rutas /api/* antes de /{path:path} asegura que Vue Router funcione al recargar /cursos o /tutorias sin convertir errores de API en HTML.",
+            file: "app/backend/main.py",
+            code: `import os
+from pathlib import Path
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session
 
-@app.get("/api/hello", tags=["Sistema"])
-def hello(name: str = Query(default="Mundo", min_length=1, max_length=60)) -> dict[str, str]:
-    clean_name = name.strip() or "Mundo"
-    return {
-        "message": f"Hola, {clean_name}! FastAPI + uv + Vue 3 corriendo en Docker.",
-        "service": "ACA Desarrollo Web — CUN",
-        "environment": APP_ENV,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-    }
+from database import Base, engine, get_db
+from models import Curso, CursoCreate, CursoOut, CursoUpdate, Tutoria, TutoriaCreate, TutoriaOut, TutoriaUpdate
 
-@app.get("/{full_path:path}", include_in_schema=False)
-def serve_spa(full_path: str):
-    if full_path == "api" or full_path.startswith("api/"):
-        raise HTTPException(status_code=404, detail="Endpoint no encontrado")
-    # Verifica el archivo dentro de STATIC_DIR (evitando path traversal) o devuelve index.html`,
+Base.metadata.create_all(bind=engine)
+app = FastAPI(title="ACA Desarrollo Web API", version="0.3.0")
+environment = os.getenv("APP_ENV", "development")
+static = Path(os.getenv("STATIC_DIR", Path(__file__).resolve().parent / "static"))
+DbSession = Depends(get_db)
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "service": "aca-desarrollo-web", "environment": environment}
+
+
+@app.get("/api/cursos", response_model=list[CursoOut])
+def listar_cursos(db: DbSession, q: str | None = Query(default=None, max_length=100)):
+    stmt = select(Curso)
+    if q and q.strip():
+        patron = f"%{q.strip()}%"
+        stmt = stmt.where(or_(Curso.codigo.ilike(patron), Curso.nombre.ilike(patron), Curso.docente.ilike(patron)))
+    return db.scalars(stmt.order_by(Curso.id)).all()
+
+
+@app.post("/api/cursos", response_model=CursoOut, status_code=201)
+def crear_curso(datos: CursoCreate, db: DbSession):
+    # Normaliza el código a mayúsculas, valida unicidad (409) y persiste
+    # Captura IntegrityError ante concurrencia y revierte la transacción
+    ...
+
+
+# También: GET/PUT/DELETE /api/cursos/{id}, GET /api/cursos/{id}/tutorias
+# y CRUD completo en /api/tutorias + /api/tutorias/{id}.
+
+# Vue: archivos compilados y rutas del navegador
+if (static / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=static / "assets"), name="assets")
+
+if (static / "index.html").is_file():
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str):
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, "Endpoint no encontrado")
+        return FileResponse(static / "index.html")`,
             highlights: [
               {
                 title: "Validación automática Pydantic",
-                detail: "Query(min_length=1, max_length=60) rechaza entradas inválidas con HTTP 422.",
+                detail: "Los esquemas de models.py validan rangos, textos y fechas y responden HTTP 422 ante datos inválidos.",
               },
               {
-                title: "Seguridad en archivos estáticos",
-                detail: "candidate.relative_to(STATIC_DIR) impide leer archivos fuera de /app/static.",
+                title: "Persistencia SQLAlchemy",
+                detail: "database.py conecta PostgreSQL en Compose/Render y SQLite en pruebas; models.py define la relación 1:N con ON DELETE RESTRICT, sin cascada, y normaliza el código a mayúsculas.",
               },
               {
-                title: "Swagger listo sin código extra",
-                detail: "Cada nuevo endpoint CRUD que agreguemos aparece al instante en /docs.",
+                title: "Swagger con CRUD completo",
+                detail: "Todos los endpoints de cursos y tutorías aparecen en /docs con sus esquemas de entrada y salida.",
               },
             ],
           },
@@ -1593,26 +1616,27 @@ def serve_spa(full_path: str):
               "El frontend usa Vue 3 con Composition API (<script setup>) y Vue Router para navegar entre las 4 vistas de la ACA (Inicio, Cursos, Nuevo Curso y Tutorías) sin recargar la página.",
             why:
               "vite.config.js hace proxy de /api hacia http://localhost:8000 en desarrollo, logrando que el mismo código de Vue funcione sin cambiar URLs en local ni en producción.",
-            file: "app/frontend/src/router/index.js",
+            file: "app/frontend/src/router.js",
             code: `import { createRouter, createWebHistory } from "vue-router";
-import HomeView from "../views/HomeView.vue";
-import ModulePreviewView from "../views/ModulePreviewView.vue";
-
-const routes = [
-  { path: "/", name: "dashboard", component: HomeView },
-  { path: "/cursos", name: "cursos", component: ModulePreviewView, props: { ... } },
-  { path: "/cursos/nuevo", name: "nuevo-curso", component: ModulePreviewView, props: { ... } },
-  { path: "/tutorias", name: "tutorias", component: ModulePreviewView, props: { ... } },
-];
+import HomeView from "./HomeView.vue";
+import CursosView from "./CursosView.vue";
+import CursoFormView from "./CursoFormView.vue";
+import TutoriasView from "./TutoriasView.vue";
 
 export default createRouter({
   history: createWebHistory(),
-  routes,
+  routes: [
+    { path: "/", name: "inicio", component: HomeView },
+    { path: "/cursos", name: "cursos", component: CursosView },
+    { path: "/cursos/nuevo", name: "nuevo-curso", component: CursoFormView },
+    { path: "/cursos/:id/editar", name: "editar-curso", component: CursoFormView },
+    { path: "/tutorias", name: "tutorias", component: TutoriasView },
+  ],
 });`,
             highlights: [
               {
-                title: "Bundle mínimo (~102 KB)",
-                detail: "Solo 36 paquetes npm y 0 vulnerabilidades; compila en ~330 ms.",
+                title: "Bundle de Vue y Vue Router",
+                detail: "Vue y Vue Router son las dos dependencias principales del frontend.",
               },
               {
                 title: "Shell persistente en App.vue",
@@ -1620,7 +1644,7 @@ export default createRouter({
               },
               {
                 title: "Diseño responsivo",
-                detail: "CSS Grid y Flexbox adaptados a móvil y escritorio sin librerías pesadas.",
+                detail: "Una hoja CSS sencilla organiza las vistas con Grid y Flexbox.",
               },
             ],
           },
@@ -1628,32 +1652,40 @@ export default createRouter({
             id: "servicios",
             num: "05",
             short: "Servicios API",
-            sub: "services/api.js",
+            sub: "frontend/src/api.js",
             tag: "Frontend · Capa HTTP",
-            title: "Cliente HTTP centralizado en app/frontend/src/services/api.js",
+            title: "Cliente HTTP centralizado en app/frontend/src/api.js",
             summary:
-              "Todas las llamadas fetch pasan por un módulo dedicado que añade cabeceras JSON, mide la latencia de cada solicitud y normaliza el resultado { ok, status, elapsedMs, data }.",
+              "fetchJson consulta la API, mide el tiempo de respuesta, gestiona errores de red y soporta respuestas 204. El objeto api agrupa get, post, put y delete para todas las vistas.",
             why:
-              "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y facilita conectar los futuros endpoints CRUD de Cursos y Tutorías.",
-            file: "app/frontend/src/services/api.js",
-            code: `export async function fetchJson(url, options = {}) {
-  const started = performance.now();
-  const response = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    ...options,
-  });
-  const elapsedMs = Math.round(performance.now() - started);
-
-  let data = null;
-  try { data = await response.json(); }
-  catch { data = { raw: await response.text() }; }
-
-  return { ok: response.ok, status: response.status, elapsedMs, data };
+              "Desacoplar las llamadas HTTP de los componentes .vue evita duplicar lógica de fetch/errores y conecta los formularios de Cursos y Tutorías con los endpoints CRUD.",
+            file: "app/frontend/src/api.js",
+            code: `export async function fetchJson(url, options) {
+  const start = performance.now();
+  try {
+    const response = await fetch(url, options);
+    let data = null;
+    if (response.status !== 204) {
+      data = await response.json().catch(() => ({ error: "Respuesta no JSON" }));
+    }
+    return { ok: response.ok, status: response.status, elapsedMs: Math.round(performance.now() - start), data };
+  } catch (error) {
+    return { ok: false, status: 0, elapsedMs: Math.round(performance.now() - start), data: { error: error.message } };
+  }
 }
 
-export const getHealth = () => fetchJson("/api/health");
-export const getHello = (name = "CUN") =>
-  fetchJson(\`/api/hello?\${new URLSearchParams({ name: name.trim() || "Mundo" })}\`);`,
+const jsonOptions = (method, body) => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+export const api = {
+  get: (url) => fetchJson(url),
+  post: (url, body) => fetchJson(url, jsonOptions("POST", body)),
+  put: (url, body) => fetchJson(url, jsonOptions("PUT", body)),
+  delete: (url) => fetchJson(url, { method: "DELETE" }),
+};`,
             highlights: [
               {
                 title: "Rutas relativas portables",
@@ -1664,8 +1696,8 @@ export const getHello = (name = "CUN") =>
                 detail: "Devuelve código HTTP y milisegundos para mostrar telemetría real en la UI.",
               },
               {
-                title: "Listo para POST/PUT/DELETE",
-                detail: "Solo requiere pasar method y body JSON para cada operación CRUD.",
+                title: "Cobertura CRUD completa",
+                detail: "get, post, put y delete alimentan los formularios de cursos y tutorías y sus listados con filtros.",
               },
             ],
           },
@@ -1673,44 +1705,61 @@ export const getHello = (name = "CUN") =>
             id: "pruebas",
             num: "06",
             short: "PyTest + QA",
-            sub: "tests & check.py",
+            sub: "tests/test_crud.py",
             tag: "Calidad · QA",
-            title: "Pruebas automatizadas con PyTest y Smoke Test integrado",
+            title: "Pruebas automatizadas de CRUD, validaciones y SPA con PyTest",
             summary:
-              "El proyecto combina 5 pruebas rápidas en app/backend/tests/test_health.py (TestClient ASGI) con un smoke test en app/scripts/check.py que valida el build real de Vue servido por FastAPI.",
+              "La suite PyTest cubre health, Swagger, el CRUD completo de cursos y tutorías, filtros, validaciones 422, duplicados 409, normalización de códigos, rechazo 409 al eliminar cursos con tutorías, IntegrityError ante concurrencia y las rutas de la SPA compilada. run.sh check compila Vue y ejecuta toda la suite.",
             why:
-              "Probar tanto casos exitosos (200) como rutas inexistentes (404) y fallback SPA antes de cada push evita publicar contenedores rotos y cubre el 15% de QA de la rúbrica.",
-            file: "app/backend/tests/test_health.py",
-            code: `from fastapi.testclient import TestClient
-from app.main import app
+              "Las pruebas usan una base SQLite temporal aislada mediante conftest.py, por lo que verifican la persistencia real sin depender de PostgreSQL en cada ejecución.",
+            file: "app/backend/tests/",
+            code: `# conftest.py configura DATABASE_URL a una SQLite temporal y limpia tablas por prueba.
+import pytest
+from fastapi.testclient import TestClient
+from database import Base, engine
+from main import app
 
-client = TestClient(app)
 
-def test_health_returns_ok():
-    response = client.get("/api/health")
-    assert response.status_code == 200
-    assert response.json()["status"] == "ok"
+@pytest.fixture(autouse=True)
+def base_de_datos_limpia():
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
+    yield
 
-def test_unknown_api_endpoint_returns_404():
-    response = client.get("/api/no-existe")
-    assert response.status_code == 404
 
-def test_local_script_endpoint():
-    response = client.get("/local.sh")
-    assert response.status_code == 200
-    assert response.text.startswith("#!/usr/bin/env bash")`,
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+
+# test_crud.py
+def test_crud_curso_completo(client, curso_payload):
+    creado = client.post("/api/cursos", json=curso_payload)
+    assert creado.status_code == 201
+    curso_id = creado.json()["id"]
+
+    actualizado = client.put(f"/api/cursos/{curso_id}", json={"cupo": 40})
+    assert actualizado.status_code == 200
+    assert actualizado.json()["cupo"] == 40
+
+    assert client.delete(f"/api/cursos/{curso_id}").status_code == 204
+    assert client.get(f"/api/cursos/{curso_id}").status_code == 404
+
+
+# test_health.py verifica /api/health, /docs, OpenAPI y la SPA
+# en /, /cursos, /cursos/nuevo, /cursos/1/editar y /tutorias.`,
             highlights: [
               {
-                title: "Ejecución en ~0.3 segundos",
-                detail: "uv run pytest corre todo en memoria sin levantar puertos reales.",
+                title: "Ejecución en menos de un segundo",
+                detail: "uv run pytest corre contra SQLite temporal sin levantar puertos reales.",
               },
               {
-                title: "7 aserciones integradas",
-                detail: "app/scripts/check.py prueba /, /cursos, /docs, /api/health, /api/hello, 404 y /local.sh.",
+                title: "Cobertura funcional alta",
+                detail: "Las pruebas validan cursos y tutorías, filtros, errores 404/409/422, integridad sin cascada, concurrencia, normalización de URL y rutas de la SPA.",
               },
               {
-                title: "Base para Fase 5",
-                detail: "Se ampliará con pruebas CRUD sobre BD temporal y colección Postman (.json).",
+                title: "Aislada y repetible",
+                detail: "conftest.py recrea las tablas antes de cada prueba y elimina el archivo temporal al finalizar.",
               },
             ],
           },
@@ -1718,50 +1767,44 @@ def test_local_script_endpoint():
             id: "docker",
             num: "07",
             short: "Docker & Compose",
-            sub: "Multi-stage + 2 YAML",
+            sub: "Multi-stage + Compose",
             tag: "Contenedor",
-            title: "Dockerfile Multi-Stage y estrategia de dos docker-compose",
+            title: "Dockerfile Multi-Stage y Docker Compose",
             summary:
-              "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia python:3.12-slim + uv. Además se separan docker-compose.yml (dev con build) y docker-compose.prod.yml (usuario final con imagen remota).",
+              "El Dockerfile compila Vue en node:20-alpine y copia únicamente dist/ hacia la imagen oficial de Python 3.12 con uv. Docker Compose construye la imagen y levanta PostgreSQL localmente. Render usa el mismo Dockerfile desde GitHub y crea PostgreSQL gestionado.",
             why:
-              "Tener dos compose (estilo Coolify) permite desarrollar compilando local o levantar App + PostgreSQL en cualquier servidor en 1 línea vía curl sin clonar el repositorio.",
+              "Un Dockerfile permite compartir el mismo proceso de compilación entre Docker Compose y Render.",
             file: "app/Dockerfile",
-            code: `# Etapa 1: Build Vue 3 (Vite)
-FROM node:20-alpine AS frontend-builder
+            code: `# 1. Compilar Vue
+FROM node:20-alpine AS frontend
 WORKDIR /frontend
-COPY frontend/package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
-COPY frontend/ ./
-RUN npm run build
+COPY frontend/ .
+RUN npm ci && npm run build
 
-# Etapa 2: Runtime Python 3.12 + uv
-FROM python:3.12-slim AS runtime
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 \\
-    UV_LINK_MODE=copy APP_ENV=production PORT=8000 PATH="/app/.venv/bin:$PATH"
+# 2. Ejecutar FastAPI con el frontend compilado
+FROM ghcr.io/astral-sh/uv:python3.12-trixie-slim
 WORKDIR /app
-COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project
-COPY backend/app ./app
-COPY scripts/local.sh ./scripts/local.sh
-COPY --from=frontend-builder /frontend/dist ./static
-RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser \\
-    && chown -R appuser:appgroup /app
-USER appuser
+COPY backend/ .
+RUN uv sync --locked --no-dev
+COPY --from=frontend /frontend/dist ./static
+
+ENV APP_ENV=production
 EXPOSE 8000
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
+RUN useradd --create-home appuser
+USER appuser
+CMD ["sh", "-c", "exec .venv/bin/uvicorn main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
             highlights: [
               {
-                title: "Usuario no-root y HEALTHCHECK",
-                detail: "Corre como appuser y verifica /api/health usando urllib de Python estándar.",
+                title: "Usuario sin privilegios",
+                detail: "FastAPI se ejecuta como appuser y Render verifica /api/health.",
               },
               {
                 title: "Puerto dinámico ($PORT)",
                 detail: "Acepta 8000 (Railway/ECS/OCI) o 10000 (Render) sin recompilar la imagen.",
               },
               {
-                title: "Despliegue remoto en 1 línea",
-                detail: "curl -fsSL .../app/docker-compose.prod.yml | docker compose -f - up -d.",
+                title: "Despliegue desde GitHub",
+                detail: "Render usa app/render.yaml para construir la app y crear PostgreSQL.",
               },
             ],
           },
@@ -1773,11 +1816,11 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
             tag: "DevOps · CLI",
             title: "Orquestador run.sh y scripts modulares en app/scripts/",
             summary:
-              "Basado en el patrón Taskfile (athesto.github.io/scripts/bash/run.sh), ./run.sh expone comandos cortos en la raíz y delega la lógica pesada a app/scripts/setup.sh, dev.sh, docker.sh, local.sh y check.py.",
+              "El archivo run.sh usa case para ejecutar comandos de npm, uv y Docker Compose desde la raíz del proyecto. Los scripts de preparación y desarrollo están en app/scripts/. Las pruebas están en backend/tests/.",
             why:
-              "Mantener run.sh liviano y estricto (set -euo pipefail, bloqueo de funciones _privadas, compatible con Bash 3.2 de macOS) estandariza todo el ciclo de vida del proyecto.",
+              "El menú case muestra cómo cada comando de la terminal se relaciona con una tarea del proyecto.",
             file: "run.sh & app/scripts/",
-            code: `# Configuración inicial (uv sync + npm ci + .env)
+            code: `# Configuración inicial (uv sync + npm ci)
 ./run.sh setup
 
 # Validación completa antes de commit o deploy (Vue build + PyTest + Smoke Test)
@@ -1786,26 +1829,26 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]`,
 # Desarrollo simultáneo (FastAPI --reload + Vite HMR, cierre limpio con Ctrl+C)
 ./run.sh dev
 
-# Empaquetar y publicar imagen linux/amd64 (usa IMAGE_NAME de .env o argumento)
+# Construir y ejecutar con Docker Compose
 ./run.sh docker-build
-./run.sh docker-start 10000
-./run.sh docker-push athesto/cun-desarrollo-web:latest
+./run.sh docker-start
+./run.sh docker-stop
 
-# Uso rápido sin clonar el repo (1 contenedor o stack completo con Postgres)
-docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d`,
+# Uso directo desde desarrollo-web/
+cd app
+docker compose up --build`,
             highlights: [
               {
-                title: "Imagen configurable",
-                detail: "Soporta argumento CLI, variable de entorno o IMAGE_NAME en .env (Docker Hub o GHCR).",
+                title: "Configuración local sencilla",
+                detail: "Compose usa el puerto 8000 y credenciales locales de ejemplo. Render asigna PORT y DATABASE_URL.",
               },
               {
-                title: "Multi-arquitectura desde Mac",
-                detail: "docker-push compila --platform linux/amd64 para servidores cloud Linux.",
+                title: "Despliegue en Render",
+                detail: "Render construye automáticamente desde GitHub.",
               },
               {
-                title: "Mantenimiento modular",
-                detail: "Cada tarea pesada vive en app/scripts/ dejando run.sh fácil de leer y extender.",
+                title: "Comandos directos",
+                detail: "Las tareas de Docker llaman directamente a docker compose desde run.sh.",
               },
             ],
           },

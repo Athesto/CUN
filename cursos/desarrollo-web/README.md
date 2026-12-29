@@ -1,56 +1,119 @@
-# Desarrollo Web (CUN) — 3 Productos (Vue 3 + FastAPI + uv + Docker)
+# Desarrollo Web (CUN) — Vue 3 + FastAPI + uv + Docker
 
-Repositorio de la asignatura **Desarrollo Web (CUN)** organizado en **3 productos**:
-1. **[index.html](./index.html)** — Tutorial y bitácora de la clase en un solo archivo (GitHub Pages).
-2. **Proyecto ACA (`app/` — `backend/` + `frontend/` + `Dockerfile`)** — *Sistema de Gestión de Cursos y Tutorías (CUN)* construido con **Vue 3 + Vite + Vue Router** y **Python (FastAPI + uv)**. Los documentos e informes del entregable viven en **`aca/`** (como [Formato_ACA_Desarrollo_Web.pdf](./aca/Formato_ACA_Desarrollo_Web.pdf)).
-3. **[arquitectura.html](./arquitectura.html)** — Recorrido interactivo del código (`uv`, FastAPI, Vue 3, PyTest, Docker, `run.sh`) y comparativa de despliegue en **Railway, Render, AWS ECS (Fargate) y Oracle Cloud VM**.
+Repositorio de la asignatura **Desarrollo Web (CUN)**:
 
-## Endpoints de la app
-- `GET /` — Interfaz SPA en Vue 3 compilada y servida por FastAPI.
-- `GET /api/health` — Healthcheck para Docker, Railway, Render, ECS y OCI.
-- `GET /api/hello?name=CUN` — Endpoint de verificación con timestamp UTC.
-- `GET /docs` — Documentación interactiva Swagger/OpenAPI.
-- `GET /local.sh` — Instalador 1-línea para levantar el contenedor localmente con `curl`.
+- [Tutorial y bitácora](./index.html).
+- Proyecto ACA en `app/`, construido con Vue 3, Vite, Vue Router, FastAPI, SQLAlchemy y uv. Informes en [aca/](./aca/).
+- [Arquitectura y recorrido del código](./arquitectura.html).
 
----
+## Estructura del proyecto
 
-## Levantar localmente (sin clonar el repositorio)
-
-### Opción 1 — Rápida (solo el contenedor de la app, sin PostgreSQL externo)
-```bash
-docker run --rm -p 8000:8000 athesto/cun-desarrollo-web:latest
+```text
+app/
+├── Dockerfile                  # Multi-stage: Vue -> FastAPI
+├── docker-compose.yml          # App + PostgreSQL 16 local
+├── render.yaml                 # Blueprint de Render (web + PostgreSQL)
+├── scripts/                    # setup.sh y dev.sh
+├── backend/
+│   ├── main.py                 # API REST, CRUD, Swagger y servidor SPA
+│   ├── database.py             # Conexión SQLAlchemy (PostgreSQL / SQLite)
+│   ├── models.py               # Modelos SQLAlchemy y esquemas Pydantic
+│   └── tests/                  # PyTest: health, CRUD y SPA
+└── frontend/
+    └── src/                    # Plano: main.js, router.js, api.js, App.vue y vistas
+        ├── HomeView.vue        # Inicio y pruebas de la API
+        ├── CursosView.vue      # Listado, búsqueda y eliminación de cursos sin tutorías
+        ├── CursoFormView.vue   # Crear y editar curso
+        └── TutoriasView.vue    # CRUD de tutorías por curso
 ```
 
-### Opción 2 — Stack completo estilo Coolify / Oracle VM (App + PostgreSQL persistente)
-Usa `app/docker-compose.prod.yml` directamente desde GitHub Pages:
+## Ejecutar con Docker Compose
+
+Desde la raíz del repositorio `Athesto/CUN`:
 
 ```bash
-# Directo en 1 línea (sin descargar archivos):
-curl -fsSL https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml | docker compose -f - up -d
-
-# O guardando el archivo en tu servidor / PC:
-curl -fsSLO https://athesto.github.io/CUN/cursos/desarrollo-web/app/docker-compose.prod.yml
-docker compose -f docker-compose.prod.yml up -d
+cd cursos/desarrollo-web/app
+docker compose up --build
 ```
 
-### Opción 3 — Desarrollo local desde el repositorio clonado (`build: .` + PostgreSQL)
+Abre http://localhost:8000. Para detener la aplicación, ejecuta `docker compose down`.
+Compose inicia también PostgreSQL 16 con un volumen persistente y credenciales de ejemplo (usuario `cun`, contraseña `cun_dev` y base de datos `cun_cursos`). La aplicación recibe `DATABASE_URL` automáticamente. No necesitas crear un archivo .env para ejecutar Compose.
+
+## Despliegue en Render desde GitHub
+
+1. En [Render](https://dashboard.render.com/), selecciona **New → Blueprint** y conecta el repositorio `Athesto/CUN`.
+2. En Blueprint Path, introduce `cursos/desarrollo-web/app/render.yaml`.
+3. Aplica el Blueprint para crear el servicio web y PostgreSQL con el plan gratuito.
+
+Render construye el Dockerfile directamente desde el repositorio y despliega automáticamente los cambios en la rama vinculada. Docker Compose utiliza ese mismo Dockerfile para ejecutar la aplicación localmente.
+
+Si configuras los recursos manualmente, crea primero PostgreSQL y usa estos valores para el Web Service:
+
+| Configuración | Valor |
+| --- | --- |
+| Runtime | Docker |
+| Root Directory | `cursos/desarrollo-web/app` |
+| Dockerfile Path | `./Dockerfile` |
+| Health Check Path | `/api/health` |
+| Environment | `DATABASE_URL` = URL interna de PostgreSQL |
+
+Render genera las credenciales de PostgreSQL e inyecta `DATABASE_URL`. El Dockerfile utiliza el puerto `PORT` asignado por Render. La base de datos gratuita de Render caduca a los 30 días ([documentación de Render](https://render.com/docs/free)).
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/` | SPA de Vue (build en producción o Vite en desarrollo). |
+| `GET` | `/api/health` | Comprobación de estado. |
+| `GET` | `/docs` | Swagger/OpenAPI. |
+| `GET` | `/api/cursos` | Lista cursos. Filtros opcionales: `q`, `docente`, `creditos`. |
+| `POST` | `/api/cursos` | Crea un curso (`201`). |
+| `GET` | `/api/cursos/{id}` | Consulta un curso (`404` si no existe). |
+| `PUT` | `/api/cursos/{id}` | Actualiza un curso (parcial o total). |
+| `DELETE` | `/api/cursos/{id}` | Elimina un curso sin tutorías (`204`); responde `409` y conserva los datos si tiene tutorías. |
+| `GET` | `/api/cursos/{id}/tutorias` | Lista las tutorías de un curso. |
+| `GET` | `/api/tutorias` | Lista tutorías. Filtros opcionales: `curso_id`, `q`. |
+| `POST` | `/api/tutorias` | Crea una tutoría asociada a un curso existente (`201`). |
+| `GET` | `/api/tutorias/{id}` | Consulta una tutoría (`404` si no existe). |
+| `PUT` | `/api/tutorias/{id}` | Actualiza una tutoría. |
+| `DELETE` | `/api/tutorias/{id}` | Elimina una tutoría (`204`). |
+
+### Entidades y validaciones
+
+- **Curso**: `codigo` (2–20 caracteres, normalizado a mayúsculas antes de guardar y único sin distinguir mayúsculas), `nombre` (2–120), `creditos` (entero 1–10), `cupo` (entero 1–500), `docente` (2–100). Los textos se recortan y no pueden quedar vacíos.
+- **Tutoría**: `curso_id` (debe existir), `fecha` (fecha válida `YYYY-MM-DD`), `tutor` (2–100), `cupo` (entero 1–200). Relación 1:N con `Curso` sin borrado en cascada (`ON DELETE RESTRICT`); un curso con tutorías no se puede eliminar.
+- Los errores de validación responden `422`, los recursos inexistentes `404` y los conflictos `409` (código de curso duplicado o intento de eliminar un curso con tutorías). Si una escritura concurrente infringe una restricción de integridad, la API revierte la transacción (`IntegrityError`) y responde `409` sin perder datos.
+
+## Ejecutar localmente sin Docker
+
 ```bash
-docker compose -f app/docker-compose.yml up --build
+./run.sh setup
+./run.sh dev
 ```
 
----
+El modo `dev` sirve Vue en http://localhost:5173 y FastAPI en http://localhost:8000. Si no se define `DATABASE_URL`, el backend usa SQLite local (`app/backend/cursos.db`); en Compose y Render usa PostgreSQL mediante `DATABASE_URL`.
 
-## Uso rápido con `./run.sh`
+## Calidad y pruebas
 
 ```bash
-./run.sh --help              # Ver todos los comandos
-./run.sh setup               # uv sync + npm ci + .env
-./run.sh check               # Compila Vue 3, corre uv run pytest y smoke test integrado
-./run.sh test                # Corre solo PyTest (acepta args extra, ej: -k health)
-./run.sh dev                 # Levanta FastAPI (--reload) + Vite (Vue 3) juntos
-./run.sh start 8000          # Sirve el full-stack compilado como en producción
-./run.sh docker-build        # Construye la imagen multi-stage (Node -> Python + uv)
-./run.sh docker-start 10000  # Corre el contenedor simulando PORT=10000
-./run.sh docker-push         # Compila linux/amd64 y publica IMAGE_NAME (o el tag que pases)
-./run.sh clean               # Limpia dist y cachés (--all también borra .venv/node_modules)
+./run.sh build   # Compila Vue con Vite
+./run.sh test    # Ejecuta PyTest
+./run.sh check   # Compila Vue y ejecuta toda la suite PyTest
 ```
+
+La suite cubre los endpoints previos (`health`, Swagger y SPA), el CRUD completo de cursos y tutorías, filtros, validaciones Pydantic, normalización de códigos a mayúsculas, duplicados, relaciones 1:N sin cascada, rechazo `409` al eliminar cursos con tutorías y manejo de `IntegrityError` ante concurrencia. Las pruebas usan una base SQLite temporal aislada, por lo que no requieren PostgreSQL.
+
+Otros comandos: `./run.sh start`, `./run.sh docker-start`, `./run.sh docker-stop`, `./run.sh clean`. El comando `clean` limpia artefactos generados y conserva la base SQLite local (`cursos.db`), los volúmenes y los archivos `.env`. Consulta `./run.sh --help`.
+
+## Recorrido para explicar en clase
+
+| Orden | Archivo | Concepto |
+| --- | --- | --- |
+| 1 | [main.py](app/backend/main.py) | API REST, CRUD, respuestas JSON y Swagger |
+| 2 | [models.py](app/backend/models.py) | Modelos SQLAlchemy y esquemas Pydantic |
+| 3 | [database.py](app/backend/database.py) | Motor, sesión y conexión a PostgreSQL/SQLite |
+| 4 | [api.js](app/frontend/src/api.js) | Peticiones HTTP con fetch y manejo de errores |
+| 5 | [router.js](app/frontend/src/router.js) | Rutas de las cuatro vistas de Vue |
+| 6 | [CursosView.vue](app/frontend/src/CursosView.vue) y [TutoriasView.vue](app/frontend/src/TutoriasView.vue) | Listado, filtros y CRUD desde la interfaz |
+| 7 | [test_crud.py](app/backend/tests/test_crud.py) | Pruebas de CRUD, validaciones y relaciones |
+| 8 | [Dockerfile](app/Dockerfile), [Compose](app/docker-compose.yml) y [render.yaml](app/render.yaml) | Compilación, PostgreSQL y despliegue |
