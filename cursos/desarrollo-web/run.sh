@@ -9,6 +9,7 @@ _print_help() {
 Uso: ./run.sh comando
 
   setup          Instalar dependencias
+  seed           Cargar datos de ejemplo fuera de producción
   build          Compilar Vue
   test           Ejecutar PyTest
   check          Compilar y probar la aplicación
@@ -29,6 +30,7 @@ main() {
   case "$command" in
     -h|--help|help) _print_help ;;
     setup)          app/scripts/setup.sh ;;
+    seed)           uv run --locked --directory app/backend python seed.py ;;
     build)          build ;;
     test)           test_suite "$@" ;;
     check)          check ;;
