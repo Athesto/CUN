@@ -11,10 +11,6 @@ services:
           name: cun-desarrollo-web-db
           property: connectionString
 
-databases:
-  - name: cun-desarrollo-web-db
-    plan: free
-    postgresMajorVersion: "16"
-    databaseName: cun_cursos
-    user: cun
-    ipAllowList: []
+envVars:
+  - key: DATABASE_URL
+    sync: false
