@@ -290,3 +290,28 @@ def test_eliminar_curso_concurrencia_con_tutoria_retorna_409(client, curso_paylo
     assert response.status_code == 409
     assert client.get(f"/api/cursos/{curso['id']}").status_code == 200
     assert client.get(f"/api/tutorias/{tutoria['id']}").status_code == 200
+
+
+
+def test_curso_antiguo_sin_docente_se_puede_consultar_y_corregir(client, curso_payload):
+    from database import SessionLocal
+    from models import Curso
+
+    with SessionLocal.begin() as sesion:
+        curso = Curso(**{**curso_payload, "docente": ""})
+        sesion.add(curso)
+        sesion.flush()
+        curso_id = curso.id
+
+    listado = client.get("/api/cursos")
+    assert listado.status_code == 200
+    assert listado.json()[0]["docente"] == ""
+
+    detalle = client.get(f"/api/cursos/{curso_id}")
+    assert detalle.status_code == 200
+    assert detalle.json()["docente"] == ""
+
+    assert client.put(f"/api/cursos/{curso_id}", json={"docente": ""}).status_code == 422
+    actualizado = client.put(f"/api/cursos/{curso_id}", json={"docente": "Ada Lovelace"})
+    assert actualizado.status_code == 200
+    assert actualizado.json()["docente"] == "Ada Lovelace"

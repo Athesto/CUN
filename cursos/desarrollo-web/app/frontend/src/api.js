@@ -20,7 +20,16 @@ export async function fetchJson(url, options) {
     if (response.status === 401 && key && sessionKey.value === key) setSession("");
     let data = null;
     if (response.status !== 204) {
-      data = await response.json().catch(() => ({ error: "Respuesta no JSON" }));
+      try {
+        data = await response.json();
+      } catch {
+        return {
+          ok: false,
+          status: response.status,
+          elapsedMs: Math.round(performance.now() - start),
+          data: { error: `El servicio devolvió una respuesta inesperada (HTTP ${response.status}).` },
+        };
+      }
     }
     return {
       ok: response.ok,

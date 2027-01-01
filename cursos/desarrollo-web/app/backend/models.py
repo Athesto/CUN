@@ -118,6 +118,16 @@ class CursoOut(CursoBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    # Los registros antiguos pueden carecer de docente. Se pueden consultar
+    # y editar; la validación de creación y actualización sigue siendo estricta.
+    docente: str = Field(max_length=100)
+
+    @field_validator("nombre", "docente")
+    @classmethod
+    def validar_textos(cls, valor: str, info):
+        if info.field_name == "docente":
+            return valor.strip()
+        return _limpiar_texto(valor, info.field_name)
 
 
 class TutoriaBase(BaseModel):
