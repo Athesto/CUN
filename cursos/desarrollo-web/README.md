@@ -58,6 +58,7 @@ Si configuras los recursos manualmente, crea primero PostgreSQL y usa estos valo
 | Health Check Path | `/api/health` |
 | Environment | `DATABASE_URL` = URL interna de PostgreSQL |
 | Environment | `API_KEY` = clave de acceso generada |
+| Environment | `APP_ENV` = `development` para la demostración académica |
 
 Render genera las credenciales de PostgreSQL e inyecta `DATABASE_URL`. El Dockerfile utiliza el puerto `PORT` asignado por Render. La base de datos gratuita de Render caduca a los 30 días ([documentación de Render](https://render.com/docs/free)).
 
@@ -121,7 +122,7 @@ Al iniciar, la aplicación aplica las migraciones de `app/backend/migrations/`. 
 migración inicial reconoce las tablas existentes y conserva sus datos. Las siguientes
 migraciones deben añadirse en `migrations/versions/`.
 
-En desarrollo, el arranque también carga los datos de `app/backend/seeds/`. Para
+En desarrollo (incluida la demostración académica en Render), el arranque también carga los datos de `app/backend/seeds/`. Para
 ejecutarlos manualmente usa `./run.sh seed`. La carga crea las tablas necesarias y no
 duplica los ejemplos al repetirse, aunque vuelve a insertar ejemplos eliminados.
 Usa `DATABASE_URL` si está definida y, en caso contrario, SQLite local. El seed

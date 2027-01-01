@@ -6,6 +6,8 @@ services:
     rootDir: cursos/desarrollo-web/app
     healthCheckPath: /api/health
     envVars:
+      - key: APP_ENV
+        value: development
       - key: DATABASE_URL
         sync: false
       - key: API_KEY

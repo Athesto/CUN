@@ -49,7 +49,8 @@ está en `app/` y sirve para explicar desarrollo web full stack en clase. Consul
 
 - Los ejemplos de `app/backend/seeds/` se cargan al iniciar en desarrollo y también
   con `./run.sh seed`. La carga repetida no duplica ejemplos, pero repone los borrados.
-  El seed está bloqueado en producción.
+  Render usa `APP_ENV=development` para disponer de ejemplos en la entrega.
+  El seed está bloqueado cuando se configura explícitamente producción.
 - Se propuso quitar el cupo de las tutorías porque estas se consideran abiertas. El
   campo aún existe en el modelo, la API y la interfaz. Mantén el cupo del curso.
 - Ejemplo acordado de curso: nombre «Cálculo Multivariado» y código `55555`. Bloque y

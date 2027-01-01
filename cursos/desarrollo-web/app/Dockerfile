@@ -11,7 +11,7 @@ COPY backend/ .
 RUN uv sync --locked --no-dev
 COPY --from=frontend /frontend/dist ./static
 
-ENV APP_ENV=production
+ENV APP_ENV=development
 EXPOSE 8000
 RUN useradd --create-home appuser
 USER appuser
