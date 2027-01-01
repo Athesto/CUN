@@ -2,6 +2,7 @@
 import { onMounted, ref, watch } from "vue";
 import { describeError, fetchJson, sessionKey, setSession } from "./api";
 
+const isEmbedded = window.self !== window.top;
 const status = ref("Conectando...");
 const online = ref(false);
 
@@ -56,6 +57,7 @@ onMounted(async () => {
         <RouterLink to="/cursos/nuevo">Nuevo curso</RouterLink>
         <RouterLink to="/tutorias">Tutorías</RouterLink>
         <RouterLink to="/acerca">Acerca de</RouterLink>
+        <RouterLink v-if="!isEmbedded" to="/presentacion">Presentación</RouterLink>
       </nav>
 
       <span class="status" :class="{ online }">{{ status }}</span>
@@ -64,7 +66,7 @@ onMounted(async () => {
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" :class="{ 'presentation-container': $route.name === 'presentacion' && authenticated }">
     <RouterView v-if="authenticated" :key="$route.fullPath" />
     <section v-else class="login">
       <h1>Acceso al sistema</h1>

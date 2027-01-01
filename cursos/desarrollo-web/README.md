@@ -81,6 +81,14 @@ introducirla. Las operaciones de cursos y tutorías requieren una clave válida;
 responden `401` si falta o es incorrecta y `503` si el servidor no tiene clave
 configurada. `/api/health` es público para la comprobación de Render.
 
+## Sustentación
+
+Entra con la API key y abre **Presentación** en la navegación. En `/presentacion`
+están las ocho diapositivas del [guion](aca/guion-presentacion.md), con navegación
+mediante flechas, cronómetro, pantalla completa, diagramas y una demostración
+integrada de la aplicación. La diapositiva de pruebas comprueba los endpoints
+en vivo; la suite automatizada se ejecuta en terminal con `./run.sh test`.
+
 ## Endpoints
 
 | Método | Ruta | Descripción |

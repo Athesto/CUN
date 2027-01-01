@@ -293,3 +293,7 @@ footer {
   gap: 0.75rem;
   padding-left: 1.25rem;
 }
+
+.presentation-container {
+  max-width: 1440px;
+}
