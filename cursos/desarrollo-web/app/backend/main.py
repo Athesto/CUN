@@ -1,10 +1,13 @@
 import os
+from secrets import compare_digest
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
+from dotenv import dotenv_values
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse
+from fastapi.security import APIKeyHeader
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
@@ -40,9 +43,30 @@ app = FastAPI(
     lifespan=lifespan,
 )
 environment = os.getenv("APP_ENV", "development")
+if environment.strip().lower() in {"development", "dev"} and not os.getenv("API_KEY"):
+    clave_local = dotenv_values(Path(__file__).resolve().parent.parent / ".env").get("API_KEY")
+    if clave_local:
+        os.environ["API_KEY"] = clave_local
 static = Path(os.getenv("STATIC_DIR", Path(__file__).resolve().parent / "static"))
 
 DbSession = Annotated[Session, Depends(get_db)]
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def validar_api_key(clave: Annotated[str | None, Depends(api_key_header)]):
+    esperada = os.getenv("API_KEY")
+    if not esperada or not esperada.strip():
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "API key no configurada")
+    if clave is None or not compare_digest(clave.encode(), esperada.encode()):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "API key incorrecta o ausente")
+
+
+api_router = APIRouter(prefix="/api", dependencies=[Depends(validar_api_key)])
+
+
+@api_router.get("/auth")
+def autenticar():
+    return {"status": "ok"}
 
 
 def _buscar_curso(db: Session, curso_id: int) -> Curso:
@@ -99,7 +123,7 @@ def health():
 # ---------------------------------------------------------------------------
 
 
-@app.get("/api/cursos", response_model=list[CursoOut])
+@api_router.get("/cursos", response_model=list[CursoOut])
 def listar_cursos(
     db: DbSession,
     q: str | None = Query(default=None, max_length=100),
@@ -123,7 +147,7 @@ def listar_cursos(
     return db.scalars(stmt.order_by(Curso.id)).all()
 
 
-@app.post("/api/cursos", response_model=CursoOut, status_code=status.HTTP_201_CREATED)
+@api_router.post("/cursos", response_model=CursoOut, status_code=status.HTTP_201_CREATED)
 def crear_curso(datos: CursoCreate, db: DbSession):
     _validar_codigo_disponible(db, datos.codigo)
     curso = Curso(**datos.model_dump())
@@ -137,12 +161,12 @@ def crear_curso(datos: CursoCreate, db: DbSession):
     return curso
 
 
-@app.get("/api/cursos/{curso_id}", response_model=CursoOut)
+@api_router.get("/cursos/{curso_id}", response_model=CursoOut)
 def obtener_curso(curso_id: int, db: DbSession):
     return _buscar_curso(db, curso_id)
 
 
-@app.put("/api/cursos/{curso_id}", response_model=CursoOut)
+@api_router.put("/cursos/{curso_id}", response_model=CursoOut)
 def actualizar_curso(curso_id: int, datos: CursoUpdate, db: DbSession):
     curso = _buscar_curso(db, curso_id)
     cambios = datos.model_dump(exclude_unset=True)
@@ -160,7 +184,7 @@ def actualizar_curso(curso_id: int, datos: CursoUpdate, db: DbSession):
     return curso
 
 
-@app.delete("/api/cursos/{curso_id}", status_code=status.HTTP_204_NO_CONTENT)
+@api_router.delete("/cursos/{curso_id}", status_code=status.HTTP_204_NO_CONTENT)
 def eliminar_curso(curso_id: int, db: DbSession):
     curso = _buscar_curso(db, curso_id)
     if _curso_tiene_tutorias(db, curso_id):
@@ -174,7 +198,7 @@ def eliminar_curso(curso_id: int, db: DbSession):
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@app.get("/api/cursos/{curso_id}/tutorias", response_model=list[TutoriaOut])
+@api_router.get("/cursos/{curso_id}/tutorias", response_model=list[TutoriaOut])
 def listar_tutorias_de_curso(curso_id: int, db: DbSession):
     _buscar_curso(db, curso_id)
     stmt = select(Tutoria).where(Tutoria.curso_id == curso_id).order_by(Tutoria.fecha, Tutoria.id)
@@ -186,7 +210,7 @@ def listar_tutorias_de_curso(curso_id: int, db: DbSession):
 # ---------------------------------------------------------------------------
 
 
-@app.get("/api/tutorias", response_model=list[TutoriaOut])
+@api_router.get("/tutorias", response_model=list[TutoriaOut])
 def listar_tutorias(
     db: DbSession,
     curso_id: int | None = Query(default=None, ge=1),
@@ -200,7 +224,7 @@ def listar_tutorias(
     return db.scalars(stmt.order_by(Tutoria.fecha, Tutoria.id)).all()
 
 
-@app.post("/api/tutorias", response_model=TutoriaOut, status_code=status.HTTP_201_CREATED)
+@api_router.post("/tutorias", response_model=TutoriaOut, status_code=status.HTTP_201_CREATED)
 def crear_tutoria(datos: TutoriaCreate, db: DbSession):
     _buscar_curso(db, datos.curso_id)
     tutoria = Tutoria(**datos.model_dump())
@@ -217,12 +241,12 @@ def crear_tutoria(datos: TutoriaCreate, db: DbSession):
     return tutoria
 
 
-@app.get("/api/tutorias/{tutoria_id}", response_model=TutoriaOut)
+@api_router.get("/tutorias/{tutoria_id}", response_model=TutoriaOut)
 def obtener_tutoria(tutoria_id: int, db: DbSession):
     return _buscar_tutoria(db, tutoria_id)
 
 
-@app.put("/api/tutorias/{tutoria_id}", response_model=TutoriaOut)
+@api_router.put("/tutorias/{tutoria_id}", response_model=TutoriaOut)
 def actualizar_tutoria(tutoria_id: int, datos: TutoriaUpdate, db: DbSession):
     tutoria = _buscar_tutoria(db, tutoria_id)
     cambios = datos.model_dump(exclude_unset=True)
@@ -242,7 +266,7 @@ def actualizar_tutoria(tutoria_id: int, datos: TutoriaUpdate, db: DbSession):
     return tutoria
 
 
-@app.delete("/api/tutorias/{tutoria_id}", status_code=status.HTTP_204_NO_CONTENT)
+@api_router.delete("/tutorias/{tutoria_id}", status_code=status.HTTP_204_NO_CONTENT)
 def eliminar_tutoria(tutoria_id: int, db: DbSession):
     tutoria = _buscar_tutoria(db, tutoria_id)
     db.delete(tutoria)
@@ -253,6 +277,8 @@ def eliminar_tutoria(tutoria_id: int, db: DbSession):
 # ---------------------------------------------------------------------------
 # Vue: archivos compilados y rutas del navegador
 # ---------------------------------------------------------------------------
+
+app.include_router(api_router)
 
 if (static / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=static / "assets"), name="assets")

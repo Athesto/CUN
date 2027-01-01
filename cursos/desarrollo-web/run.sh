@@ -24,6 +24,9 @@ HELP
 
 main() {
   cd -- "$SCRIPT_DIR"
+  if [[ -z "${API_KEY:-}" && -f app/.env ]]; then
+    export API_KEY="$(sed -n 's/^API_KEY=//p' app/.env)"
+  fi
   local command="${1:-help}"
   if [[ $# -gt 0 ]]; then shift; fi
 

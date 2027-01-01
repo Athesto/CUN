@@ -272,3 +272,24 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.login {
+  max-width: 440px;
+  margin: 3rem auto;
+}
+
+.login form {
+  display: grid;
+  gap: 1rem;
+}
+
+.login .alert {
+  margin: 0;
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+}

@@ -38,7 +38,7 @@ docker compose up --build
 ```
 
 Abre http://localhost:8000. Para detener la aplicación, ejecuta `docker compose down`.
-Compose inicia también PostgreSQL 16 con un volumen persistente y credenciales de ejemplo (usuario `cun`, contraseña `cun_dev` y base de datos `cun_cursos`). La aplicación recibe `DATABASE_URL` automáticamente. No necesitas crear un archivo .env para ejecutar Compose.
+Compose inicia también PostgreSQL 16 con un volumen persistente y credenciales de ejemplo (usuario `cun`, contraseña `cun_dev` y base de datos `cun_cursos`). La aplicación recibe `DATABASE_URL` automáticamente. Configura la variable `API_KEY` antes de abrir la aplicación (ver Seguridad).
 
 ## Despliegue en Render desde GitHub
 
@@ -57,14 +57,35 @@ Si configuras los recursos manualmente, crea primero PostgreSQL y usa estos valo
 | Dockerfile Path | `./Dockerfile` |
 | Health Check Path | `/api/health` |
 | Environment | `DATABASE_URL` = URL interna de PostgreSQL |
+| Environment | `API_KEY` = clave de acceso generada |
 
 Render genera las credenciales de PostgreSQL e inyecta `DATABASE_URL`. El Dockerfile utiliza el puerto `PORT` asignado por Render. La base de datos gratuita de Render caduca a los 30 días ([documentación de Render](https://render.com/docs/free)).
+
+## Seguridad
+
+Genera una clave de acceso con OpenSSL y exporta la variable antes de ejecutar la aplicación:
+
+```bash
+export API_KEY="$(openssl rand -hex 8)"
+```
+
+También puedes guardar la variable `API_KEY` en `app/.env` (excluido de Git).
+`run.sh` y FastAPI en desarrollo leen esa variable si no está exportada. En Render, configura la clave en
+Environment del servicio web y compártela con los usuarios autorizados.
+
+La pantalla de acceso solicita esta clave. Vue la conserva en `sessionStorage`
+durante la sesión de la pestaña y la envía mediante la cabecera `X-API-Key`.
+Cerrar sesión elimina la clave almacenada. En Swagger, usa **Authorize** para
+introducirla. Las operaciones de cursos y tutorías requieren una clave válida;
+responden `401` si falta o es incorrecta y `503` si el servidor no tiene clave
+configurada. `/api/health` es público para la comprobación de Render.
 
 ## Endpoints
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
 | `GET` | `/` | SPA de Vue (build en producción o Vite en desarrollo). |
+| `GET` | `/api/auth` | Verifica la API key. |
 | `GET` | `/api/health` | Comprobación de estado. |
 | `GET` | `/docs` | Swagger/OpenAPI. |
 | `GET` | `/api/cursos` | Lista cursos. Filtros opcionales: `q`, `docente`, `creditos`. |

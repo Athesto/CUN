@@ -1,8 +1,23 @@
+import { ref } from "vue";
+
+const storageKey = "cun-api-key";
+export const sessionKey = ref(sessionStorage.getItem(storageKey) || "");
+
+export function setSession(key) {
+  sessionKey.value = key;
+  if (key) sessionStorage.setItem(storageKey, key);
+  else sessionStorage.removeItem(storageKey);
+}
+
 export async function fetchJson(url, options) {
   const start = performance.now();
 
   try {
-    const response = await fetch(url, options);
+    const headers = new Headers(options?.headers);
+    const key = sessionKey.value;
+    if (url.startsWith("/api/") && key) headers.set("X-API-Key", key);
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401 && key && sessionKey.value === key) setSession("");
     let data = null;
     if (response.status !== 204) {
       data = await response.json().catch(() => ({ error: "Respuesta no JSON" }));

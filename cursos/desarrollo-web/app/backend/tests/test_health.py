@@ -48,7 +48,7 @@ def test_openapi_incluye_crud():
 
 @pytest.mark.skipif(not (static / "index.html").is_file(), reason="Vue sin compilar")
 def test_vue():
-    for path in ("/", "/cursos", "/cursos/nuevo", "/cursos/1/editar", "/tutorias"):
+    for path in ("/", "/cursos", "/cursos/nuevo", "/cursos/1/editar", "/tutorias", "/acerca"):
         response = client.get(path)
         assert response.status_code == 200
         assert "ACA Desarrollo Web" in response.text

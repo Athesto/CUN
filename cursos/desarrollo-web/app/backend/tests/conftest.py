@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 TEST_DB = Path(tempfile.gettempdir()) / f"aca_desarrollo_web_test_{os.getpid()}.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB}"
 os.environ.setdefault("APP_ENV", "test")
+os.environ["API_KEY"] = "clave-de-pruebas"
 
 from database import Base, engine  # noqa: E402
 from main import app  # noqa: E402
@@ -22,7 +23,7 @@ def base_de_datos_limpia():
 
 @pytest.fixture
 def client():
-    return TestClient(app)
+    return TestClient(app, headers={"X-API-Key": "clave-de-pruebas"})
 
 
 @pytest.fixture(scope="session", autouse=True)

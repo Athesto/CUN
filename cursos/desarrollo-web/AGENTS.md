@@ -27,7 +27,8 @@ está en `app/` y sirve para explicar desarrollo web full stack en clase. Consul
   `database.py`, y modelos SQLAlchemy y validaciones Pydantic en `models.py`.
 - Las entidades son curso y tutoría, con relación uno a muchos. Un curso con tutorías
   no se puede eliminar y la API responde con 409. Los códigos se normalizan a
-  mayúsculas. `/api/health` se utiliza para comprobar el estado del servicio.
+  mayúsculas. La API protege el CRUD con `X-API-Key` y la variable de entorno
+  `API_KEY`. `/api/health` es público para comprobar el estado del servicio.
 - La aplicación usa SQLite local cuando no hay `DATABASE_URL`. Docker Compose y
   Render usan PostgreSQL. Al iniciar, Alembic aplica las migraciones versionadas en
   `app/backend/migrations/` y registra la versión del esquema.

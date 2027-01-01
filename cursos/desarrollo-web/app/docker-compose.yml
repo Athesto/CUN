@@ -5,6 +5,7 @@ services:
       - "8000:8000"
     environment:
       APP_ENV: development
+      API_KEY: ${API_KEY:-}
       DATABASE_URL: postgresql://cun:cun_dev@db:5432/cun_cursos
     depends_on:
       db:
