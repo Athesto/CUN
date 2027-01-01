@@ -96,10 +96,15 @@ El modo `dev` sirve Vue en http://localhost:5173 y FastAPI en http://localhost:8
 
 ## Calidad y pruebas
 
-Para cargar cursos y tutorías de ejemplo en la base local de desarrollo, ejecuta
-`./run.sh seed`. El comando crea las tablas necesarias y no duplica los ejemplos al
-repetirlo. Usa `DATABASE_URL` si está definida y, en caso contrario, SQLite local.
-El seed rechaza `APP_ENV=production` y `APP_ENV=prod`.
+Al iniciar, la aplicación aplica las migraciones de `app/backend/migrations/`. La
+migración inicial reconoce las tablas existentes y conserva sus datos. Las siguientes
+migraciones deben añadirse en `migrations/versions/`.
+
+En desarrollo, el arranque también carga los datos de `app/backend/seeds/`. Para
+ejecutarlos manualmente usa `./run.sh seed`. La carga crea las tablas necesarias y no
+duplica los ejemplos al repetirse, aunque vuelve a insertar ejemplos eliminados.
+Usa `DATABASE_URL` si está definida y, en caso contrario, SQLite local. El seed
+rechaza `APP_ENV=production` y `APP_ENV=prod`.
 
 Para cargar los ejemplos en el PostgreSQL de Compose, inicia los servicios y ejecuta
 `docker compose -f app/docker-compose.yml exec web .venv/bin/python seed.py`.

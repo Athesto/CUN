@@ -4,6 +4,7 @@ version = "0.3.0"
 description = "Backend FastAPI para el Sistema de Gestión de Cursos y Tutorías (ACA Desarrollo Web - CUN)."
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.13,<2",
     "fastapi>=0.115.6,<0.116.0",
     "psycopg[binary]>=3.2,<4.0",
     "sqlalchemy>=2.0,<3.0",

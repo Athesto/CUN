@@ -29,8 +29,8 @@ está en `app/` y sirve para explicar desarrollo web full stack en clase. Consul
   no se puede eliminar y la API responde con 409. Los códigos se normalizan a
   mayúsculas. `/api/health` se utiliza para comprobar el estado del servicio.
 - La aplicación usa SQLite local cuando no hay `DATABASE_URL`. Docker Compose y
-  Render usan PostgreSQL. `Base.metadata.create_all()` crea tablas al iniciar,
-  pero no actualiza esquemas existentes ni constituye un sistema de migraciones.
+  Render usan PostgreSQL. Al iniciar, Alembic aplica las migraciones versionadas en
+  `app/backend/migrations/` y registra la versión del esquema.
 
 ## Ejecución y comprobación
 
@@ -46,8 +46,9 @@ está en `app/` y sirve para explicar desarrollo web full stack en clase. Consul
 
 ## Contexto y trabajo pendiente
 
-- El seed es independiente y opcional. Ejecutarlo varias veces conserva los datos
-  existentes y no duplica los ejemplos. No se ejecuta al iniciar la aplicación.
+- Los ejemplos de `app/backend/seeds/` se cargan al iniciar en desarrollo y también
+  con `./run.sh seed`. La carga repetida no duplica ejemplos, pero repone los borrados.
+  El seed está bloqueado en producción.
 - Se propuso quitar el cupo de las tutorías porque estas se consideran abiertas. El
   campo aún existe en el modelo, la API y la interfaz. Mantén el cupo del curso.
 - Ejemplo acordado de curso: nombre «Cálculo Multivariado» y código `55555`. Bloque y

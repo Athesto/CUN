@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -9,7 +10,8 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from database import Base, engine, get_db
+from database import get_db
+from migrations.runner import migrar
 from models import (
     Curso,
     CursoCreate,
@@ -21,12 +23,21 @@ from models import (
     TutoriaUpdate,
 )
 
-Base.metadata.create_all(bind=engine)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    migrar()
+    if os.getenv("APP_ENV", "development").strip().lower() in {"development", "dev"}:
+        from seeds.ejemplos import main as cargar_ejemplos
+
+        cargar_ejemplos()
+    yield
 
 app = FastAPI(
     title="ACA Desarrollo Web API",
     version="0.3.0",
     description="API REST para la gestión de cursos y tutorías (ACA Desarrollo Web - CUN).",
+    lifespan=lifespan,
 )
 environment = os.getenv("APP_ENV", "development")
 static = Path(os.getenv("STATIC_DIR", Path(__file__).resolve().parent / "static"))
