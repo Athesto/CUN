@@ -24,11 +24,11 @@ def test_seed_repetible_y_preserva_datos(monkeypatch):
     with SessionLocal() as sesion:
         cursos = sesion.scalars(select(Curso).order_by(Curso.codigo)).all()
         tutorias = sesion.scalars(select(Tutoria)).all()
-        assert len(cursos) == 2
+        assert len(cursos) == 3
         assert cursos[0].nombre == "Curso existente"
-        assert len(tutorias) == 2
+        assert len(tutorias) == 3
         assert {t.curso_id for t in tutorias} == {c.id for c in cursos}
-        assert sesion.scalar(select(func.count()).select_from(Curso)) == 2
+        assert sesion.scalar(select(func.count()).select_from(Curso)) == 3
 
 
 def test_seed_bloquea_produccion(monkeypatch):
@@ -56,8 +56,8 @@ def test_script_funciona_con_base_nueva(tmp_path):
 
     motor = create_engine(f"sqlite:///{archivo}")
     with Session(motor) as sesion:
-        assert sesion.scalar(select(func.count()).select_from(Curso)) == 2
-        assert sesion.scalar(select(func.count()).select_from(Tutoria)) == 2
+        assert sesion.scalar(select(func.count()).select_from(Curso)) == 3
+        assert sesion.scalar(select(func.count()).select_from(Tutoria)) == 3
     motor.dispose()
 
 
@@ -75,6 +75,6 @@ def test_ejecuciones_simultaneas_no_duplican(tmp_path):
 
     motor = create_engine(f"sqlite:///{archivo}")
     with Session(motor) as sesion:
-        assert sesion.scalar(select(func.count()).select_from(Curso)) == 2
-        assert sesion.scalar(select(func.count()).select_from(Tutoria)) == 2
+        assert sesion.scalar(select(func.count()).select_from(Curso)) == 3
+        assert sesion.scalar(select(func.count()).select_from(Tutoria)) == 3
     motor.dispose()

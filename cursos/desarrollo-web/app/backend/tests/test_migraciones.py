@@ -44,8 +44,8 @@ def test_arranque_en_desarrollo_carga_ejemplos_sin_duplicar(tmp_path):
         assert resultado.returncode == 0, resultado.stderr
     motor = create_engine(f"sqlite:///{archivo}")
     with motor.connect() as conexion:
-        assert conexion.execute(text("SELECT count(*) FROM cursos")).scalar() == 2
-        assert conexion.execute(text("SELECT count(*) FROM tutorias")).scalar() == 2
+        assert conexion.execute(text("SELECT count(*) FROM cursos")).scalar() == 3
+        assert conexion.execute(text("SELECT count(*) FROM tutorias")).scalar() == 3
     motor.dispose()
 
 
