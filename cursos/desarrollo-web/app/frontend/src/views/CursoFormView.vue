@@ -111,7 +111,7 @@ watch(() => route.params.id, cargarCurso);
     <div class="section-head">
       <div>
         <h1>{{ editing ? "Editar curso" : "Crear curso" }}</h1>
-        <p>Completa los datos validados por el formulario y por Pydantic. El código se normaliza a mayúsculas.</p>
+        <p>Registra la información académica del curso y su docente responsable.</p>
       </div>
       <RouterLink class="button-link secondary-link" to="/cursos">← Volver al listado</RouterLink>
     </div>

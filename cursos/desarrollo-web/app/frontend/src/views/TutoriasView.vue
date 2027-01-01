@@ -171,7 +171,7 @@ onMounted(async () => {
     <div class="section-head">
       <div>
         <h1>Tutorías por curso</h1>
-        <p>Relación 1:N entre cursos y tutorías, con fecha, tutor y cupo. Un curso con tutorías asociadas no se puede eliminar.</p>
+        <p>Programa sesiones de acompañamiento, asigna un tutor y consulta las tutorías de cada curso.</p>
       </div>
       <RouterLink class="button-link secondary-link" to="/cursos">Ver cursos</RouterLink>
     </div>

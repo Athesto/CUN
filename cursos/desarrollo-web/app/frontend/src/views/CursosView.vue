@@ -63,7 +63,7 @@ onMounted(cargar);
     <div class="section-head">
       <div>
         <h1>Gestión de cursos</h1>
-        <p>Listado, búsqueda y filtros sobre PostgreSQL mediante la API REST. Los cursos con tutorías asociadas no se pueden eliminar.</p>
+        <p>Consulta los cursos registrados, actualiza sus datos y accede a sus tutorías.</p>
       </div>
       <RouterLink class="button-link" to="/cursos/nuevo">+ Nuevo curso</RouterLink>
     </div>
@@ -95,7 +95,7 @@ onMounted(cargar);
         <thead>
           <tr>
             <th>Código</th>
-            <th>Nombre</th>
+            <th>Curso</th>
             <th>Créditos</th>
             <th>Cupo</th>
             <th>Docente</th>
@@ -104,14 +104,14 @@ onMounted(cargar);
         </thead>
         <tbody>
           <tr v-if="!loading && cursos.length === 0">
-            <td colspan="6" class="muted">No hay cursos para mostrar.</td>
+            <td colspan="6" class="muted">No encontramos cursos. Cambia los filtros o registra uno nuevo.</td>
           </tr>
           <tr v-for="curso in cursos" :key="curso.id">
             <td><span class="badge">{{ curso.codigo }}</span></td>
-            <td>{{ curso.nombre }}</td>
+            <td><strong>{{ curso.nombre }}</strong></td>
             <td>{{ curso.creditos }}</td>
             <td>{{ curso.cupo }}</td>
-            <td>{{ curso.docente }}</td>
+            <td>{{ curso.docente || "Por asignar" }}</td>
             <td class="actions">
               <RouterLink :to="`/cursos/${curso.id}/editar`">Editar</RouterLink>
               <RouterLink :to="{ path: '/tutorias', query: { curso_id: curso.id } }">Tutorías</RouterLink>
